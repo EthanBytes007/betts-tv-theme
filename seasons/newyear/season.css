@@ -1,0 +1,407 @@
+#loginPage::before {
+    background: none;
+}
+#loginPage::after,
+#loginPage > div::after,
+#loginPage .readOnlyContent::before,
+#loginPage .readOnlyContent::after {
+    display: none;
+}
+.betts-scene {
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.betts-scene canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+#loginPage .loginDisclaimerContainer {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+#loginPage .betts-greeting {
+    margin: 0 auto;
+    color: #fff;
+    text-align: center;
+}
+@font-face {
+    font-family: "Betts Marquee";
+    src: url(limelight.woff2) format("woff2");
+    font-display: swap;
+}
+.betts-scene {
+    background: linear-gradient(#05040f, #120d2e 38%, #3a2149 66%, #8a4a4c 82%);
+}
+.betts-scene::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background:
+        radial-gradient(ellipse 25% 13% at 50% 77%, rgba(8, 6, 24, 0.86), rgba(8, 6, 24, 0.6) 55%, transparent),
+        radial-gradient(ellipse 34% 50% at 50% 46%, rgba(8, 6, 24, 0.66), rgba(8, 6, 24, 0.36) 60%, transparent);
+}
+.betts-ten {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    font:
+        400 74vh/1 "Betts Marquee",
+        Georgia,
+        serif;
+    color: #ffd77a;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: betts-ten 1s ease-out both;
+}
+@keyframes betts-ten {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+    22% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+}
+#loginPage > div::before {
+    background-image: url(logo.svg);
+    filter: drop-shadow(0 0 26px rgba(255, 200, 100, 0.35));
+}
+.layout-tv #loginPage > div::before {
+    filter: none;
+}
+#loginPage .cardScalable {
+    box-shadow:
+        0 0 0 3px #120d2e,
+        0 0 0 5px #ffd77a;
+}
+.layout-tv #loginPage .card:focus .cardScalable {
+    box-shadow:
+        0 0 0 4px #120d2e,
+        0 0 0 9px #ffe9b0;
+}
+#loginPage .manualLoginForm {
+    border-color: rgba(255, 215, 122, 0.5);
+    border-radius: 6px;
+    background: rgba(14, 10, 34, 0.74);
+}
+#loginPage .emby-input {
+    border-radius: 4px;
+}
+#loginPage .button-submit,
+#loginPage .button-submit:hover,
+#loginPage .button-submit:focus {
+    background: linear-gradient(#ffe9b0, #e0a94a) !important;
+    color: #1c1233 !important;
+}
+#loginPage .manualLoginForm .emby-button {
+    border-radius: 4px;
+}
+#loginPage .readOnlyContent > .emby-button {
+    border: 1px solid rgba(255, 215, 122, 0.55);
+    border-radius: 4px;
+    background: rgba(14, 10, 34, 0.62);
+    color: #ffe9b0;
+}
+#loginPage .readOnlyContent > .emby-button:hover {
+    background: rgba(255, 215, 122, 0.24);
+}
+#loginPage .betts-greeting {
+    padding: 0.3em 1.4em 0;
+    text-shadow:
+        0 1px 14px rgba(5, 4, 15, 0.95),
+        0 0 3px rgba(5, 4, 15, 0.8);
+}
+#loginPage .betts-hello {
+    display: block;
+    font-size: 1.02em;
+    font-weight: 600;
+}
+#loginPage .betts-count {
+    display: block;
+    margin: 0.06em 0;
+    font:
+        400 2.5em/1.15 "Betts Marquee",
+        Georgia,
+        serif;
+    color: #ffd77a;
+}
+#loginPage .betts-count-label {
+    display: block;
+    font-weight: 600;
+    color: rgba(255, 243, 207, 0.9);
+}
+.layout-tv #loginPage .betts-count {
+    font-size: 1.9em;
+}
+.layout-tv #loginPage .betts-hello {
+    display: none;
+}
+.skinHeader:not(.osdHeader):not(.noHeaderRight)::after,
+.MuiAppBar-root::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #ffd77a 30%, #fff3cf 50%, #ffd77a 70%, transparent);
+    opacity: 0.75;
+}
+body:has(#loginPage:not(.hide)) .MuiAppBar-root::after {
+    display: none;
+}
+.pageTitleWithDefaultLogo,
+.layout-tv .pageTitleWithDefaultLogo {
+    background-image: url(logo.svg);
+}
+.betts-chip {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0.8em;
+    padding: 0.42em 1em;
+    border: 1px solid rgba(255, 215, 122, 0.55);
+    border-radius: 4px;
+    background: rgba(14, 10, 34, 0.6);
+    color: #ffe9b0;
+    font-size: 0.94em;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.MuiAppBar-root > .betts-chip {
+    position: absolute;
+    top: 24px;
+    right: calc(3.3% + 190px);
+    margin: 0;
+    transform: translateY(-50%);
+}
+.osdHeader .betts-chip,
+.transparentDocument .betts-chip,
+.noHeaderRight .betts-chip {
+    display: none;
+}
+@media (max-width: 56em) {
+    .betts-chip {
+        display: none;
+    }
+}
+@media (max-width: 1250px) {
+    .MuiAppBar-root > .betts-chip {
+        display: none;
+    }
+}
+.betts-stage {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(#05040f, #120d2e 34%, #3a2149 60%, #8a4a4c 76%);
+}
+.betts-stage canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.betts-banner.is-special .betts-banner-art::after {
+    display: none;
+}
+.betts-banner-body .betts-slide-title {
+    font:
+        400 3.4em/1.1 "Betts Marquee",
+        Georgia,
+        serif;
+    color: #fff3cf;
+    text-shadow: 0 2px 24px rgba(5, 4, 15, 0.7);
+}
+.betts-banner-body .betts-count {
+    margin: 0.14em 0 0;
+    font:
+        400 3.4em/1.15 "Betts Marquee",
+        Georgia,
+        serif;
+    color: #ffd77a;
+    text-shadow: 0 2px 24px rgba(5, 4, 15, 0.7);
+}
+.betts-banner-body .betts-count-label {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+.layout-tv .betts-banner-body .betts-slide-title,
+.layout-tv .betts-banner-body .betts-count {
+    font-size: 2.8em;
+}
+.betts-midnight {
+    position: fixed;
+    z-index: 1300;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    animation: betts-hush 15s linear both;
+}
+.betts-midnight canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.betts-midnight-words {
+    position: absolute;
+    top: 38%;
+    right: 0;
+    left: 0;
+    font:
+        400 13vw/1 "Betts Marquee",
+        Georgia,
+        serif;
+    text-align: center;
+    color: #ffd77a;
+    text-shadow:
+        0 4px 60px rgba(5, 4, 15, 0.9),
+        0 0 6px rgba(5, 4, 15, 0.6);
+    animation: betts-words 7s ease-out both;
+}
+@keyframes betts-hush {
+    0% {
+        background: rgba(5, 4, 15, 0);
+    }
+    4%,
+    45% {
+        background: rgba(5, 4, 15, 0.62);
+    }
+    80%,
+    100% {
+        background: rgba(5, 4, 15, 0);
+    }
+}
+@keyframes betts-words {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    8%,
+    72% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.03);
+    }
+}
+@media (max-width: 50em) {
+    .betts-banner-body .betts-slide-title,
+    .betts-banner-body .betts-count {
+        font-size: 2.2em;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .betts-ten {
+        display: none;
+    }
+}
+
+.backgroundContainer::before {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: 0;
+    left: -60px;
+    pointer-events: none;
+    will-change: transform;
+    top: -600px;
+    background: url(gold-small.svg);
+    animation: betts-fall-a 34s linear infinite;
+}
+.backgroundContainer::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: 0;
+    left: -60px;
+    pointer-events: none;
+    will-change: transform;
+    top: -800px;
+    background: url(gold-large.svg);
+    animation: betts-fall-b 26s linear infinite;
+}
+.betts-banner-art::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: 0;
+    left: -60px;
+    pointer-events: none;
+    will-change: transform;
+    top: -800px;
+    background: url(gold-large.svg);
+    animation: betts-fall-b 24s linear infinite;
+}
+
+@keyframes betts-fall-a {
+    to {
+        transform: translate3d(0, 600px, 0);
+    }
+}
+@keyframes betts-fall-b {
+    to {
+        transform: translate3d(0, 800px, 0);
+    }
+}
+.layout-tv .backgroundContainer::after {
+    display: none;
+}
+.layout-tv .backgroundContainer::before {
+    top: -800px;
+    background: url(gold-large.svg);
+    animation: betts-fall-b 30s linear infinite;
+}
+.layout-tv #loginPage::after {
+    background: url(gold-large.svg);
+}
+.backgroundContainer.backgroundContainer-transparent::before,
+.backgroundContainer.backgroundContainer-transparent::after,
+.transparentDocument .skinHeader::before,
+.transparentDocument .skinHeader::after,
+.transparentDocument .MuiAppBar-root::before,
+.transparentDocument .MuiAppBar-root::after {
+    display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .backgroundContainer::before,
+    .backgroundContainer::after,
+    .betts-banner-art::after,
+    #loginPage::after,
+    .MuiAppBar-root::after,
+    .skinHeader::after {
+        animation: none !important;
+    }
+    #loginPage > div::after,
+    #loginPage .readOnlyContent::after {
+        display: none !important;
+    }
+}

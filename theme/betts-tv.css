@@ -1,0 +1,1180 @@
+/* ==========================================================================
+   Betts.TV: the year-round theme for Jellyfin
+   Paste into Dashboard > Branding > Custom CSS, then Save and refresh.
+   Loads nothing from outside your server.
+
+   1. Settings   2. Theme   3. Sign-in page layout and scene
+   Seasonal looks come from betts-tv-seasons.js, which switches them by date.
+   ========================================================================== */
+
+/* ---------- 1. SETTINGS --------------------------------------------------- */
+:root {
+    /* Look */
+    --tv-accent: #fff;        /* buttons, selected items, progress */
+    --tv-on-accent: #000;     /* text on top of the accent */
+    --tv-lamp: #ffc46b;       /* Betts.TV gold: progress, spinners, small touches */
+    --tv-bg: #06080c;
+    --tv-bg-glow: #182236;    /* soft light at the top of the page */
+    --tv-surface: #161b25;    /* menus and dialogs */
+    --tv-radius: 14px;        /* poster corners */
+    --skip-hide-duration: 8s; /* kept from your earlier CSS: skip button timing */
+    --tv-poster: 25vw;        /* poster size on movie and series pages */
+    --tv-thumbnail: 38vw;     /* thumbnail size on episode pages */
+    --tv-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, "Noto Sans", sans-serif;
+}
+
+/* ---------- 2. THEME ------------------------------------------------------ */
+html:root,
+html:root[data-theme] {
+    --jf-card-borderRadius: var(--tv-radius);
+    --jf-palette-primary-main: var(--tv-accent);
+    --jf-palette-primary-mainChannel: 255 255 255;
+    --jf-palette-primary-light: var(--tv-accent);
+    --jf-palette-primary-dark: #d8d8dc;
+    --jf-palette-primary-contrastText: var(--tv-on-accent);
+    --jf-palette-secondary-main: var(--tv-accent);
+    --jf-palette-secondary-contrastText: var(--tv-on-accent);
+    --jf-palette-background-default: var(--tv-bg);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-background-paper: var(--tv-surface);
+    --jf-palette-text-primary: #fff;
+    --jf-palette-text-secondary: rgba(235, 235, 245, 0.68);
+    --jf-palette-divider: rgba(255, 255, 255, 0.12);
+    --jf-palette-action-hover: rgba(255, 255, 255, 0.1);
+    --jf-palette-action-focus: rgba(255, 255, 255, 0.16);
+    --jf-palette-action-active: #fff;
+    --jf-palette-AppBar-defaultBg: rgba(9, 12, 19, 0.76);
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-Button-inheritContainedBg: rgba(255, 255, 255, 0.16);
+    --jf-palette-Button-inheritContainedHoverBg: rgba(255, 255, 255, 0.26);
+    --jf-palette-FilledInput-bg: rgba(255, 255, 255, 0.1);
+    --jf-palette-FilledInput-borderColor: transparent;
+    --jf-palette-SnackbarContent-bg: #2c2c2e;
+    --jf-palette-SnackbarContent-color: #fff;
+}
+
+html,
+body,
+.MuiButton-root,
+.MuiTypography-root,
+.MuiInputBase-root,
+.MuiChip-root,
+.MuiMenuItem-root,
+.emby-button,
+.emby-input,
+.emby-select,
+.emby-textarea {
+    font-family: var(--tv-font) !important;
+}
+
+html {
+    background: var(--tv-bg);
+    color: #fff;
+}
+
+/* Keep pages from sliding sideways */
+#reactRoot {
+    overflow-x: clip;
+}
+
+/* Page background */
+.backgroundContainer {
+    background: radial-gradient(120% 70% at 50% 0, var(--tv-bg-glow), transparent 75%) var(--tv-bg) !important;
+}
+
+.backgroundContainer.withBackdrop {
+    background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.92)) !important;
+    opacity: 1;
+}
+
+.backgroundContainer.backgroundContainer-transparent {
+    background: none !important;
+}
+
+/* Colors for Jellyfin 10.11, which sets them directly on each element */
+.skinHeader,
+html {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.collapseContent,
+.nowPlayingPlaylist,
+.nowPlayingContextMenu {
+    background-color: var(--tv-surface);
+}
+
+.fab,
+.raised {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.raised:hover,
+.fab:hover {
+    background: rgba(255, 255, 255, 0.26);
+}
+
+.button-submit,
+.button-submit:hover,
+.button-submit:focus,
+.emby-button.show-focus:focus,
+.navMenuOption-selected,
+.selectionCommandsPanel,
+.guide-date-tab-button.show-focus:focus,
+.alphaPickerButton-tv:focus,
+.emby-select-tv-withcolor:focus,
+.guide-channelHeaderCell:focus,
+.programCell:focus {
+    background: var(--tv-accent) !important;
+    color: var(--tv-on-accent) !important;
+}
+
+.button-delete {
+    background: #d7373f;
+    color: #fff;
+}
+
+.button-link,
+.button-flat:hover,
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused,
+.upNextDialog-countdownText,
+.emby-tab-button:hover,
+.emby-tab-button.show-focus:focus,
+.guide-date-tab-button:focus,
+.guide-date-tab-button.emby-tab-button-active,
+.alphaPickerButton-selected,
+.metadataSidebarIcon,
+.paper-icon-button-light:hover:not(:disabled),
+.paper-icon-button-light:active:not(:disabled),
+.paper-icon-button-light.show-focus:focus {
+    color: #fff;
+}
+
+.paper-icon-button-light:hover:not(:disabled),
+.paper-icon-button-light:active:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.buttonActive {
+    color: #ffd54a !important;
+}
+
+.ratingbutton-icon-withrating,
+.playstatebutton-icon-played {
+    color: #ff5a5f !important;
+}
+
+.cardText-secondary,
+.fieldDescription,
+.listItem .secondary,
+.nowPlayingBarSecondaryText,
+.secondaryText {
+    color: rgba(235, 235, 245, 0.68);
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.emby-select-withcolor > option {
+    background: var(--tv-surface);
+    color: #fff;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus,
+.emby-checkbox:checked + span + .checkboxOutline {
+    border-color: var(--tv-accent) !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: var(--tv-accent);
+}
+
+.itemProgressBarForeground {
+    background-color: var(--tv-lamp);
+}
+
+.itemProgressBarForeground-recording {
+    background-color: #ff5a5f;
+}
+
+.itemSelectionPanel {
+    border-color: var(--tv-accent);
+}
+
+.progressring-spiner {
+    border-color: var(--tv-lamp);
+}
+
+.listItem:hover,
+.navMenuOption:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.listItem:focus {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.listItem-border {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.detailTableBodyRow-shaded:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.mediaInfoText {
+    background: none;
+    border: 1px solid currentColor;
+    color: inherit;
+}
+
+.toast {
+    background: #2c2c2e;
+    color: #fff;
+}
+
+.noBackdropTransparency .detailPagePrimaryContainer,
+.noBackdropTransparency .detailPageSecondaryContainer {
+    background: none;
+}
+
+/* Headings */
+h1, h2, h3,
+.sectionTitle,
+.pageTitle {
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.sectionTitle-cards,
+.sectionTitleContainer .sectionTitle {
+    font-size: 1.4em;
+}
+
+/* Top bar */
+.MuiAppBar-root {
+    background-image: none !important;
+}
+
+.MuiAppBar-colorDefault,
+.skinHeader-withBackground:not(.osdHeader) {
+    background-color: var(--jf-palette-AppBar-defaultBg) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6) !important;
+    box-shadow: none !important;
+}
+
+.skinHeader.semiTransparent {
+    background-color: transparent;
+}
+
+.MuiAppBar-root .MuiButton-text {
+    border-radius: 99px;
+    padding: 5px 14px;
+    font-weight: 600;
+}
+
+.MuiAppBar-root .MuiButtonGroup-root .MuiButton-text {
+    border-color: transparent;
+}
+
+.MuiAppBar-root .MuiToolbar-root ~ .MuiToolbar-root .MuiTypography-root {
+    font-weight: 700;
+}
+
+.MuiAppBar-root .MuiButton-textInherit:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.MuiAppBar-root .MuiButton-textPrimary[href] {
+    background: var(--tv-accent);
+    color: var(--tv-on-accent);
+}
+
+.emby-tab-button {
+    padding: 0.55em 1.15em;
+    margin: 0.55em 0.1em;
+    border-radius: 99px;
+}
+
+.emby-tab-button-active,
+.emby-tab-button-active:hover {
+    background: var(--tv-accent);
+    color: var(--tv-on-accent) !important;
+}
+
+/* Your logo in the top bar */
+.pageTitleWithDefaultLogo,
+.layout-tv .pageTitleWithDefaultLogo {
+    width: 7.6em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 35 1299 255'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M74.6 267.9L154.2 268.0L162.6 267.7L170.5 267.0L178.0 265.7L185.1 264.0L191.6 261.7L197.8 259.0L203.4 255.7L208.7 251.9L213.3 247.8L217.4 243.2L220.8 238.2L223.6 232.9L225.8 227.3L227.4 221.2L228.3 214.8L228.6 208.0L228.4 202.9L227.9 198.0L226.9 193.3L225.6 188.9L224.0 184.7L221.9 180.7L219.5 177.0L216.8 173.5L213.6 170.3L210.2 167.4L206.5 164.7L202.5 162.4L198.1 160.4L191.6 158.1L195.9 156.1L199.7 154.0L203.2 151.6L206.4 149.0L209.5 146.1L212.2 142.9L214.7 139.5L216.9 136.0L218.7 132.2L220.2 128.3L221.4 124.3L222.2 120.1L222.7 115.7L222.9 111.1L222.8 107.0L222.4 103.1L221.7 99.3L220.8 95.7L219.6 92.1L218.2 88.7L216.5 85.4L214.5 82.3L212.3 79.3L209.8 76.5L207.1 73.9L204.2 71.4L201.0 69.1L197.6 67.0L193.9 65.0L190.0 63.2L185.9 61.7L181.6 60.3L177.1 59.1L172.3 58.2L162.2 56.9L151.2 56.5L78.0 56.5L74.6 56.6L71.4 57.0L68.4 57.5L65.6 58.3L63.0 59.4L60.6 60.6L58.5 62.1L56.5 63.8L54.8 65.8L53.3 67.9L52.1 70.3L51.0 72.8L50.2 75.6L49.7 78.5L49.3 81.7L49.2 85.0L49.3 242.8L49.7 246.0L50.2 248.9L51.0 251.7L52.1 254.2L53.3 256.6L54.8 258.7L56.5 260.6L58.5 262.4L60.6 263.9L63.0 265.1L65.6 266.2L68.4 267.0L71.4 267.5ZM102.0 227.5L102.0 181.0L146.7 181.0L153.8 181.4L157.0 181.8L162.6 183.2L165.0 184.2L167.2 185.4L169.0 186.7L170.7 188.2L172.1 189.9L173.3 191.8L174.3 193.9L175.1 196.2L175.7 198.6L176.0 201.3L176.0 206.9L175.7 209.6L175.1 212.1L174.3 214.3L173.3 216.4L172.1 218.4L170.7 220.1L169.0 221.7L167.2 223.0L165.0 224.2L162.6 225.2L159.9 226.0L157.0 226.7L150.4 227.4ZM102.0 97.0L144.9 97.1L148.3 97.3L154.3 98.3L159.3 100.0L161.5 101.0L163.3 102.2L165.0 103.7L166.4 105.2L167.6 107.0L168.6 109.0L169.4 111.1L170.0 113.4L170.3 115.9L170.3 121.3L170.0 123.8L169.4 126.1L168.6 128.3L167.6 130.2L166.4 132.0L165.0 133.7L163.3 135.1L161.5 136.4L159.3 137.5L156.9 138.4L151.4 139.7L148.3 140.2L141.3 140.5L102.0 140.5ZM1167.9 270.4L1172.8 269.5L1175.0 268.8L1179.0 267.0L1180.8 265.9L1182.5 264.6L1185.6 261.5L1188.5 257.7L1191.0 253.1L1266.2 87.8L1267.8 82.8L1268.3 80.4L1268.7 75.8L1268.2 71.5L1267.8 69.5L1266.4 65.7L1265.4 64.0L1263.2 61.0L1261.8 59.7L1258.7 57.4L1255.2 55.6L1253.2 55.0L1251.3 54.5L1247.0 53.9L1241.9 53.9L1239.3 54.1L1236.9 54.5L1232.4 55.9L1228.7 57.8L1227.0 59.1L1224.0 62.0L1222.5 63.7L1219.8 67.7L1217.4 72.3L1216.2 74.8L1163.4 197.2L1110.6 75.1L1108.2 70.2L1105.7 65.9L1102.9 62.2L1100.0 59.2L1098.3 57.9L1096.5 56.8L1092.3 55.2L1087.3 54.1L1084.5 53.9L1079.1 53.9L1076.8 54.1L1072.4 55.0L1068.5 56.4L1065.0 58.5L1062.0 61.0L1059.6 64.0L1057.8 67.5L1056.6 71.5L1056.1 75.8L1056.5 80.4L1057.6 85.3L1059.6 90.4L1132.2 250.6L1134.7 255.5L1137.6 259.7L1139.1 261.5L1142.3 264.6L1145.9 267.0L1149.9 268.8L1154.6 270.0L1159.7 270.6L1165.3 270.6ZM962.6 270.2L965.5 269.7L968.2 268.9L970.7 267.8L972.9 266.6L975.0 265.1L976.8 263.4L978.4 261.4L979.8 259.3L981.0 257.0L982.0 254.5L982.7 251.9L983.3 249.0L983.7 242.8L983.7 101.5L1033.5 101.4L1038.4 100.7L1042.6 99.2L1044.5 98.2L1046.2 97.0L1047.8 95.7L1049.1 94.1L1051.3 90.6L1052.8 86.4L1053.5 81.6L1053.5 76.3L1052.8 71.4L1051.3 67.2L1050.3 65.4L1049.1 63.7L1047.8 62.2L1046.2 60.9L1044.5 59.7L1040.6 57.9L1038.4 57.3L1033.5 56.6L881.4 56.5L878.7 56.6L873.8 57.3L869.6 58.7L867.7 59.7L866.0 60.9L864.4 62.2L863.1 63.7L861.9 65.4L860.9 67.2L859.4 71.4L858.7 76.3L858.7 81.6L859.0 84.1L860.1 88.6L860.9 90.6L863.1 94.1L864.4 95.7L866.0 97.0L867.7 98.2L869.6 99.2L871.6 100.0L873.8 100.7L878.7 101.4L928.5 101.5L928.5 242.8L928.9 249.0L929.5 251.9L930.3 254.5L931.3 257.0L932.5 259.3L934.0 261.4L935.7 263.4L937.6 265.1L939.7 266.6L941.9 267.8L944.4 268.9L947.0 269.7L949.9 270.2L952.9 270.6L956.1 270.7L959.4 270.6ZM525.9 128.1L523.6 125.3L520.7 123.2L517.2 121.6L513.2 120.7L508.5 120.4L483.9 120.4L483.9 101.8L483.5 95.6L482.9 92.8L482.2 90.2L481.2 87.8L480.0 85.5L478.6 83.5L477.0 81.7L475.2 80.1L473.2 78.7L471.0 77.5L468.6 76.5L466.0 75.8L463.3 75.2L460.3 74.9L457.2 74.8L454.1 74.9L451.1 75.2L448.4 75.8L445.8 76.5L443.4 77.5L441.2 78.7L439.2 80.1L437.4 81.7L435.8 83.5L434.4 85.5L433.2 87.8L432.2 90.2L431.5 92.8L430.9 95.6L430.5 101.8L430.5 120.4L418.0 120.5L415.8 120.7L411.8 121.6L410.0 122.3L406.8 124.2L404.2 126.7L403.2 128.1L402.3 129.7L400.9 133.4L400.3 137.6L400.3 142.2L400.9 146.5L401.5 148.4L403.2 151.8L404.2 153.3L405.4 154.6L408.3 156.8L411.8 158.4L413.7 159.0L418.0 159.6L430.5 159.7L430.5 208.6L430.9 218.7L431.5 223.4L432.3 227.8L433.3 232.1L434.6 236.1L436.0 240.0L437.7 243.6L439.6 246.9L441.8 250.1L444.1 253.0L446.7 255.7L449.6 258.2L452.6 260.5L455.9 262.6L459.4 264.4L463.2 266.0L467.2 267.4L471.5 268.6L476.0 269.6L480.7 270.3L491.0 271.2L496.5 271.3L501.7 271.0L510.0 270.0L516.0 268.8L519.6 267.7L521.3 267.0L524.2 265.2L526.6 263.0L528.5 260.3L529.8 257.3L530.8 253.8L531.7 248.0L531.9 241.0L531.5 236.5L530.7 232.9L529.6 230.4L528.9 229.4L527.3 228.1L525.5 227.2L522.3 226.6L517.6 226.8L511.9 227.9L507.9 228.3L503.0 228.3L498.1 227.7L494.0 226.3L490.6 224.4L489.1 223.2L487.9 221.7L486.0 218.4L484.6 214.3L484.0 209.5L483.9 159.7L508.5 159.7L510.9 159.6L515.3 159.0L519.1 157.7L522.3 155.8L524.9 153.3L525.9 151.8L527.5 148.5L529.2 151.8L531.5 154.6L534.3 156.8L537.8 158.4L541.8 159.4L544.0 159.6L556.5 159.7L556.5 208.6L556.9 218.7L557.5 223.4L558.3 227.8L559.3 232.1L560.5 236.1L562.0 240.0L563.7 243.6L565.6 246.9L567.8 250.1L570.1 253.0L572.7 255.7L575.6 258.2L578.6 260.5L581.9 262.6L585.4 264.4L589.2 266.0L593.2 267.4L597.5 268.6L602.0 269.6L606.7 270.3L611.7 270.9L617.0 271.2L623.7 271.3L629.2 270.9L636.0 270.0L642.0 268.8L645.6 267.7L648.8 266.1L651.4 264.1L653.6 261.7L655.2 258.9L656.4 255.6L657.5 250.0L657.9 243.7L657.7 238.6L657.5 236.5L656.7 232.9L655.6 230.4L654.9 229.4L653.3 228.1L651.4 227.2L649.4 226.7L646.3 226.6L643.6 226.8L634.9 228.3L629.0 228.3L624.1 227.7L620.0 226.3L618.2 225.4L616.6 224.4L615.1 223.2L613.9 221.7L612.9 220.2L612.0 218.4L610.6 214.3L610.0 209.5L609.9 206.8L609.9 159.7L636.9 159.6L641.3 159.0L643.2 158.4L646.7 156.8L648.3 155.8L650.9 153.3L652.8 150.1L654.2 146.5L654.8 142.2L654.8 137.6L654.2 133.4L652.8 129.7L650.9 126.7L649.6 125.3L646.7 123.2L643.2 121.6L639.2 120.7L634.5 120.4L609.9 120.4L609.9 101.8L609.5 95.6L608.9 92.8L608.2 90.2L607.2 87.8L606.0 85.5L604.6 83.5L603.0 81.7L601.2 80.1L599.2 78.7L597.0 77.5L594.6 76.5L592.0 75.8L589.3 75.2L586.3 74.9L583.2 74.8L580.1 74.9L577.1 75.2L574.4 75.8L571.8 76.5L569.4 77.5L567.2 78.7L565.2 80.1L563.4 81.7L561.8 83.5L560.4 85.5L559.2 87.8L558.2 90.2L557.5 92.8L556.9 95.6L556.5 101.8L556.5 120.4L544.0 120.5L541.8 120.7L537.8 121.6L534.3 123.2L531.5 125.3L529.2 128.1L527.5 131.4ZM385.7 205.0L388.9 204.6L391.5 203.9L392.6 203.4L394.5 202.2L395.3 201.4L396.5 199.6L397.3 197.4L397.7 194.8L397.7 189.0L397.5 184.8L396.6 176.7L395.9 172.8L394.0 165.4L392.8 161.8L390.1 155.0L386.7 148.7L382.8 142.9L380.6 140.2L375.8 135.2L370.6 130.8L364.8 127.0L358.5 123.7L351.8 121.1L344.7 119.2L337.2 117.8L329.3 117.2L319.7 117.3L314.3 117.7L309.0 118.5L303.9 119.5L299.0 120.9L294.2 122.6L289.6 124.6L285.1 126.8L280.9 129.4L276.8 132.2L273.0 135.2L269.5 138.5L266.1 142.0L263.0 145.7L260.2 149.7L257.5 153.9L255.2 158.2L253.2 162.8L251.4 167.6L250.0 172.5L248.9 177.6L248.1 182.8L247.7 188.3L247.5 193.9L247.7 199.7L248.2 205.4L249.0 210.8L250.1 216.0L251.6 221.1L253.4 225.9L255.5 230.6L258.0 235.0L260.8 239.2L263.8 243.2L267.2 246.9L270.8 250.4L274.7 253.6L278.9 256.6L283.4 259.4L288.1 261.9L293.2 264.1L298.4 266.0L303.9 267.6L309.6 268.9L315.6 270.0L321.8 270.7L328.2 271.2L337.8 271.3L346.8 270.7L352.7 269.9L361.6 268.3L367.3 266.8L375.7 263.9L381.0 261.7L384.2 260.0L386.9 258.1L388.1 257.0L390.1 254.5L390.9 253.2L392.7 248.9L393.5 244.7L393.5 240.3L392.6 236.2L391.5 233.7L390.1 231.2L388.4 229.1L386.4 227.3L384.0 225.8L381.3 224.7L378.3 224.0L375.1 223.9L371.6 224.5L361.8 227.8L353.6 229.9L347.3 231.1L339.7 231.9L331.5 231.9L327.0 231.4L322.9 230.7L319.1 229.7L315.6 228.4L312.4 226.9L309.6 225.0L307.1 222.8L304.8 220.4L302.9 217.5L301.3 214.3L300.0 210.7L298.6 205.0ZM299.0 175.6L300.4 170.9L301.2 168.7L303.2 164.8L305.6 161.3L306.9 159.8L309.9 157.1L311.6 155.9L315.1 154.0L318.9 152.7L323.1 151.9L325.3 151.7L329.7 151.7L333.7 152.1L335.6 152.5L339.0 153.6L340.6 154.4L343.6 156.2L346.1 158.4L347.3 159.6L348.3 161.0L350.2 164.0L351.7 167.5L352.8 171.5L353.2 173.7L353.9 179.8L298.3 179.8ZM744.6 270.5L751.3 269.4L757.7 268.0L763.7 266.1L769.3 263.8L774.6 261.1L779.4 257.9L783.8 254.4L787.5 250.6L790.7 246.4L793.4 241.9L795.4 237.0L796.8 231.8L797.7 226.2L798.0 220.3L797.8 216.1L797.4 212.2L796.5 208.5L795.4 205.0L794.0 201.7L792.2 198.6L790.1 195.8L787.6 193.2L784.9 190.7L781.9 188.6L778.6 186.6L775.1 184.9L771.3 183.3L767.1 182.0L762.8 181.0L723.4 174.1L719.9 173.1L717.9 172.1L716.4 170.9L715.2 169.6L714.4 168.1L713.9 166.4L713.7 164.5L714.0 162.1L714.4 160.9L715.7 158.8L717.6 157.0L720.2 155.3L721.8 154.7L725.7 153.6L728.0 153.3L736.2 152.8L743.1 153.2L750.4 154.6L758.7 156.9L768.0 160.3L771.5 161.2L773.1 161.5L776.3 161.7L777.8 161.6L780.6 161.1L783.2 160.0L786.5 157.8L788.3 155.9L790.6 152.4L791.7 149.9L792.7 145.9L793.0 141.8L792.7 139.1L791.4 135.2L790.1 132.7L788.2 130.4L785.9 128.5L783.1 126.8L776.2 123.7L770.9 121.8L765.4 120.2L759.9 119.1L754.2 118.2L748.2 117.6L738.6 117.1L730.3 117.2L725.5 117.5L720.9 118.0L712.0 119.5L703.7 121.8L699.8 123.2L696.0 124.9L689.1 128.6L685.9 130.7L683.0 132.9L680.3 135.3L677.8 137.9L675.4 140.7L673.4 143.5L671.6 146.5L670.1 149.7L668.8 153.0L667.8 156.4L667.2 160.0L666.7 163.7L666.6 167.5L666.8 171.6L667.2 175.5L668.0 179.2L669.1 182.7L670.6 186.0L672.3 189.1L674.4 192.0L676.8 194.7L679.5 197.1L682.4 199.4L685.6 201.4L689.1 203.2L692.8 204.8L696.8 206.2L701.1 207.4L705.6 208.3L738.9 213.7L741.6 214.2L744.0 215.0L746.0 215.9L747.8 217.0L749.1 218.3L750.1 219.9L750.7 221.8L750.9 223.9L750.6 226.3L750.2 227.5L749.0 229.5L747.2 231.3L744.8 232.9L743.3 233.5L741.6 234.1L737.6 234.9L732.9 235.3L727.9 235.3L718.3 234.5L708.3 232.8L700.2 230.8L685.0 226.0L683.4 225.7L680.5 225.6L677.7 226.0L675.1 227.0L671.6 229.1L669.7 230.9L667.2 234.2L665.5 238.0L664.9 240.6L664.7 244.8L665.0 247.6L665.8 250.3L667.6 254.2L669.5 256.6L671.9 258.8L674.8 260.7L681.1 263.5L690.0 266.6L696.4 268.2L703.0 269.4L716.6 270.8L723.3 271.2L729.9 271.3L737.4 271.1Z'/%3E%3Ccircle cx='831.0' cy='253' r='15' fill='%23ffc46b'/%3E%3C/svg%3E");
+}
+
+/* Posters and tiles */
+.cardBox:not(.visualCardBox) .cardPadder,
+.visualCardBox,
+.paperList {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.cardContent,
+.cardImageContainer,
+.cardPadder,
+.blurhash-canvas,
+.cardOverlayContainer {
+    border-radius: var(--tv-radius) !important;
+}
+
+.cardScalable {
+    border-radius: var(--tv-radius);
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s;
+}
+
+.cardText {
+    padding-top: 0.15em;
+}
+
+.cardText-first {
+    padding-top: 0.6em;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Room for tiles to grow without being clipped by their row */
+.card,
+.card:not(.show-animation) {
+    contain: layout style;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        z-index: 2;
+    }
+
+    .card:hover .cardScalable {
+        transform: scale(1.055);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .cardOverlayContainer {
+        background: rgba(0, 0, 0, 0.35);
+    }
+}
+
+/* Remote control and keyboard focus */
+.card.show-focus:focus .cardScalable {
+    transform: scale(1.06);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+}
+
+/* TVs always show where the remote is, with a method older TVs understand */
+.layout-tv .card:focus .cardScalable {
+    border-color: transparent !important;
+    box-shadow: 0 0 0 4px #fff, 0 20px 44px rgba(0, 0, 0, 0.65);
+}
+
+.layout-tv .detailButton.show-focus:focus {
+    transform: none;
+}
+
+.layout-tv .emby-button:focus,
+.layout-tv .paper-icon-button-light:focus {
+    box-shadow: 0 0 0 3px #000, 0 0 0 6px #fff;
+}
+
+.layout-desktop .card:focus-visible .cardScalable,
+.layout-desktop .emby-button:focus-visible,
+.layout-desktop .paper-icon-button-light:focus-visible {
+    outline: 3px solid #fff !important;
+    outline-offset: 3px;
+}
+
+/* Cast as circles */
+.personCard .cardContent,
+.personCard .cardImageContainer,
+.personCard .cardPadder,
+.personCard .cardScalable,
+.personCard .cardOverlayContainer,
+.personCard .blurhash-canvas {
+    border-radius: 50% !important;
+}
+
+.personCard .cardPadder {
+    padding-bottom: 100%;
+}
+
+.personCard .cardImageContainer {
+    background-position: center 20%;
+}
+
+.personCard .cardText {
+    text-align: center;
+}
+
+/* Progress and badges */
+.itemProgressBar {
+    height: 5px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.innerCardFooter {
+    background: none;
+}
+
+.innerCardFooter .itemProgressBar {
+    margin: 0 10px 10px;
+}
+
+.itemProgressBarForeground {
+    border-radius: 9px;
+}
+
+.cardIndicators {
+    top: 8px;
+}
+
+[dir="ltr"] .cardIndicators {
+    right: 8px;
+}
+
+.countIndicator,
+.playedIndicator,
+.mediaSourceIndicator {
+    background: rgba(30, 30, 32, 0.78);
+    color: #fff;
+    box-shadow: none;
+}
+
+.playedIndicator > svg,
+.countIndicator > svg {
+    fill: #fff !important;
+}
+
+.MuiLinearProgress-root {
+    background-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.MuiLinearProgress-bar {
+    background-color: var(--tv-lamp) !important;
+}
+
+/* Tiles without artwork */
+.defaultCardBackground1,
+.defaultCardBackground2,
+.defaultCardBackground3,
+.defaultCardBackground4,
+.defaultCardBackground5 {
+    background: linear-gradient(#48484c, #2c2c2e);
+}
+
+/* Buttons and fields */
+.checkboxIcon-checked {
+    color: var(--tv-on-accent) !important;
+}
+
+.emby-button.raised,
+.MuiButton-contained {
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.MuiButtonGroup-root {
+    box-shadow: none;
+}
+
+.MuiButtonGroup-firstButton.MuiButton-contained {
+    border-radius: 12px 0 0 12px;
+}
+
+.MuiButtonGroup-lastButton.MuiButton-contained {
+    border-radius: 0 12px 12px 0;
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    border-radius: 10px;
+    border-width: 2px;
+}
+
+.mdl-slider-background-lower {
+    background-color: var(--tv-lamp);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--tv-accent);
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: var(--tv-accent);
+}
+
+.button-accent-flat {
+    color: var(--tv-accent) !important;
+}
+
+.button-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Menus and dialogs */
+.dialog,
+.MuiMenu-paper,
+.MuiPopover-paper {
+    background: rgba(40, 40, 43, 0.94) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+
+.dialog-fullscreen,
+.actionsheet-fullscreen {
+    border-radius: 0 !important;
+}
+
+.formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear) {
+    background: none;
+}
+
+.mainDrawer,
+.MuiDrawer-paper {
+    background: var(--tv-surface) !important;
+}
+
+.navMenuOption-selected {
+    border-radius: 10px !important;
+}
+
+.listItem {
+    border-radius: 10px;
+}
+
+/* Sign-in page */
+#loginPage {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: auto;
+    min-height: calc(100vh - 80px);
+    padding: 2.8em 0 8vh !important;
+}
+
+#loginPage > div {
+    width: 100%;
+    margin: auto 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box;
+}
+
+#loginPage h1 {
+    margin: 0 0 0.8em !important;
+    font-size: 1.5em;
+    letter-spacing: -0.015em;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Betts.TV logo */
+#loginPage > div::before {
+    content: "";
+    display: block;
+    width: 33em;
+    max-width: 82vw;
+    height: 5.6em;
+    margin: 0 auto 1.5em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 35 1299 255'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M74.6 267.9L154.2 268.0L162.6 267.7L170.5 267.0L178.0 265.7L185.1 264.0L191.6 261.7L197.8 259.0L203.4 255.7L208.7 251.9L213.3 247.8L217.4 243.2L220.8 238.2L223.6 232.9L225.8 227.3L227.4 221.2L228.3 214.8L228.6 208.0L228.4 202.9L227.9 198.0L226.9 193.3L225.6 188.9L224.0 184.7L221.9 180.7L219.5 177.0L216.8 173.5L213.6 170.3L210.2 167.4L206.5 164.7L202.5 162.4L198.1 160.4L191.6 158.1L195.9 156.1L199.7 154.0L203.2 151.6L206.4 149.0L209.5 146.1L212.2 142.9L214.7 139.5L216.9 136.0L218.7 132.2L220.2 128.3L221.4 124.3L222.2 120.1L222.7 115.7L222.9 111.1L222.8 107.0L222.4 103.1L221.7 99.3L220.8 95.7L219.6 92.1L218.2 88.7L216.5 85.4L214.5 82.3L212.3 79.3L209.8 76.5L207.1 73.9L204.2 71.4L201.0 69.1L197.6 67.0L193.9 65.0L190.0 63.2L185.9 61.7L181.6 60.3L177.1 59.1L172.3 58.2L162.2 56.9L151.2 56.5L78.0 56.5L74.6 56.6L71.4 57.0L68.4 57.5L65.6 58.3L63.0 59.4L60.6 60.6L58.5 62.1L56.5 63.8L54.8 65.8L53.3 67.9L52.1 70.3L51.0 72.8L50.2 75.6L49.7 78.5L49.3 81.7L49.2 85.0L49.3 242.8L49.7 246.0L50.2 248.9L51.0 251.7L52.1 254.2L53.3 256.6L54.8 258.7L56.5 260.6L58.5 262.4L60.6 263.9L63.0 265.1L65.6 266.2L68.4 267.0L71.4 267.5ZM102.0 227.5L102.0 181.0L146.7 181.0L153.8 181.4L157.0 181.8L162.6 183.2L165.0 184.2L167.2 185.4L169.0 186.7L170.7 188.2L172.1 189.9L173.3 191.8L174.3 193.9L175.1 196.2L175.7 198.6L176.0 201.3L176.0 206.9L175.7 209.6L175.1 212.1L174.3 214.3L173.3 216.4L172.1 218.4L170.7 220.1L169.0 221.7L167.2 223.0L165.0 224.2L162.6 225.2L159.9 226.0L157.0 226.7L150.4 227.4ZM102.0 97.0L144.9 97.1L148.3 97.3L154.3 98.3L159.3 100.0L161.5 101.0L163.3 102.2L165.0 103.7L166.4 105.2L167.6 107.0L168.6 109.0L169.4 111.1L170.0 113.4L170.3 115.9L170.3 121.3L170.0 123.8L169.4 126.1L168.6 128.3L167.6 130.2L166.4 132.0L165.0 133.7L163.3 135.1L161.5 136.4L159.3 137.5L156.9 138.4L151.4 139.7L148.3 140.2L141.3 140.5L102.0 140.5ZM1167.9 270.4L1172.8 269.5L1175.0 268.8L1179.0 267.0L1180.8 265.9L1182.5 264.6L1185.6 261.5L1188.5 257.7L1191.0 253.1L1266.2 87.8L1267.8 82.8L1268.3 80.4L1268.7 75.8L1268.2 71.5L1267.8 69.5L1266.4 65.7L1265.4 64.0L1263.2 61.0L1261.8 59.7L1258.7 57.4L1255.2 55.6L1253.2 55.0L1251.3 54.5L1247.0 53.9L1241.9 53.9L1239.3 54.1L1236.9 54.5L1232.4 55.9L1228.7 57.8L1227.0 59.1L1224.0 62.0L1222.5 63.7L1219.8 67.7L1217.4 72.3L1216.2 74.8L1163.4 197.2L1110.6 75.1L1108.2 70.2L1105.7 65.9L1102.9 62.2L1100.0 59.2L1098.3 57.9L1096.5 56.8L1092.3 55.2L1087.3 54.1L1084.5 53.9L1079.1 53.9L1076.8 54.1L1072.4 55.0L1068.5 56.4L1065.0 58.5L1062.0 61.0L1059.6 64.0L1057.8 67.5L1056.6 71.5L1056.1 75.8L1056.5 80.4L1057.6 85.3L1059.6 90.4L1132.2 250.6L1134.7 255.5L1137.6 259.7L1139.1 261.5L1142.3 264.6L1145.9 267.0L1149.9 268.8L1154.6 270.0L1159.7 270.6L1165.3 270.6ZM962.6 270.2L965.5 269.7L968.2 268.9L970.7 267.8L972.9 266.6L975.0 265.1L976.8 263.4L978.4 261.4L979.8 259.3L981.0 257.0L982.0 254.5L982.7 251.9L983.3 249.0L983.7 242.8L983.7 101.5L1033.5 101.4L1038.4 100.7L1042.6 99.2L1044.5 98.2L1046.2 97.0L1047.8 95.7L1049.1 94.1L1051.3 90.6L1052.8 86.4L1053.5 81.6L1053.5 76.3L1052.8 71.4L1051.3 67.2L1050.3 65.4L1049.1 63.7L1047.8 62.2L1046.2 60.9L1044.5 59.7L1040.6 57.9L1038.4 57.3L1033.5 56.6L881.4 56.5L878.7 56.6L873.8 57.3L869.6 58.7L867.7 59.7L866.0 60.9L864.4 62.2L863.1 63.7L861.9 65.4L860.9 67.2L859.4 71.4L858.7 76.3L858.7 81.6L859.0 84.1L860.1 88.6L860.9 90.6L863.1 94.1L864.4 95.7L866.0 97.0L867.7 98.2L869.6 99.2L871.6 100.0L873.8 100.7L878.7 101.4L928.5 101.5L928.5 242.8L928.9 249.0L929.5 251.9L930.3 254.5L931.3 257.0L932.5 259.3L934.0 261.4L935.7 263.4L937.6 265.1L939.7 266.6L941.9 267.8L944.4 268.9L947.0 269.7L949.9 270.2L952.9 270.6L956.1 270.7L959.4 270.6ZM525.9 128.1L523.6 125.3L520.7 123.2L517.2 121.6L513.2 120.7L508.5 120.4L483.9 120.4L483.9 101.8L483.5 95.6L482.9 92.8L482.2 90.2L481.2 87.8L480.0 85.5L478.6 83.5L477.0 81.7L475.2 80.1L473.2 78.7L471.0 77.5L468.6 76.5L466.0 75.8L463.3 75.2L460.3 74.9L457.2 74.8L454.1 74.9L451.1 75.2L448.4 75.8L445.8 76.5L443.4 77.5L441.2 78.7L439.2 80.1L437.4 81.7L435.8 83.5L434.4 85.5L433.2 87.8L432.2 90.2L431.5 92.8L430.9 95.6L430.5 101.8L430.5 120.4L418.0 120.5L415.8 120.7L411.8 121.6L410.0 122.3L406.8 124.2L404.2 126.7L403.2 128.1L402.3 129.7L400.9 133.4L400.3 137.6L400.3 142.2L400.9 146.5L401.5 148.4L403.2 151.8L404.2 153.3L405.4 154.6L408.3 156.8L411.8 158.4L413.7 159.0L418.0 159.6L430.5 159.7L430.5 208.6L430.9 218.7L431.5 223.4L432.3 227.8L433.3 232.1L434.6 236.1L436.0 240.0L437.7 243.6L439.6 246.9L441.8 250.1L444.1 253.0L446.7 255.7L449.6 258.2L452.6 260.5L455.9 262.6L459.4 264.4L463.2 266.0L467.2 267.4L471.5 268.6L476.0 269.6L480.7 270.3L491.0 271.2L496.5 271.3L501.7 271.0L510.0 270.0L516.0 268.8L519.6 267.7L521.3 267.0L524.2 265.2L526.6 263.0L528.5 260.3L529.8 257.3L530.8 253.8L531.7 248.0L531.9 241.0L531.5 236.5L530.7 232.9L529.6 230.4L528.9 229.4L527.3 228.1L525.5 227.2L522.3 226.6L517.6 226.8L511.9 227.9L507.9 228.3L503.0 228.3L498.1 227.7L494.0 226.3L490.6 224.4L489.1 223.2L487.9 221.7L486.0 218.4L484.6 214.3L484.0 209.5L483.9 159.7L508.5 159.7L510.9 159.6L515.3 159.0L519.1 157.7L522.3 155.8L524.9 153.3L525.9 151.8L527.5 148.5L529.2 151.8L531.5 154.6L534.3 156.8L537.8 158.4L541.8 159.4L544.0 159.6L556.5 159.7L556.5 208.6L556.9 218.7L557.5 223.4L558.3 227.8L559.3 232.1L560.5 236.1L562.0 240.0L563.7 243.6L565.6 246.9L567.8 250.1L570.1 253.0L572.7 255.7L575.6 258.2L578.6 260.5L581.9 262.6L585.4 264.4L589.2 266.0L593.2 267.4L597.5 268.6L602.0 269.6L606.7 270.3L611.7 270.9L617.0 271.2L623.7 271.3L629.2 270.9L636.0 270.0L642.0 268.8L645.6 267.7L648.8 266.1L651.4 264.1L653.6 261.7L655.2 258.9L656.4 255.6L657.5 250.0L657.9 243.7L657.7 238.6L657.5 236.5L656.7 232.9L655.6 230.4L654.9 229.4L653.3 228.1L651.4 227.2L649.4 226.7L646.3 226.6L643.6 226.8L634.9 228.3L629.0 228.3L624.1 227.7L620.0 226.3L618.2 225.4L616.6 224.4L615.1 223.2L613.9 221.7L612.9 220.2L612.0 218.4L610.6 214.3L610.0 209.5L609.9 206.8L609.9 159.7L636.9 159.6L641.3 159.0L643.2 158.4L646.7 156.8L648.3 155.8L650.9 153.3L652.8 150.1L654.2 146.5L654.8 142.2L654.8 137.6L654.2 133.4L652.8 129.7L650.9 126.7L649.6 125.3L646.7 123.2L643.2 121.6L639.2 120.7L634.5 120.4L609.9 120.4L609.9 101.8L609.5 95.6L608.9 92.8L608.2 90.2L607.2 87.8L606.0 85.5L604.6 83.5L603.0 81.7L601.2 80.1L599.2 78.7L597.0 77.5L594.6 76.5L592.0 75.8L589.3 75.2L586.3 74.9L583.2 74.8L580.1 74.9L577.1 75.2L574.4 75.8L571.8 76.5L569.4 77.5L567.2 78.7L565.2 80.1L563.4 81.7L561.8 83.5L560.4 85.5L559.2 87.8L558.2 90.2L557.5 92.8L556.9 95.6L556.5 101.8L556.5 120.4L544.0 120.5L541.8 120.7L537.8 121.6L534.3 123.2L531.5 125.3L529.2 128.1L527.5 131.4ZM385.7 205.0L388.9 204.6L391.5 203.9L392.6 203.4L394.5 202.2L395.3 201.4L396.5 199.6L397.3 197.4L397.7 194.8L397.7 189.0L397.5 184.8L396.6 176.7L395.9 172.8L394.0 165.4L392.8 161.8L390.1 155.0L386.7 148.7L382.8 142.9L380.6 140.2L375.8 135.2L370.6 130.8L364.8 127.0L358.5 123.7L351.8 121.1L344.7 119.2L337.2 117.8L329.3 117.2L319.7 117.3L314.3 117.7L309.0 118.5L303.9 119.5L299.0 120.9L294.2 122.6L289.6 124.6L285.1 126.8L280.9 129.4L276.8 132.2L273.0 135.2L269.5 138.5L266.1 142.0L263.0 145.7L260.2 149.7L257.5 153.9L255.2 158.2L253.2 162.8L251.4 167.6L250.0 172.5L248.9 177.6L248.1 182.8L247.7 188.3L247.5 193.9L247.7 199.7L248.2 205.4L249.0 210.8L250.1 216.0L251.6 221.1L253.4 225.9L255.5 230.6L258.0 235.0L260.8 239.2L263.8 243.2L267.2 246.9L270.8 250.4L274.7 253.6L278.9 256.6L283.4 259.4L288.1 261.9L293.2 264.1L298.4 266.0L303.9 267.6L309.6 268.9L315.6 270.0L321.8 270.7L328.2 271.2L337.8 271.3L346.8 270.7L352.7 269.9L361.6 268.3L367.3 266.8L375.7 263.9L381.0 261.7L384.2 260.0L386.9 258.1L388.1 257.0L390.1 254.5L390.9 253.2L392.7 248.9L393.5 244.7L393.5 240.3L392.6 236.2L391.5 233.7L390.1 231.2L388.4 229.1L386.4 227.3L384.0 225.8L381.3 224.7L378.3 224.0L375.1 223.9L371.6 224.5L361.8 227.8L353.6 229.9L347.3 231.1L339.7 231.9L331.5 231.9L327.0 231.4L322.9 230.7L319.1 229.7L315.6 228.4L312.4 226.9L309.6 225.0L307.1 222.8L304.8 220.4L302.9 217.5L301.3 214.3L300.0 210.7L298.6 205.0ZM299.0 175.6L300.4 170.9L301.2 168.7L303.2 164.8L305.6 161.3L306.9 159.8L309.9 157.1L311.6 155.9L315.1 154.0L318.9 152.7L323.1 151.9L325.3 151.7L329.7 151.7L333.7 152.1L335.6 152.5L339.0 153.6L340.6 154.4L343.6 156.2L346.1 158.4L347.3 159.6L348.3 161.0L350.2 164.0L351.7 167.5L352.8 171.5L353.2 173.7L353.9 179.8L298.3 179.8ZM744.6 270.5L751.3 269.4L757.7 268.0L763.7 266.1L769.3 263.8L774.6 261.1L779.4 257.9L783.8 254.4L787.5 250.6L790.7 246.4L793.4 241.9L795.4 237.0L796.8 231.8L797.7 226.2L798.0 220.3L797.8 216.1L797.4 212.2L796.5 208.5L795.4 205.0L794.0 201.7L792.2 198.6L790.1 195.8L787.6 193.2L784.9 190.7L781.9 188.6L778.6 186.6L775.1 184.9L771.3 183.3L767.1 182.0L762.8 181.0L723.4 174.1L719.9 173.1L717.9 172.1L716.4 170.9L715.2 169.6L714.4 168.1L713.9 166.4L713.7 164.5L714.0 162.1L714.4 160.9L715.7 158.8L717.6 157.0L720.2 155.3L721.8 154.7L725.7 153.6L728.0 153.3L736.2 152.8L743.1 153.2L750.4 154.6L758.7 156.9L768.0 160.3L771.5 161.2L773.1 161.5L776.3 161.7L777.8 161.6L780.6 161.1L783.2 160.0L786.5 157.8L788.3 155.9L790.6 152.4L791.7 149.9L792.7 145.9L793.0 141.8L792.7 139.1L791.4 135.2L790.1 132.7L788.2 130.4L785.9 128.5L783.1 126.8L776.2 123.7L770.9 121.8L765.4 120.2L759.9 119.1L754.2 118.2L748.2 117.6L738.6 117.1L730.3 117.2L725.5 117.5L720.9 118.0L712.0 119.5L703.7 121.8L699.8 123.2L696.0 124.9L689.1 128.6L685.9 130.7L683.0 132.9L680.3 135.3L677.8 137.9L675.4 140.7L673.4 143.5L671.6 146.5L670.1 149.7L668.8 153.0L667.8 156.4L667.2 160.0L666.7 163.7L666.6 167.5L666.8 171.6L667.2 175.5L668.0 179.2L669.1 182.7L670.6 186.0L672.3 189.1L674.4 192.0L676.8 194.7L679.5 197.1L682.4 199.4L685.6 201.4L689.1 203.2L692.8 204.8L696.8 206.2L701.1 207.4L705.6 208.3L738.9 213.7L741.6 214.2L744.0 215.0L746.0 215.9L747.8 217.0L749.1 218.3L750.1 219.9L750.7 221.8L750.9 223.9L750.6 226.3L750.2 227.5L749.0 229.5L747.2 231.3L744.8 232.9L743.3 233.5L741.6 234.1L737.6 234.9L732.9 235.3L727.9 235.3L718.3 234.5L708.3 232.8L700.2 230.8L685.0 226.0L683.4 225.7L680.5 225.6L677.7 226.0L675.1 227.0L671.6 229.1L669.7 230.9L667.2 234.2L665.5 238.0L664.9 240.6L664.7 244.8L665.0 247.6L665.8 250.3L667.6 254.2L669.5 256.6L671.9 258.8L674.8 260.7L681.1 263.5L690.0 266.6L696.4 268.2L703.0 269.4L716.6 270.8L723.3 271.2L729.9 271.3L737.4 271.1Z'/%3E%3Ccircle cx='831.0' cy='253' r='15' fill='%23ffc46b'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 40em) {
+    #loginPage > div::before {
+        height: 3.6em;
+    }
+}
+
+/* Your logo is the star here, so the Jellyfin one steps aside on this page */
+.skinHeader.noHeaderRight .headerLeft {
+    visibility: hidden;
+}
+
+body:has(#loginPage:not(.hide)) .MuiAppBar-root .MuiToolbar-root {
+    visibility: hidden;
+}
+
+/* Profiles: a row of round pictures */
+#loginPage #divUsers .card {
+    margin: 0.3em 0.7em;
+}
+
+#loginPage #divUsers .card {
+    width: 10em;
+}
+
+#loginPage .cardBox {
+    margin: 0.4em;
+}
+
+#loginPage .cardScalable,
+#loginPage .cardPadder,
+#loginPage .cardContent,
+#loginPage .cardImageContainer {
+    border-radius: 50% !important;
+}
+
+#loginPage .cardText {
+    padding-top: 0.7em;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 40em) {
+    #loginPage #divUsers .card {
+        margin: 0.1em 0.15em;
+        width: 6.8em;
+    }
+}
+
+/* Name and password: a frosted panel */
+#loginPage .manualLoginForm {
+    max-width: 23em;
+    padding: 1.4em 1.8em 1.2em;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 28px;
+    background: rgba(18, 26, 44, 0.55);
+    -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    backdrop-filter: blur(28px) saturate(1.5);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+#loginPage .manualLoginForm h1 {
+    margin-bottom: 0.5em !important;
+    font-size: 1.35em;
+}
+
+#loginPage .manualLoginForm .emby-input {
+    padding: 0.75em 0.9em;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+#loginPage .inputLabel {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+#loginPage .manualLoginForm .emby-button {
+    border-radius: 99px;
+}
+
+/* Other ways in: small pills under the profiles */
+#loginPage .readOnlyContent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 44em;
+    margin: 1.2em auto 0 !important;
+}
+
+#loginPage .readOnlyContent > .emby-button {
+    width: auto;
+    margin: 0.3em;
+    padding: 0.65em 1.3em;
+    border-radius: 99px;
+    background: rgba(18, 26, 44, 0.5);
+    color: #fff;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+#loginPage .readOnlyContent > .emby-button:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+#loginPage .loginDisclaimerContainer {
+    flex-basis: 100%;
+    margin-top: 0.6em;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Jingle player, if one is in the login disclaimer */
+#loginPage .loginDisclaimer {
+    padding: 0.7em 1.1em;
+    border-radius: 24px;
+    background: rgba(18, 26, 44, 0.62);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+#loginPage .loginDisclaimer p {
+    margin: 0.2em 0;
+}
+
+#loginPage .loginDisclaimer audio {
+    display: block;
+    width: 17em;
+    height: 40px;
+    margin: 0.5em auto 0;
+    border-radius: 99px;
+    color-scheme: dark;
+    opacity: 0.92;
+}
+
+#loginPage .loginDisclaimer:empty {
+    display: none;
+}
+
+/* If you use your own splash image, keep it visible */
+body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
+    background: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Details page */
+.detailRibbon,
+.layout-desktop .detailRibbon {
+    background: none;
+}
+
+.itemName {
+    font-weight: 700;
+}
+
+/* The poster or episode thumbnail leads the page, with the title beside it.
+   Artwork, when an item has it, sits dimmed in the background. */
+
+.layout-desktop body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), transparent 20%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.3)),
+        linear-gradient(transparent 45%, rgba(0, 0, 0, 0.85)) !important;
+}
+
+.layout-desktop #itemDetailPage .itemBackdrop {
+    height: 17vh;
+}
+
+.layout-desktop #itemDetailPage .detailPageWrapperContainer,
+.layout-tv #itemDetailPage .detailPageWrapperContainer {
+    background: linear-gradient(transparent, rgba(6, 8, 12, 0.92) 75vh, var(--tv-bg) 100vh) !important;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 2.8vw;
+    padding-left: 3.3%;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer {
+    grid-row: 1 / span 2;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailRibbon,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailRibbon,
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailPagePrimaryContent,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailPagePrimaryContent {
+    grid-column: 2;
+}
+
+/* Posters are tall and episode thumbnails are wide */
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card {
+    float: none;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--tv-poster);
+    min-width: 230px;
+    max-width: none;
+    max-height: none;
+    margin: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card.backdropCard,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card.backdropCard {
+    width: var(--tv-thumbnail);
+    min-width: 320px;
+}
+
+.layout-desktop #itemDetailPage .detailImageContainer .cardScalable,
+.layout-tv #itemDetailPage .detailImageContainer .cardScalable {
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.layout-desktop #itemDetailPage .detailRibbon,
+.layout-tv #itemDetailPage .detailRibbon {
+    display: block;
+    height: auto;
+    margin-top: 0;
+    padding-left: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContent,
+.layout-tv #itemDetailPage .detailPagePrimaryContent {
+    padding-left: 0 !important;
+    padding-top: 0.5em;
+}
+
+.layout-desktop #itemDetailPage .detailPageSecondaryContainer,
+.layout-tv #itemDetailPage .detailPageSecondaryContainer {
+    margin-left: 0 !important;
+    padding-left: 3.3% !important;
+}
+
+.layout-desktop #itemDetailPage .detailPageSecondaryContainer > .detailPageContent,
+.layout-tv #itemDetailPage .detailPageSecondaryContainer > .detailPageContent {
+    padding-left: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .itemName:not(.originalTitle),
+.layout-tv #itemDetailPage .itemName:not(.originalTitle) {
+    max-width: 14em;
+    margin: 0 0 0.12em;
+    padding-bottom: 0.14em;
+    font-size: 2.8em;
+    font-size: clamp(2.1em, 3.6vw, 3.6em);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    white-space: normal;
+}
+
+.layout-desktop #itemDetailPage .itemName.subtitle,
+.layout-tv #itemDetailPage .itemName.subtitle,
+.layout-desktop #itemDetailPage .parentName ~ .itemName,
+.layout-tv #itemDetailPage .parentName ~ .itemName {
+    font-size: 1.6em;
+    letter-spacing: -0.01em;
+}
+
+.layout-desktop #itemDetailPage .itemName.subtitle,
+.layout-tv #itemDetailPage .itemName.subtitle {
+    margin-left: 0;
+    padding-left: 0;
+}
+
+/* Don't let a plain black strip show when there is no artwork */
+.layout-desktop #itemDetailPage .itemBackdrop {
+    background-image: none !important;
+}
+
+.layout-desktop .detailLogo {
+    display: none;
+}
+
+.itemOverview,
+.detailSectionContent .overview {
+    max-width: 44em;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.tagline {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.mediaInfoText,
+.mediaInfoOfficialRating {
+    border-radius: 5px;
+}
+
+.detailButton {
+    width: 3.1em;
+    height: 3.1em;
+    margin: 0 0.6em 0 0 !important;
+    padding: 0 !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.detailButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+/* The first play button is the wide one */
+.detailButton.btnPlay,
+.detailButton.btnPlay:hover {
+    width: 9em;
+    border-radius: 12px;
+    background: var(--tv-accent);
+    color: var(--tv-on-accent);
+}
+
+.layout-mobile .detailButton {
+    width: 2.75em;
+    height: 2.75em;
+    margin-right: 0.4em !important;
+}
+
+.layout-mobile .detailButton.btnPlay {
+    width: 5.5em;
+}
+
+.layout-mobile .mainDetailButtons {
+    flex-wrap: wrap;
+    row-gap: 0.5em;
+}
+
+.detailTrackSelect,
+.trackSelections .emby-select {
+    border-radius: 8px;
+}
+
+/* Music bar */
+.appfooter:not(:empty) {
+    background: rgba(28, 28, 30, 0.86);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+}
+
+/* Video controls */
+.videoOsdBottom {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.osdTitle {
+    font-size: 1.6em;
+}
+
+* {
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+/* ---------- 3. SIGN-IN PAGE LAYOUT AND SCENE ------------------------------ */
+
+/* Shared by every season, so seasonal looks only change the scenery */
+.layout-tv .skinHeader {
+    contain: layout style;
+}
+
+.layout-tv .itemDetailPage {
+    padding-top: 5.6em !important;
+}
+
+/* TVs use larger text, so the sign-in page is tightened to fit one screen */
+.layout-tv #loginPage {
+    min-height: 0;
+    padding: 2.2em 0 0 !important;
+}
+
+.layout-tv #loginPage > div::before {
+    height: 3.7em;
+    margin-bottom: 0.7em;
+}
+
+.layout-tv #loginPage h1 {
+    margin-bottom: 0.4em !important;
+    font-size: 1.25em;
+}
+
+.layout-tv #loginPage #divUsers .card {
+    width: 7.2em;
+}
+
+.layout-tv #loginPage .cardText {
+    padding-top: 0.4em;
+    font-size: 0.95em;
+}
+
+.layout-tv #loginPage .cardBox-bottompadded {
+    margin-bottom: 0.5em !important;
+}
+
+.layout-tv #loginPage .readOnlyContent {
+    margin-top: 0.4em !important;
+    font-size: 0.8em;
+}
+
+.layout-tv #loginPage .manualLoginForm {
+    padding: 0.8em 1.4em 0.7em;
+    font-size: 0.8em;
+}
+
+.layout-tv #loginPage .inputContainer,
+.layout-tv #loginPage .checkboxContainer {
+    margin-bottom: 0.7em;
+}
+
+/* Sign-in page under the older fixed header */
+.layout-desktop #loginPage,
+.layout-mobile #loginPage {
+    min-height: 100vh;
+    padding-top: 5em !important;
+}
+
+body:has(.MuiAppBar-root) #loginPage {
+    min-height: calc(100vh - 80px);
+    padding-top: 1.6em !important;
+}
+
+.skinHeader.noHeaderRight {
+    background: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none !important;
+}
+
+/* SIGN-IN SCENE: a quiet night on the hill.
+   Delete from here to END SIGN-IN SCENE to see your own splash image instead. */
+#loginPage {
+    isolation: isolate;
+}
+
+#loginPage::before,
+#loginPage::after,
+#loginPage > div::after,
+#loginPage .readOnlyContent::before,
+#loginPage .readOnlyContent::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    right: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* Sky, hills and cabin */
+#loginPage::before {
+    top: 0;
+    bottom: 0;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 460' width='1600' height='460'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%2322334f'/%3E%3Cstop offset='1' stop-color='%2318253b'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%2316233a'/%3E%3Cstop offset='1' stop-color='%23101a2c'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%230d1523'/%3E%3Cstop offset='1' stop-color='%23070b13'/%3E%3C/linearGradient%3E%3CradialGradient id='w'%3E%3Cstop stop-color='%238fb4ff' stop-opacity='.42'/%3E%3Cstop offset='.4' stop-color='%238fb4ff' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%238fb4ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 210C200 90 330 130 520 190S900 70 1120 150S1450 100 1600 190V460H0Z' fill='url(%23a)' opacity='.75'/%3E%3Cpath d='M759 211L766 232Q759 229 753 232Z' fill='%23111c2f'/%3E%3Cpath d='M759 223L769 243Q759 240 750 243Z' fill='%23111c2f'/%3E%3Cpath d='M759 234L772 255Q759 252 747 255Z' fill='%23111c2f'/%3E%3Cpath d='M759 245L775 266Q759 263 744 266Z' fill='%23111c2f'/%3E%3Cpath d='M758 265h2v6h-2z' fill='%23111c2f'/%3E%3Cpath d='M228 207L233 224Q228 222 223 224Z' fill='%23111c2f'/%3E%3Cpath d='M228 216L236 234Q228 231 220 234Z' fill='%23111c2f'/%3E%3Cpath d='M228 226L239 244Q228 241 217 244Z' fill='%23111c2f'/%3E%3Cpath d='M228 236L241 253Q228 251 215 253Z' fill='%23111c2f'/%3E%3Cpath d='M227 252h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M438 214L445 235Q438 232 432 235Z' fill='%23111c2f'/%3E%3Cpath d='M438 225L448 246Q438 243 429 246Z' fill='%23111c2f'/%3E%3Cpath d='M438 237L451 257Q438 255 426 257Z' fill='%23111c2f'/%3E%3Cpath d='M438 248L454 269Q438 266 423 269Z' fill='%23111c2f'/%3E%3Cpath d='M437 268h2v6h-2z' fill='%23111c2f'/%3E%3Cpath d='M962 210L969 230Q962 227 956 230Z' fill='%23111c2f'/%3E%3Cpath d='M962 221L972 241Q962 238 953 241Z' fill='%23111c2f'/%3E%3Cpath d='M962 232L975 253Q962 250 950 253Z' fill='%23111c2f'/%3E%3Cpath d='M962 244L978 264Q962 261 947 264Z' fill='%23111c2f'/%3E%3Cpath d='M961 263h2v6h-2z' fill='%23111c2f'/%3E%3Cpath d='M232 221L237 237Q232 234 228 237Z' fill='%23111c2f'/%3E%3Cpath d='M232 230L240 245Q232 243 225 245Z' fill='%23111c2f'/%3E%3Cpath d='M232 238L242 254Q232 251 223 254Z' fill='%23111c2f'/%3E%3Cpath d='M232 247L244 262Q232 260 221 262Z' fill='%23111c2f'/%3E%3Cpath d='M232 261h2v4h-2z' fill='%23111c2f'/%3E%3Cpath d='M1450 195L1456 217Q1450 214 1443 217Z' fill='%23111c2f'/%3E%3Cpath d='M1450 207L1460 229Q1450 226 1440 229Z' fill='%23111c2f'/%3E%3Cpath d='M1450 220L1463 242Q1450 239 1436 242Z' fill='%23111c2f'/%3E%3Cpath d='M1450 232L1466 254Q1450 251 1433 254Z' fill='%23111c2f'/%3E%3Cpath d='M1448 253h2v6h-2z' fill='%23111c2f'/%3E%3Cpath d='M119 221L125 238Q119 236 114 238Z' fill='%23111c2f'/%3E%3Cpath d='M119 231L127 248Q119 245 112 248Z' fill='%23111c2f'/%3E%3Cpath d='M119 240L130 257Q119 255 109 257Z' fill='%23111c2f'/%3E%3Cpath d='M119 250L132 267Q119 264 106 267Z' fill='%23111c2f'/%3E%3Cpath d='M118 266h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M647 233L652 247Q647 245 643 247Z' fill='%23111c2f'/%3E%3Cpath d='M647 241L654 255Q647 253 641 255Z' fill='%23111c2f'/%3E%3Cpath d='M647 249L656 263Q647 261 639 263Z' fill='%23111c2f'/%3E%3Cpath d='M647 256L658 270Q647 268 637 270Z' fill='%23111c2f'/%3E%3Cpath d='M647 270h2v4h-2z' fill='%23111c2f'/%3E%3Cpath d='M97 221L103 240Q97 237 92 240Z' fill='%23111c2f'/%3E%3Cpath d='M97 232L106 250Q97 248 89 250Z' fill='%23111c2f'/%3E%3Cpath d='M97 242L109 261Q97 258 86 261Z' fill='%23111c2f'/%3E%3Cpath d='M97 252L112 271Q97 269 83 271Z' fill='%23111c2f'/%3E%3Cpath d='M96 270h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M146 210L153 233Q146 230 138 233Z' fill='%23111c2f'/%3E%3Cpath d='M146 223L156 246Q146 243 135 246Z' fill='%23111c2f'/%3E%3Cpath d='M146 236L160 259Q146 256 131 259Z' fill='%23111c2f'/%3E%3Cpath d='M146 249L163 272Q146 269 128 272Z' fill='%23111c2f'/%3E%3Cpath d='M144 271h3v6h-3z' fill='%23111c2f'/%3E%3Cpath d='M180 222L185 237Q180 235 175 237Z' fill='%23111c2f'/%3E%3Cpath d='M180 230L187 245Q180 243 173 245Z' fill='%23111c2f'/%3E%3Cpath d='M180 238L189 253Q180 251 171 253Z' fill='%23111c2f'/%3E%3Cpath d='M180 247L192 262Q180 260 169 262Z' fill='%23111c2f'/%3E%3Cpath d='M179 261h2v4h-2z' fill='%23111c2f'/%3E%3Cpath d='M500 225L505 240Q500 238 495 240Z' fill='%23111c2f'/%3E%3Cpath d='M500 233L507 249Q500 247 493 249Z' fill='%23111c2f'/%3E%3Cpath d='M500 242L509 257Q500 255 491 257Z' fill='%23111c2f'/%3E%3Cpath d='M500 250L512 266Q500 264 488 266Z' fill='%23111c2f'/%3E%3Cpath d='M499 265h2v4h-2z' fill='%23111c2f'/%3E%3Cpath d='M1115 213L1120 229Q1115 226 1110 229Z' fill='%23111c2f'/%3E%3Cpath d='M1115 222L1122 237Q1115 235 1108 237Z' fill='%23111c2f'/%3E%3Cpath d='M1115 230L1124 246Q1115 244 1106 246Z' fill='%23111c2f'/%3E%3Cpath d='M1115 239L1127 254Q1115 252 1103 254Z' fill='%23111c2f'/%3E%3Cpath d='M1114 253h2v4h-2z' fill='%23111c2f'/%3E%3Cpath d='M1305 213L1311 231Q1305 229 1300 231Z' fill='%23111c2f'/%3E%3Cpath d='M1305 223L1313 241Q1305 239 1297 241Z' fill='%23111c2f'/%3E%3Cpath d='M1305 233L1316 251Q1305 249 1294 251Z' fill='%23111c2f'/%3E%3Cpath d='M1305 243L1319 261Q1305 259 1291 261Z' fill='%23111c2f'/%3E%3Cpath d='M1304 260h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M954 216L959 233Q954 231 948 233Z' fill='%23111c2f'/%3E%3Cpath d='M954 226L962 243Q954 241 946 243Z' fill='%23111c2f'/%3E%3Cpath d='M954 235L964 253Q954 250 943 253Z' fill='%23111c2f'/%3E%3Cpath d='M954 245L967 263Q954 260 940 263Z' fill='%23111c2f'/%3E%3Cpath d='M953 262h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M49 204L56 228Q49 225 42 228Z' fill='%23111c2f'/%3E%3Cpath d='M49 217L60 241Q49 238 38 241Z' fill='%23111c2f'/%3E%3Cpath d='M49 230L63 254Q49 251 34 254Z' fill='%23111c2f'/%3E%3Cpath d='M49 243L67 267Q49 264 31 267Z' fill='%23111c2f'/%3E%3Cpath d='M47 266h3v7h-3z' fill='%23111c2f'/%3E%3Cpath d='M1562 220L1567 238Q1562 235 1557 238Z' fill='%23111c2f'/%3E%3Cpath d='M1562 230L1570 247Q1562 245 1554 247Z' fill='%23111c2f'/%3E%3Cpath d='M1562 239L1573 257Q1562 254 1552 257Z' fill='%23111c2f'/%3E%3Cpath d='M1562 249L1575 266Q1562 264 1549 266Z' fill='%23111c2f'/%3E%3Cpath d='M1561 265h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M581 212L587 232Q581 230 575 232Z' fill='%23111c2f'/%3E%3Cpath d='M581 223L590 244Q581 241 572 244Z' fill='%23111c2f'/%3E%3Cpath d='M581 235L594 255Q581 252 568 255Z' fill='%23111c2f'/%3E%3Cpath d='M581 246L597 267Q581 264 565 267Z' fill='%23111c2f'/%3E%3Cpath d='M580 265h2v6h-2z' fill='%23111c2f'/%3E%3Cpath d='M182 212L187 229Q182 226 177 229Z' fill='%23111c2f'/%3E%3Cpath d='M182 221L190 239Q182 236 174 239Z' fill='%23111c2f'/%3E%3Cpath d='M182 231L193 248Q182 246 172 248Z' fill='%23111c2f'/%3E%3Cpath d='M182 240L195 258Q182 255 169 258Z' fill='%23111c2f'/%3E%3Cpath d='M181 257h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M818 219L824 238Q818 235 812 238Z' fill='%23111c2f'/%3E%3Cpath d='M818 230L827 248Q818 246 810 248Z' fill='%23111c2f'/%3E%3Cpath d='M818 240L830 259Q818 256 807 259Z' fill='%23111c2f'/%3E%3Cpath d='M818 250L832 269Q818 267 804 269Z' fill='%23111c2f'/%3E%3Cpath d='M817 268h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M45 221L51 239Q45 237 40 239Z' fill='%23111c2f'/%3E%3Cpath d='M45 231L53 249Q45 247 37 249Z' fill='%23111c2f'/%3E%3Cpath d='M45 241L56 259Q45 257 34 259Z' fill='%23111c2f'/%3E%3Cpath d='M45 251L59 269Q45 267 31 269Z' fill='%23111c2f'/%3E%3Cpath d='M44 268h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M830 209L836 227Q830 225 825 227Z' fill='%23111c2f'/%3E%3Cpath d='M830 219L839 237Q830 235 822 237Z' fill='%23111c2f'/%3E%3Cpath d='M830 229L841 247Q830 245 819 247Z' fill='%23111c2f'/%3E%3Cpath d='M830 239L844 257Q830 255 817 257Z' fill='%23111c2f'/%3E%3Cpath d='M829 256h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M621 230L626 244Q621 242 617 244Z' fill='%23111c2f'/%3E%3Cpath d='M621 238L628 252Q621 250 614 252Z' fill='%23111c2f'/%3E%3Cpath d='M621 246L630 261Q621 259 612 261Z' fill='%23111c2f'/%3E%3Cpath d='M621 254L632 269Q621 267 610 269Z' fill='%23111c2f'/%3E%3Cpath d='M620 268h2v4h-2z' fill='%23111c2f'/%3E%3Cpath d='M880 201L886 222Q880 219 874 222Z' fill='%23111c2f'/%3E%3Cpath d='M880 213L889 233Q880 230 870 233Z' fill='%23111c2f'/%3E%3Cpath d='M880 224L893 245Q880 242 867 245Z' fill='%23111c2f'/%3E%3Cpath d='M880 236L896 256Q880 253 864 256Z' fill='%23111c2f'/%3E%3Cpath d='M879 255h2v6h-2z' fill='%23111c2f'/%3E%3Cpath d='M59 213L64 230Q59 228 54 230Z' fill='%23111c2f'/%3E%3Cpath d='M59 222L67 240Q59 237 51 240Z' fill='%23111c2f'/%3E%3Cpath d='M59 232L69 249Q59 247 48 249Z' fill='%23111c2f'/%3E%3Cpath d='M59 241L72 259Q59 256 46 259Z' fill='%23111c2f'/%3E%3Cpath d='M58 258h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M1019 205L1025 223Q1019 221 1013 223Z' fill='%23111c2f'/%3E%3Cpath d='M1019 215L1027 234Q1019 231 1011 234Z' fill='%23111c2f'/%3E%3Cpath d='M1019 226L1030 244Q1019 241 1008 244Z' fill='%23111c2f'/%3E%3Cpath d='M1019 236L1033 254Q1019 251 1005 254Z' fill='%23111c2f'/%3E%3Cpath d='M1018 253h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M334 209L340 228Q334 225 328 228Z' fill='%23111c2f'/%3E%3Cpath d='M334 220L343 238Q334 235 326 238Z' fill='%23111c2f'/%3E%3Cpath d='M334 230L345 248Q334 246 323 248Z' fill='%23111c2f'/%3E%3Cpath d='M334 240L348 259Q334 256 320 259Z' fill='%23111c2f'/%3E%3Cpath d='M333 258h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M1534 200L1541 223Q1534 220 1527 223Z' fill='%23111c2f'/%3E%3Cpath d='M1534 213L1545 236Q1534 233 1523 236Z' fill='%23111c2f'/%3E%3Cpath d='M1534 226L1548 249Q1534 246 1520 249Z' fill='%23111c2f'/%3E%3Cpath d='M1534 239L1552 262Q1534 259 1516 262Z' fill='%23111c2f'/%3E%3Cpath d='M1533 261h3v6h-3z' fill='%23111c2f'/%3E%3Cpath d='M268 225L273 243Q268 240 263 243Z' fill='%23111c2f'/%3E%3Cpath d='M268 235L276 252Q268 250 260 252Z' fill='%23111c2f'/%3E%3Cpath d='M268 245L279 262Q268 260 257 262Z' fill='%23111c2f'/%3E%3Cpath d='M268 254L281 272Q268 269 255 272Z' fill='%23111c2f'/%3E%3Cpath d='M267 271h2v5h-2z' fill='%23111c2f'/%3E%3Cpath d='M303 206L310 229Q303 226 296 229Z' fill='%23111c2f'/%3E%3Cpath d='M303 219L313 242Q303 239 292 242Z' fill='%23111c2f'/%3E%3Cpath d='M303 232L317 255Q303 252 289 255Z' fill='%23111c2f'/%3E%3Cpath d='M303 245L320 267Q303 264 285 267Z' fill='%23111c2f'/%3E%3Cpath d='M302 266h3v6h-3z' fill='%23111c2f'/%3E%3Cpath d='M11 201L17 222Q11 219 4 222Z' fill='%23111c2f'/%3E%3Cpath d='M11 213L21 234Q11 231 1 234Z' fill='%23111c2f'/%3E%3Cpath d='M11 225L24 246Q11 243 -2 246Z' fill='%23111c2f'/%3E%3Cpath d='M11 237L27 258Q11 255 -6 258Z' fill='%23111c2f'/%3E%3Cpath d='M9 257h2v6h-2z' fill='%23111c2f'/%3E%3Cpath d='M547 222L551 235Q547 233 543 235Z' fill='%23111c2f'/%3E%3Cpath d='M547 229L553 243Q547 241 541 243Z' fill='%23111c2f'/%3E%3Cpath d='M547 237L555 251Q547 249 538 251Z' fill='%23111c2f'/%3E%3Cpath d='M547 245L557 258Q547 256 536 258Z' fill='%23111c2f'/%3E%3Cpath d='M546 258h2v4h-2z' fill='%23111c2f'/%3E%3Cpath d='M64 202L71 225Q64 222 57 225Z' fill='%23111c2f'/%3E%3Cpath d='M64 215L75 239Q64 235 53 239Z' fill='%23111c2f'/%3E%3Cpath d='M64 228L78 252Q64 248 50 252Z' fill='%23111c2f'/%3E%3Cpath d='M64 241L82 265Q64 261 46 265Z' fill='%23111c2f'/%3E%3Cpath d='M63 263h3v7h-3z' fill='%23111c2f'/%3E%3Cpath d='M1598 226L1602 240Q1598 238 1593 240Z' fill='%23111c2f'/%3E%3Cpath d='M1598 234L1604 248Q1598 246 1591 248Z' fill='%23111c2f'/%3E%3Cpath d='M1598 242L1606 256Q1598 254 1589 256Z' fill='%23111c2f'/%3E%3Cpath d='M1598 250L1608 264Q1598 262 1587 264Z' fill='%23111c2f'/%3E%3Cpath d='M1597 263h2v4h-2z' fill='%23111c2f'/%3E%3Cpath d='M0 270C260 200 480 290 760 262S1240 210 1600 280V460H0Z' fill='url(%23b)'/%3E%3Ccircle cx='1236' cy='292' r='95' fill='url(%23w)'/%3E%3Cpath d='M1194 278h84v44h-84z' fill='%231a2131'/%3E%3Cpath d='M1216 252V214M1206 218L1216 226L1226 218M1202 211L1216 222L1230 211' fill='none' stroke='%235b6f94' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M1180 282L1236 238L1292 282L1284 284L1236 250L1188 284Z' fill='%232a3650'/%3E%3Cpath d='M1200 281L1236 251L1272 281Z' fill='%231a2131'/%3E%3Cpath d='M1262 236h10v26l-10-8z' fill='%23222c42'/%3E%3Cpath d='M1204 292h18v16h-18zM1250 292h18v16h-18z' fill='%23cfe0ff'/%3E%3Cpath d='M1229 294h14v28h-14z' fill='%232b3448'/%3E%3Cpath d='M60 182L81 250Q60 241 39 250Z' fill='%230a1220'/%3E%3Cpath d='M60 182L73 224Q64 213 60 223Q56 211 51 213Z' fill='none'/%3E%3Cpath d='M60 220L91 288Q60 279 29 288Z' fill='%230a1220'/%3E%3Cpath d='M60 220L79 262Q66 251 60 261Q54 249 46 251Z' fill='none'/%3E%3Cpath d='M60 258L102 326Q60 317 18 326Z' fill='%230a1220'/%3E%3Cpath d='M60 258L86 300Q68 289 60 299Q52 287 41 289Z' fill='none'/%3E%3Cpath d='M60 296L112 364Q60 355 8 364Z' fill='%230a1220'/%3E%3Cpath d='M60 296L92 338Q70 327 60 337Q50 325 36 327Z' fill='none'/%3E%3Cpath d='M56 361h8v19h-8z' fill='%230a1220'/%3E%3Cpath d='M150 242L166 296Q150 288 134 296Z' fill='%230a1220'/%3E%3Cpath d='M150 242L160 275Q153 266 150 274Q147 265 143 266Z' fill='none'/%3E%3Cpath d='M150 272L175 326Q150 318 125 326Z' fill='%230a1220'/%3E%3Cpath d='M150 272L165 305Q155 296 150 304Q145 295 139 296Z' fill='none'/%3E%3Cpath d='M150 302L183 356Q150 348 117 356Z' fill='%230a1220'/%3E%3Cpath d='M150 302L170 335Q157 326 150 334Q143 325 135 326Z' fill='none'/%3E%3Cpath d='M150 332L191 386Q150 378 109 386Z' fill='%230a1220'/%3E%3Cpath d='M150 332L176 365Q158 356 150 364Q142 355 131 356Z' fill='none'/%3E%3Cpath d='M147 383h6v15h-6z' fill='%230a1220'/%3E%3Cpath d='M235 258L247 298Q235 292 223 298Z' fill='%230a1220'/%3E%3Cpath d='M235 258L243 283Q237 276 235 282Q233 275 230 276Z' fill='none'/%3E%3Cpath d='M235 280L253 320Q235 314 217 320Z' fill='%230a1220'/%3E%3Cpath d='M235 280L246 305Q239 298 235 304Q231 297 227 298Z' fill='none'/%3E%3Cpath d='M235 302L259 342Q235 336 211 342Z' fill='%230a1220'/%3E%3Cpath d='M235 302L250 327Q240 320 235 326Q230 319 224 320Z' fill='none'/%3E%3Cpath d='M235 324L265 364Q235 358 205 364Z' fill='%230a1220'/%3E%3Cpath d='M235 324L254 349Q241 342 235 348Q229 341 221 342Z' fill='none'/%3E%3Cpath d='M233 361h4v11h-4z' fill='%230a1220'/%3E%3Cpath d='M330 300L339 330Q330 326 321 330Z' fill='%230a1220'/%3E%3Cpath d='M330 300L336 319Q332 314 330 318Q328 313 326 314Z' fill='none'/%3E%3Cpath d='M330 317L344 347Q330 343 316 347Z' fill='%230a1220'/%3E%3Cpath d='M330 317L339 336Q333 330 330 335Q327 330 324 330Z' fill='none'/%3E%3Cpath d='M330 334L348 364Q330 360 312 364Z' fill='%230a1220'/%3E%3Cpath d='M330 334L341 352Q334 347 330 352Q326 346 322 347Z' fill='none'/%3E%3Cpath d='M330 350L353 381Q330 376 307 381Z' fill='%230a1220'/%3E%3Cpath d='M330 350L344 369Q335 364 330 369Q325 363 320 364Z' fill='none'/%3E%3Cpath d='M328 379h3v8h-3z' fill='%230a1220'/%3E%3Cpath d='M1080 260L1090 293Q1080 289 1070 293Z' fill='%230a1220'/%3E%3Cpath d='M1080 260L1086 281Q1082 275 1080 280Q1078 274 1075 275Z' fill='none'/%3E%3Cpath d='M1080 278L1095 312Q1080 307 1065 312Z' fill='%230a1220'/%3E%3Cpath d='M1080 278L1089 299Q1083 293 1080 298Q1077 292 1073 293Z' fill='none'/%3E%3Cpath d='M1080 297L1100 330Q1080 325 1060 330Z' fill='%230a1220'/%3E%3Cpath d='M1080 297L1093 317Q1084 312 1080 317Q1076 311 1071 312Z' fill='none'/%3E%3Cpath d='M1080 315L1105 348Q1080 344 1055 348Z' fill='%230a1220'/%3E%3Cpath d='M1080 315L1096 336Q1085 330 1080 335Q1075 329 1069 330Z' fill='none'/%3E%3Cpath d='M1078 346h4v9h-4z' fill='%230a1220'/%3E%3Cpath d='M1345 246L1358 289Q1345 283 1332 289Z' fill='%230a1220'/%3E%3Cpath d='M1345 246L1353 273Q1348 265 1345 272Q1342 264 1339 265Z' fill='none'/%3E%3Cpath d='M1345 270L1365 313Q1345 307 1325 313Z' fill='%230a1220'/%3E%3Cpath d='M1345 270L1357 297Q1349 289 1345 296Q1341 288 1336 289Z' fill='none'/%3E%3Cpath d='M1345 294L1371 337Q1345 331 1319 337Z' fill='%230a1220'/%3E%3Cpath d='M1345 294L1361 321Q1350 313 1345 320Q1340 312 1333 313Z' fill='none'/%3E%3Cpath d='M1345 318L1378 361Q1345 355 1312 361Z' fill='%230a1220'/%3E%3Cpath d='M1345 318L1365 345Q1352 337 1345 344Q1338 336 1330 337Z' fill='none'/%3E%3Cpath d='M1343 359h5v12h-5z' fill='%230a1220'/%3E%3Cpath d='M1440 187L1463 261Q1440 251 1417 261Z' fill='%230a1220'/%3E%3Cpath d='M1440 187L1454 233Q1445 220 1440 231Q1435 218 1430 220Z' fill='none'/%3E%3Cpath d='M1440 228L1474 302Q1440 292 1406 302Z' fill='%230a1220'/%3E%3Cpath d='M1440 228L1461 274Q1447 261 1440 272Q1433 259 1425 261Z' fill='none'/%3E%3Cpath d='M1440 269L1485 343Q1440 333 1395 343Z' fill='%230a1220'/%3E%3Cpath d='M1440 269L1468 315Q1449 302 1440 313Q1431 300 1420 302Z' fill='none'/%3E%3Cpath d='M1440 310L1496 384Q1440 374 1384 384Z' fill='%230a1220'/%3E%3Cpath d='M1440 310L1475 356Q1451 343 1440 354Q1429 341 1415 343Z' fill='none'/%3E%3Cpath d='M1436 380h8v20h-8z' fill='%230a1220'/%3E%3Cpath d='M1545 224L1563 282Q1545 274 1527 282Z' fill='%230a1220'/%3E%3Cpath d='M1545 224L1556 260Q1549 250 1545 259Q1541 248 1537 250Z' fill='none'/%3E%3Cpath d='M1545 256L1571 314Q1545 306 1519 314Z' fill='%230a1220'/%3E%3Cpath d='M1545 256L1561 292Q1550 282 1545 291Q1540 280 1533 282Z' fill='none'/%3E%3Cpath d='M1545 288L1580 346Q1545 338 1510 346Z' fill='%230a1220'/%3E%3Cpath d='M1545 288L1567 324Q1552 314 1545 323Q1538 312 1529 314Z' fill='none'/%3E%3Cpath d='M1545 320L1589 378Q1545 370 1501 378Z' fill='%230a1220'/%3E%3Cpath d='M1545 320L1572 356Q1554 346 1545 355Q1536 344 1525 346Z' fill='none'/%3E%3Cpath d='M1542 374h6v16h-6z' fill='%230a1220'/%3E%3Cpath d='M1385 302L1396 337Q1385 332 1374 337Z' fill='%230a1220'/%3E%3Cpath d='M1385 302L1392 323Q1387 318 1385 323Q1383 317 1380 318Z' fill='none'/%3E%3Cpath d='M1385 321L1401 356Q1385 351 1369 356Z' fill='%230a1220'/%3E%3Cpath d='M1385 321L1395 343Q1388 337 1385 342Q1382 336 1378 337Z' fill='none'/%3E%3Cpath d='M1385 340L1406 375Q1385 370 1364 375Z' fill='%230a1220'/%3E%3Cpath d='M1385 340L1398 362Q1389 356 1385 361Q1381 355 1375 356Z' fill='none'/%3E%3Cpath d='M1385 360L1411 394Q1385 389 1359 394Z' fill='%230a1220'/%3E%3Cpath d='M1385 360L1401 381Q1390 375 1385 380Q1380 374 1373 375Z' fill='none'/%3E%3Cpath d='M1383 392h4v10h-4z' fill='%230a1220'/%3E%3Cpath d='M0 352C240 300 520 392 820 366S1330 312 1600 366V460H0Z' fill='url(%23c)'/%3E%3C/svg%3E") bottom center / 100% auto no-repeat,
+        linear-gradient(#05070c, #0c1424 48%, #1d2c47 80%);
+}
+
+@media (max-width: 1300px) {
+    #loginPage::before {
+        background-size: 1300px auto, auto;
+    }
+}
+
+/* Two sets of stars that brighten in turn */
+#loginPage::after,
+#loginPage .readOnlyContent::after {
+    top: 0;
+    height: 62vh;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+    animation: tv-twinkle 7s ease-in-out infinite alternate;
+}
+
+#loginPage::after {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='420'%3E%3Ccircle cx='125' cy='47' r='1' fill='%23dfe9ff' opacity='0.44'/%3E%3Ccircle cx='38' cy='169' r='0.8' fill='%23fff' opacity='0.48'/%3E%3Ccircle cx='279' cy='118' r='0.7' fill='%23fff' opacity='0.51'/%3E%3Ccircle cx='487' cy='15' r='0.8' fill='%23dfe9ff' opacity='0.47'/%3E%3Ccircle cx='163' cy='262' r='0.8' fill='%23fff' opacity='0.86'/%3E%3Ccircle cx='177' cy='164' r='0.7' fill='%23fff' opacity='0.50'/%3E%3Ccircle cx='147' cy='393' r='1.3' fill='%23dfe9ff' opacity='0.35'/%3E%3Ccircle cx='153' cy='294' r='0.8' fill='%23fff' opacity='0.60'/%3E%3Ccircle cx='311' cy='182' r='0.7' fill='%23fff' opacity='0.53'/%3E%3Ccircle cx='420' cy='22' r='0.6' fill='%23dfe9ff' opacity='0.73'/%3E%3Ccircle cx='148' cy='224' r='1' fill='%23dfe9ff' opacity='0.44'/%3E%3Ccircle cx='349' cy='31' r='0.7' fill='%23dfe9ff' opacity='0.52'/%3E%3Ccircle cx='186' cy='312' r='0.8' fill='%23fff' opacity='0.89'/%3E%3Ccircle cx='56' cy='29' r='0.7' fill='%23dfe9ff' opacity='0.81'/%3E%3Ccircle cx='319' cy='102' r='0.8' fill='%23fff' opacity='0.52'/%3E%3Ccircle cx='17' cy='151' r='0.6' fill='%23dfe9ff' opacity='0.79'/%3E%3Ccircle cx='495' cy='11' r='0.8' fill='%23dfe9ff' opacity='0.93'/%3E%3Ccircle cx='401' cy='173' r='1.3' fill='%23fff' opacity='0.53'/%3E%3Ccircle cx='102' cy='187' r='0.7' fill='%23dfe9ff' opacity='0.58'/%3E%3Ccircle cx='496' cy='140' r='0.6' fill='%23dfe9ff' opacity='0.38'/%3E%3Ccircle cx='91' cy='327' r='0.8' fill='%23dfe9ff' opacity='0.69'/%3E%3Ccircle cx='229' cy='89' r='0.7' fill='%23fff' opacity='0.39'/%3E%3Ccircle cx='32' cy='73' r='0.7' fill='%23fff' opacity='0.68'/%3E%3Ccircle cx='302' cy='136' r='0.6' fill='%23fff' opacity='0.85'/%3E%3Ccircle cx='154' cy='415' r='0.7' fill='%23dfe9ff' opacity='0.47'/%3E%3Ccircle cx='229' cy='207' r='0.7' fill='%23dfe9ff' opacity='0.62'/%3E%3Ccircle cx='335' cy='180' r='0.7' fill='%23dfe9ff' opacity='0.46'/%3E%3Ccircle cx='23' cy='108' r='1.3' fill='%23fff' opacity='0.81'/%3E%3Ccircle cx='218' cy='112' r='0.8' fill='%23fff' opacity='0.88'/%3E%3Ccircle cx='165' cy='52' r='1.3' fill='%23dfe9ff' opacity='0.93'/%3E%3Ccircle cx='338' cy='363' r='0.6' fill='%23dfe9ff' opacity='0.58'/%3E%3Ccircle cx='224' cy='387' r='1.3' fill='%23fff' opacity='0.55'/%3E%3Ccircle cx='340' cy='333' r='0.8' fill='%23dfe9ff' opacity='0.67'/%3E%3Ccircle cx='339' cy='287' r='0.8' fill='%23dfe9ff' opacity='0.90'/%3E%3Ccircle cx='494' cy='35' r='0.8' fill='%23fff' opacity='0.38'/%3E%3Ccircle cx='464' cy='57' r='0.8' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='356' cy='195' r='1' fill='%23dfe9ff' opacity='0.91'/%3E%3Ccircle cx='116' cy='5' r='0.7' fill='%23fff' opacity='0.72'/%3E%3Ccircle cx='136' cy='167' r='1' fill='%23fff' opacity='0.68'/%3E%3Ccircle cx='454' cy='87' r='1.3' fill='%23dfe9ff' opacity='0.84'/%3E%3Ccircle cx='292' cy='327' r='1.3' fill='%23dfe9ff' opacity='0.37'/%3E%3Ccircle cx='22' cy='249' r='1' fill='%23dfe9ff' opacity='0.71'/%3E%3Ccircle cx='75' cy='153' r='1.3' fill='%23fff' opacity='0.53'/%3E%3Ccircle cx='182' cy='35' r='1.3' fill='%23dfe9ff' opacity='0.58'/%3E%3Ccircle cx='407' cy='132' r='0.7' fill='%23dfe9ff' opacity='0.86'/%3E%3Ccircle cx='209' cy='36' r='1.3' fill='%23dfe9ff' opacity='0.66'/%3E%3C/svg%3E");
+}
+
+#loginPage .readOnlyContent::after {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='460'%3E%3Ccircle cx='297' cy='173' r='0.7' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='8' cy='231' r='1.3' fill='%23fff' opacity='0.55'/%3E%3Ccircle cx='596' cy='320' r='1' fill='%23fff' opacity='0.77'/%3E%3Ccircle cx='290' cy='332' r='0.7' fill='%23fff' opacity='0.49'/%3E%3Ccircle cx='74' cy='233' r='1.3' fill='%23fff' opacity='0.81'/%3E%3Ccircle cx='246' cy='341' r='0.6' fill='%23ffe7c2' opacity='0.47'/%3E%3Ccircle cx='146' cy='362' r='0.6' fill='%23ffe7c2' opacity='0.90'/%3E%3Ccircle cx='255' cy='158' r='0.6' fill='%23fff' opacity='0.78'/%3E%3Ccircle cx='7' cy='190' r='1' fill='%23ffe7c2' opacity='0.43'/%3E%3Ccircle cx='154' cy='337' r='0.6' fill='%23fff' opacity='0.42'/%3E%3Ccircle cx='370' cy='409' r='0.7' fill='%23ffe7c2' opacity='0.35'/%3E%3Ccircle cx='57' cy='248' r='0.6' fill='%23fff' opacity='0.69'/%3E%3Ccircle cx='344' cy='94' r='0.6' fill='%23ffe7c2' opacity='0.47'/%3E%3Ccircle cx='487' cy='321' r='0.7' fill='%23fff' opacity='0.91'/%3E%3Ccircle cx='459' cy='23' r='0.8' fill='%23fff' opacity='0.80'/%3E%3Ccircle cx='470' cy='264' r='0.6' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='258' cy='414' r='0.7' fill='%23fff' opacity='0.79'/%3E%3Ccircle cx='538' cy='240' r='1.3' fill='%23fff' opacity='0.87'/%3E%3Ccircle cx='73' cy='403' r='0.8' fill='%23ffe7c2' opacity='0.48'/%3E%3Ccircle cx='130' cy='432' r='0.6' fill='%23ffe7c2' opacity='0.83'/%3E%3Ccircle cx='212' cy='200' r='0.7' fill='%23fff' opacity='0.62'/%3E%3Ccircle cx='209' cy='44' r='0.8' fill='%23fff' opacity='0.66'/%3E%3Ccircle cx='39' cy='176' r='1.3' fill='%23ffe7c2' opacity='0.65'/%3E%3Ccircle cx='452' cy='116' r='0.6' fill='%23ffe7c2' opacity='0.74'/%3E%3Ccircle cx='65' cy='348' r='1.3' fill='%23ffe7c2' opacity='0.92'/%3E%3Ccircle cx='358' cy='67' r='0.8' fill='%23fff' opacity='0.77'/%3E%3Ccircle cx='557' cy='17' r='0.7' fill='%23ffe7c2' opacity='0.92'/%3E%3Ccircle cx='627' cy='278' r='0.6' fill='%23fff' opacity='0.39'/%3E%3Ccircle cx='136' cy='180' r='1.3' fill='%23fff' opacity='0.93'/%3E%3Ccircle cx='228' cy='68' r='1.3' fill='%23ffe7c2' opacity='0.43'/%3E%3Ccircle cx='59' cy='255' r='0.6' fill='%23fff' opacity='0.60'/%3E%3Ccircle cx='94' cy='258' r='1' fill='%23fff' opacity='0.75'/%3E%3Ccircle cx='177' cy='274' r='1.3' fill='%23ffe7c2' opacity='0.56'/%3E%3Ccircle cx='587' cy='129' r='0.7' fill='%23fff' opacity='0.83'/%3E%3C/svg%3E");
+    animation-duration: 5s;
+    animation-delay: -2.5s;
+}
+
+@keyframes tv-twinkle {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+}
+
+/* Somebody is watching TV in the cabin */
+#loginPage .readOnlyContent::before {
+    right: auto;
+    bottom: 4.06vw;
+    left: 71.3vw;
+    width: 11.9vw;
+    height: 11.9vw;
+    background: radial-gradient(closest-side, rgba(170, 200, 255, 0.5), rgba(150, 185, 255, 0.22) 35%, rgba(140, 180, 255, 0.07) 68%, transparent);
+    animation: tv-flicker 9s linear infinite;
+}
+
+@media (max-width: 1300px) {
+    #loginPage .readOnlyContent::before {
+        display: none;
+    }
+}
+
+@keyframes tv-flicker {
+    0%, 100% { opacity: 0.35; }
+    6% { opacity: 0.6; }
+    9% { opacity: 0.3; }
+    21% { opacity: 0.45; }
+    23% { opacity: 0.8; }
+    31% { opacity: 0.5; }
+    46% { opacity: 0.25; }
+    49% { opacity: 0.65; }
+    62% { opacity: 0.55; }
+    65% { opacity: 0.9; }
+    72% { opacity: 0.4; }
+    88% { opacity: 0.6; }
+}
+
+/* A shooting star now and then */
+#loginPage > div::after {
+    top: 0;
+    right: auto;
+    width: 9vw;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
+    opacity: 0;
+    animation: tv-shooting-star 47s linear infinite;
+}
+
+@keyframes tv-shooting-star {
+    0%, 14.99% { opacity: 0; transform: translate3d(12vw, 9vh, 0) rotate(16deg); }
+    15.2% { opacity: 1; }
+    16.6% { opacity: 0; transform: translate3d(48vw, 28vh, 0) rotate(16deg); }
+    16.61%, 63.99% { opacity: 0; transform: translate3d(88vw, 6vh, 0) rotate(160deg); }
+    64.2% { opacity: 0.8; }
+    65.4% { opacity: 0; transform: translate3d(58vw, 27vh, 0) rotate(160deg); }
+    65.41%, 100% { opacity: 0; transform: translate3d(12vw, 9vh, 0) rotate(16deg); }
+}
+/* END SIGN-IN SCENE */
+
+/* Abyss Spotlight and the Betts.TV banner sit right under the top bar */
+html.abyss-spotlight-visible .MuiAppBar-root + [aria-hidden="true"] {
+    height: 0 !important;
+    margin-bottom: 0;
+}
+
+/* No blur on TVs: solid panels instead */
+.layout-tv .skinHeader,
+.layout-tv .appfooter,
+.layout-tv #loginPage .manualLoginForm,
+.layout-tv #loginPage .loginDisclaimer,
+.layout-tv #loginPage .readOnlyContent > .emby-button {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.layout-tv #loginPage .manualLoginForm,
+.layout-tv #loginPage .loginDisclaimer,
+.layout-tv #loginPage .readOnlyContent > .emby-button {
+    background-color: rgba(18, 26, 44, 0.9);
+}
+
+/* Devices set to reduce motion get a still scene */
+@media (prefers-reduced-motion: reduce) {
+    #loginPage::after,
+    #loginPage .readOnlyContent::before,
+    #loginPage .readOnlyContent::after {
+        animation: none !important;
+    }
+
+    #loginPage > div::after {
+        display: none;
+    }
+}

@@ -1,0 +1,349 @@
+.skinHeader {
+    contain: layout style;
+}
+.MuiAppBar-root::before,
+.MuiAppBar-root::after,
+.skinHeader:not(.osdHeader)::before,
+.skinHeader:not(.osdHeader)::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 3px);
+    left: 0;
+    right: 0;
+    height: 34px;
+    pointer-events: none;
+    background: url(wire.svg) repeat-x;
+}
+.MuiAppBar-root::after,
+.skinHeader:not(.osdHeader)::after {
+    background-image: url(lights.svg);
+    animation: betts-blink 4s ease-in-out infinite;
+}
+@keyframes betts-blink {
+    0% {
+        opacity: 0;
+        background-position: 0 0;
+    }
+    12%,
+    38% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+        background-position: 0 0;
+    }
+    50.01% {
+        opacity: 0;
+        background-position: 0 -34px;
+    }
+    62%,
+    88% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        background-position: 0 -34px;
+    }
+}
+.MuiAppBar-root + [aria-hidden="true"] {
+    margin-bottom: 26px;
+}
+html.betts-banner-live .MuiAppBar-root + [aria-hidden="true"],
+html.abyss-spotlight-visible .MuiAppBar-root + [aria-hidden="true"],
+.transparentDocument .MuiAppBar-root + [aria-hidden="true"] {
+    margin-bottom: 0 !important;
+}
+.layout-tv .skinHeader {
+    margin-bottom: 1.8em;
+}
+.layout-desktop .homePage .tabContent,
+.layout-mobile .homePage .tabContent {
+    padding-top: 1.6em;
+}
+body:has(.MuiAppBar-root) .homePage .tabContent {
+    padding-top: 0;
+}
+.skinHeader.noHeaderRight::before,
+.skinHeader.noHeaderRight::after {
+    right: auto !important;
+    width: 62.5%;
+    transform: scale(1.6);
+    transform-origin: 0 0;
+}
+body:has(#loginPage:not(.hide)) .MuiAppBar-root::before,
+body:has(#loginPage:not(.hide)) .MuiAppBar-root::after {
+    right: auto;
+    width: 62.5%;
+    transform: scale(1.6);
+    transform-origin: 0 0;
+}
+.layout-desktop #loginPage,
+.layout-mobile #loginPage {
+    padding-top: 6.6em !important;
+}
+body:has(.MuiAppBar-root) #loginPage {
+    padding-top: 2.8em !important;
+}
+#loginPage::before {
+    background:
+        url(hill.svg) bottom center/100% auto no-repeat,
+        linear-gradient(#040916, #0d1d3d 45%, #35588c 85%);
+}
+@media (max-width: 1300px) {
+    #loginPage::before {
+        background-size:
+            1300px auto,
+            auto;
+    }
+}
+#loginPage > div::before {
+    background-image: url(logo.svg);
+    filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.45));
+}
+.layout-tv #loginPage > div::before {
+    filter: none;
+}
+#loginPage .readOnlyContent::before {
+    background: radial-gradient(closest-side, #ffc8684d, #ffc8681f 45%, transparent);
+}
+#loginPage > div::after {
+    animation: none;
+    opacity: 0;
+}
+#loginPage .loginDisclaimerContainer {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+#loginPage .betts-greeting {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 auto;
+    padding: 0.6em 1.2em;
+    border-radius: 99px;
+    background: rgba(18, 20, 34, 0.66);
+    color: #fff;
+    font-weight: 600;
+}
+#loginPage .betts-sound {
+    margin: 0 -0.5em 0 0.6em;
+    padding: 0.25em;
+    border: 0;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+#loginPage .betts-sound:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+#loginPage .betts-sound:focus {
+    outline: 0;
+    box-shadow:
+        0 0 0 2px #000,
+        0 0 0 4px #fff;
+}
+#loginPage .betts-sound .material-icons {
+    display: block;
+    font-size: 1.35em;
+}
+.backgroundContainer::before {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: 0;
+    left: -60px;
+    pointer-events: none;
+    will-change: transform;
+    top: -600px;
+    background: url(snow-small.svg);
+    animation: betts-fall-a 34s linear infinite;
+}
+.backgroundContainer::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: 0;
+    left: -60px;
+    pointer-events: none;
+    will-change: transform;
+    top: -800px;
+    background: url(snow-large.svg);
+    animation: betts-fall-b 26s linear infinite;
+}
+.betts-banner-art::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: 0;
+    left: -60px;
+    pointer-events: none;
+    will-change: transform;
+    top: -800px;
+    background: url(snow-large.svg);
+    animation: betts-fall-b 24s linear infinite;
+}
+#loginPage::after {
+    top: -800px;
+    right: -60px;
+    bottom: 0;
+    left: -60px;
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: url(snow-large.svg), url(snow-small.svg);
+    animation: betts-fall-b 30s linear infinite;
+}
+@keyframes betts-fall-a {
+    to {
+        transform: translate3d(0, 600px, 0);
+    }
+}
+@keyframes betts-fall-b {
+    to {
+        transform: translate3d(0, 800px, 0);
+    }
+}
+.layout-tv .backgroundContainer::after {
+    display: none;
+}
+.layout-tv .backgroundContainer::before {
+    top: -800px;
+    background: url(snow-large.svg);
+    animation: betts-fall-b 30s linear infinite;
+}
+.layout-tv #loginPage::after {
+    background: url(snow-large.svg);
+}
+#loginPage > div::after {
+    top: 0;
+    right: auto;
+    left: -27vw;
+    width: 54vw;
+    height: 8.9126vw;
+    border-radius: 0;
+    background: url(santa.svg) 0 0/100% 400% no-repeat;
+    opacity: 1;
+    transform: translate3d(-200vw, 0, 0);
+    will-change: transform;
+    animation:
+        betts-fly 172s linear infinite,
+        betts-frames 0.56s steps(4) infinite;
+}
+@media (max-width: 40em) {
+    #loginPage > div::after {
+        left: -50vw;
+        width: 100vw;
+        height: 16.505vw;
+    }
+}
+@keyframes betts-frames {
+    to {
+        background-position: 0 133.3333%;
+    }
+}
+@keyframes betts-fly {
+    0% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    1.73% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    1.74% {
+        transform: translate3d(-44vw, 20vh, 0) scale(0.8, 0.8) rotate(-4deg);
+    }
+    5.81% {
+        transform: translate3d(50vw, 12.5vh, 0) scale(0.8, 0.8) rotate(-2deg);
+    }
+    9.88% {
+        transform: translate3d(144vw, 11vh, 0) scale(0.8, 0.8) rotate(0deg);
+    }
+    9.89% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    22.66% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    22.67% {
+        transform: translate3d(125vw, 9vh, 0) scale(-0.42, 0.42) rotate(2deg);
+    }
+    27.91% {
+        transform: translate3d(50vw, 8vh, 0) scale(-0.42, 0.42) rotate(1deg);
+    }
+    33.14% {
+        transform: translate3d(-25vw, 13vh, 0) scale(-0.42, 0.42) rotate(0deg);
+    }
+    33.15% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    48.25% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    48.26% {
+        transform: translate3d(-54vw, 27vh, 0) scale(1, 1) rotate(-8deg);
+    }
+    51.45% {
+        transform: translate3d(50vw, 14.5vh, 0) scale(1, 1) rotate(-4deg);
+    }
+    54.65% {
+        transform: translate3d(154vw, 8vh, 0) scale(1, 1) rotate(0deg);
+    }
+    54.66% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    69.18% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    69.19% {
+        transform: translate3d(119vw, 17vh, 0) scale(-0.3, 0.3) rotate(-1deg);
+    }
+    75.29% {
+        transform: translate3d(50vw, 9.5vh, 0) scale(-0.3, 0.3) rotate(-0.5deg);
+    }
+    81.40% {
+        transform: translate3d(-19vw, 8vh, 0) scale(-0.3, 0.3) rotate(0deg);
+    }
+    81.41% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    87.78% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    87.79% {
+        transform: translate3d(139vw, 12vh, 0) scale(-0.7, 0.7) rotate(4deg);
+    }
+    91.57% {
+        transform: translate3d(50vw, 14vh, 0) scale(-0.7, 0.7) rotate(2deg);
+    }
+    95.35% {
+        transform: translate3d(-39vw, 22vh, 0) scale(-0.7, 0.7) rotate(0deg);
+    }
+    95.36% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+    100% {
+        transform: translate3d(-200vw, 0, 0);
+    }
+}
+.backgroundContainer.backgroundContainer-transparent::before,
+.backgroundContainer.backgroundContainer-transparent::after,
+.transparentDocument .skinHeader::before,
+.transparentDocument .skinHeader::after,
+.transparentDocument .MuiAppBar-root::before,
+.transparentDocument .MuiAppBar-root::after {
+    display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .backgroundContainer::before,
+    .backgroundContainer::after,
+    .betts-banner-art::after,
+    #loginPage::after,
+    .MuiAppBar-root::after,
+    .skinHeader::after {
+        animation: none !important;
+    }
+    #loginPage > div::after,
+    #loginPage .readOnlyContent::after {
+        display: none !important;
+    }
+}
