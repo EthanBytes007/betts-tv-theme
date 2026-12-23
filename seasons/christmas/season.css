@@ -1,3 +1,29 @@
+:root {
+    --tv-accent: #fff;
+    --tv-on-accent: #000;
+    --tv-lamp: #ffc46b;
+    --tv-bg: #06080c;
+    --tv-bg-glow: #182236;
+    --tv-surface: #161b25;
+    --tv-house: none;
+    --tv-blank: #48484c;
+    --tv-toast: #2c2c2e;
+    --tv-panel: 18, 26, 44;
+    --tv-glow: rgba(0, 0, 0, 0);
+}
+html:root,
+html:root[data-theme] {
+    --jf-palette-AppBar-defaultBg: rgba(9, 12, 19, 0.76);
+}
+.betts-banner .betts-banner-tag {
+    padding: 0.32em 0.85em;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+    -webkit-mask: none;
+    mask: none;
+}
 .skinHeader {
     contain: layout style;
 }
@@ -96,7 +122,9 @@ body:has(.MuiAppBar-root) #loginPage {
             auto;
     }
 }
-#loginPage > div::before {
+html #loginPage > div::before {
+    height: 5.6em;
+    margin-bottom: 1.5em;
     background-image: url(logo.svg);
     filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.45));
 }
@@ -104,11 +132,49 @@ body:has(.MuiAppBar-root) #loginPage {
     filter: none;
 }
 #loginPage .readOnlyContent::before {
+    z-index: -1;
+    top: auto;
+    right: auto;
+    bottom: 4.06vw;
+    left: 71.3vw;
+    width: 11.9vw;
+    height: 11.9vw;
     background: radial-gradient(closest-side, #ffc8684d, #ffc8681f 45%, transparent);
+    transform: none;
+    animation: betts-window 9s linear infinite;
 }
-#loginPage > div::after {
-    animation: none;
-    opacity: 0;
+@media (max-width: 1300px) {
+    #loginPage .readOnlyContent::before {
+        display: none;
+    }
+}
+@keyframes betts-window {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+    50% {
+        opacity: 0.9;
+    }
+}
+#loginPage .readOnlyContent::after {
+    z-index: -1;
+    bottom: auto;
+    height: 62vh;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+    background: url(stars.svg);
+    animation: betts-stars 5s ease-in-out infinite alternate;
+}
+@keyframes betts-stars {
+    from {
+        opacity: 0.35;
+        transform: none;
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 #loginPage .loginDisclaimerContainer {
     flex-wrap: wrap;
@@ -216,8 +282,11 @@ body:has(.MuiAppBar-root) #loginPage {
     background: url(snow-large.svg);
 }
 #loginPage > div::after {
+    z-index: -1;
     top: 0;
     right: auto;
+    bottom: auto;
+    transform-origin: 50% 50%;
     left: -27vw;
     width: 54vw;
     height: 8.9126vw;
@@ -346,4 +415,13 @@ body:has(.MuiAppBar-root) #loginPage {
     #loginPage .readOnlyContent::after {
         display: none !important;
     }
+}
+@media (max-width: 40em) {
+    #loginPage > div::before {
+        height: 3.6em;
+    }
+}
+.layout-tv #loginPage > div::before {
+    height: 3.7em;
+    margin-bottom: 0.7em;
 }

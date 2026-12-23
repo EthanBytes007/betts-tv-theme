@@ -1,3 +1,29 @@
+:root {
+    --tv-accent: #fff;
+    --tv-on-accent: #000;
+    --tv-lamp: #ffc46b;
+    --tv-bg: #06080c;
+    --tv-bg-glow: #182236;
+    --tv-surface: #161b25;
+    --tv-house: none;
+    --tv-blank: #48484c;
+    --tv-toast: #2c2c2e;
+    --tv-panel: 18, 26, 44;
+    --tv-glow: rgba(0, 0, 0, 0);
+}
+html:root,
+html:root[data-theme] {
+    --jf-palette-AppBar-defaultBg: rgba(9, 12, 19, 0.76);
+}
+.betts-banner .betts-banner-tag {
+    padding: 0.32em 0.85em;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+    -webkit-mask: none;
+    mask: none;
+}
 #loginPage::before {
     background: none;
 }
@@ -80,7 +106,9 @@
         transform: translate(-50%, -50%) scale(0.9);
     }
 }
-#loginPage > div::before {
+html #loginPage > div::before {
+    height: 5.6em;
+    margin-bottom: 1.5em;
     background-image: url(logo.svg);
     filter: drop-shadow(0 0 26px rgba(255, 200, 100, 0.35));
 }
@@ -404,4 +432,13 @@ body:has(#loginPage:not(.hide)) .MuiAppBar-root::after {
     #loginPage .readOnlyContent::after {
         display: none !important;
     }
+}
+@media (max-width: 40em) {
+    #loginPage > div::before {
+        height: 3.6em;
+    }
+}
+.layout-tv #loginPage > div::before {
+    height: 3.7em;
+    margin-bottom: 0.7em;
 }

@@ -4,7 +4,7 @@
 
 First release.
 
-- Everyday theme (draft: it will be refined after the seasons are done)
+- Everyday theme: a classic movie theatre, with curtains that open on the sign-in page
 - New Year's: city skyline, live countdown, ball drop and midnight fireworks
 - Christmas: snowy cabin, Santa's sleigh, string lights and music
 - Banner of newly added titles

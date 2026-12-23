@@ -1,0 +1,1238 @@
+/* ==========================================================================
+   Betts.TV: the year-round theme for Jellyfin
+   Paste into Dashboard > Branding > Custom CSS, then Save and refresh.
+   Loads nothing from outside your server.
+
+   1. Settings   2. Theme   3. Sign-in page layout and scene
+   Seasonal looks come from the Betts.TV loader, which switches them by date.
+   Made from theme/src by theme/build.mjs: change those files, not this one.
+   ========================================================================== */
+
+/* ---------- 1. SETTINGS --------------------------------------------------- */
+:root {
+    /* Look */
+    --tv-accent: #fff8ec;       /* buttons, selected items, progress */
+    --tv-on-accent: #160a0b;    /* text on top of the accent */
+    --tv-lamp: #f0b95a;       /* Betts.TV brass: progress, spinners, small touches */
+    --tv-bg: #0a0607;
+    --tv-bg-glow: #35101a;    /* soft light at the top of the page */
+    --tv-surface: #1f1315;    /* menus and dialogs */
+    --tv-house: url("@@house.svg@@"); /* velvet at the top of every page */
+    --tv-blank: #4d383b;      /* tiles without artwork */
+    --tv-toast: #2e2022;      /* small messages */
+    --tv-panel: 34, 14, 17;   /* sign-in panels, as red, green, blue */
+    --tv-glow: rgba(255, 196, 120, 0.26); /* light around the tile you point at */
+    --tv-radius: 14px;        /* poster corners */
+    --skip-hide-duration: 8s; /* kept from your earlier CSS: skip button timing */
+    --tv-poster: 25vw;        /* poster size on movie and series pages */
+    --tv-thumbnail: 38vw;     /* thumbnail size on episode pages */
+    --tv-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, "Noto Sans", sans-serif;
+}
+
+/* ---------- 2. THEME ------------------------------------------------------ */
+html:root,
+html:root[data-theme] {
+    --jf-card-borderRadius: var(--tv-radius);
+    --jf-palette-primary-main: var(--tv-accent);
+    --jf-palette-primary-mainChannel: 255 255 255;
+    --jf-palette-primary-light: var(--tv-accent);
+    --jf-palette-primary-dark: #d8d8dc;
+    --jf-palette-primary-contrastText: var(--tv-on-accent);
+    --jf-palette-secondary-main: var(--tv-accent);
+    --jf-palette-secondary-contrastText: var(--tv-on-accent);
+    --jf-palette-background-default: var(--tv-bg);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-background-paper: var(--tv-surface);
+    --jf-palette-text-primary: #fff;
+    --jf-palette-text-secondary: rgba(235, 235, 245, 0.68);
+    --jf-palette-divider: rgba(255, 255, 255, 0.12);
+    --jf-palette-action-hover: rgba(255, 255, 255, 0.1);
+    --jf-palette-action-focus: rgba(255, 255, 255, 0.16);
+    --jf-palette-action-active: #fff;
+    --jf-palette-AppBar-defaultBg: rgba(18, 9, 10, 0.76);
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-Button-inheritContainedBg: rgba(255, 255, 255, 0.16);
+    --jf-palette-Button-inheritContainedHoverBg: rgba(255, 255, 255, 0.26);
+    --jf-palette-FilledInput-bg: rgba(255, 255, 255, 0.1);
+    --jf-palette-FilledInput-borderColor: transparent;
+    --jf-palette-SnackbarContent-bg: var(--tv-toast);
+    --jf-palette-SnackbarContent-color: #fff;
+}
+
+html,
+body,
+.MuiButton-root,
+.MuiTypography-root,
+.MuiInputBase-root,
+.MuiChip-root,
+.MuiMenuItem-root,
+.emby-button,
+.emby-input,
+.emby-select,
+.emby-textarea {
+    font-family: var(--tv-font) !important;
+}
+
+html {
+    background: var(--tv-bg);
+    color: #fff;
+}
+
+/* Keep pages from sliding sideways */
+#reactRoot {
+    overflow-x: clip;
+}
+
+/* Page background */
+.backgroundContainer {
+    background: var(--tv-house) top/100% 56vh no-repeat, radial-gradient(120% 70% at 50% 0, var(--tv-bg-glow), transparent 75%) var(--tv-bg) !important;
+}
+
+.backgroundContainer.withBackdrop {
+    background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.92)) !important;
+    opacity: 1;
+}
+
+.backgroundContainer.backgroundContainer-transparent {
+    background: none !important;
+}
+
+/* Colors for Jellyfin 10.11, which sets them directly on each element */
+.skinHeader,
+html {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.collapseContent,
+.nowPlayingPlaylist,
+.nowPlayingContextMenu {
+    background-color: var(--tv-surface);
+}
+
+.fab,
+.raised {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.raised:hover,
+.fab:hover {
+    background: rgba(255, 255, 255, 0.26);
+}
+
+.button-submit,
+.button-submit:hover,
+.button-submit:focus,
+.emby-button.show-focus:focus,
+.navMenuOption-selected,
+.selectionCommandsPanel,
+.guide-date-tab-button.show-focus:focus,
+.alphaPickerButton-tv:focus,
+.emby-select-tv-withcolor:focus,
+.guide-channelHeaderCell:focus,
+.programCell:focus {
+    background: var(--tv-accent) !important;
+    color: var(--tv-on-accent) !important;
+}
+
+.button-delete {
+    background: #d7373f;
+    color: #fff;
+}
+
+.button-link,
+.button-flat:hover,
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused,
+.upNextDialog-countdownText,
+.emby-tab-button:hover,
+.emby-tab-button.show-focus:focus,
+.guide-date-tab-button:focus,
+.guide-date-tab-button.emby-tab-button-active,
+.alphaPickerButton-selected,
+.metadataSidebarIcon,
+.paper-icon-button-light:hover:not(:disabled),
+.paper-icon-button-light:active:not(:disabled),
+.paper-icon-button-light.show-focus:focus {
+    color: #fff;
+}
+
+.paper-icon-button-light:hover:not(:disabled),
+.paper-icon-button-light:active:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.buttonActive {
+    color: #ffd54a !important;
+}
+
+.ratingbutton-icon-withrating,
+.playstatebutton-icon-played {
+    color: #ff5a5f !important;
+}
+
+.cardText-secondary,
+.fieldDescription,
+.listItem .secondary,
+.nowPlayingBarSecondaryText,
+.secondaryText {
+    color: rgba(235, 235, 245, 0.68);
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.emby-select-withcolor > option {
+    background: var(--tv-surface);
+    color: #fff;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus,
+.emby-checkbox:checked + span + .checkboxOutline {
+    border-color: var(--tv-accent) !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    background-color: var(--tv-accent);
+}
+
+.itemProgressBarForeground {
+    background-color: var(--tv-lamp);
+}
+
+.itemProgressBarForeground-recording {
+    background-color: #ff5a5f;
+}
+
+.itemSelectionPanel {
+    border-color: var(--tv-accent);
+}
+
+.progressring-spiner {
+    border-color: var(--tv-lamp);
+}
+
+.listItem:hover,
+.navMenuOption:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.listItem:focus {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.listItem-border {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.detailTableBodyRow-shaded:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.mediaInfoText {
+    background: none;
+    border: 1px solid currentColor;
+    color: inherit;
+}
+
+.toast {
+    background: var(--tv-toast);
+    color: #fff;
+}
+
+.noBackdropTransparency .detailPagePrimaryContainer,
+.noBackdropTransparency .detailPageSecondaryContainer {
+    background: none;
+}
+
+/* Headings */
+h1, h2, h3,
+.sectionTitle,
+.pageTitle {
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.sectionTitle-cards,
+.sectionTitleContainer .sectionTitle {
+    font-size: 1.4em;
+}
+
+/* Top bar */
+.MuiAppBar-root {
+    background-image: none !important;
+}
+
+.MuiAppBar-colorDefault,
+.skinHeader-withBackground:not(.osdHeader) {
+    background-color: var(--jf-palette-AppBar-defaultBg) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6) !important;
+    box-shadow: none !important;
+}
+
+.skinHeader.semiTransparent {
+    background-color: transparent;
+}
+
+.MuiAppBar-root .MuiButton-text {
+    border-radius: 99px;
+    padding: 5px 14px;
+    font-weight: 600;
+}
+
+.MuiAppBar-root .MuiButtonGroup-root .MuiButton-text {
+    border-color: transparent;
+}
+
+.MuiAppBar-root .MuiToolbar-root ~ .MuiToolbar-root .MuiTypography-root {
+    font-weight: 700;
+}
+
+.MuiAppBar-root .MuiButton-textInherit:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.MuiAppBar-root .MuiButton-textPrimary[href] {
+    background: var(--tv-accent);
+    color: var(--tv-on-accent);
+}
+
+.emby-tab-button {
+    padding: 0.55em 1.15em;
+    margin: 0.55em 0.1em;
+    border-radius: 99px;
+}
+
+.emby-tab-button-active,
+.emby-tab-button-active:hover {
+    background: var(--tv-accent);
+    color: var(--tv-on-accent) !important;
+}
+
+/* Your logo in the top bar */
+.pageTitleWithDefaultLogo,
+.layout-tv .pageTitleWithDefaultLogo {
+    width: 7.6em;
+    background-image: url("@@logo.svg@@");
+}
+
+/* Posters and tiles */
+.cardBox:not(.visualCardBox) .cardPadder,
+.visualCardBox,
+.paperList {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.cardContent,
+.cardImageContainer,
+.cardPadder,
+.blurhash-canvas,
+.cardOverlayContainer {
+    border-radius: var(--tv-radius) !important;
+}
+
+.cardScalable {
+    border-radius: var(--tv-radius);
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s;
+}
+
+.cardText {
+    padding-top: 0.15em;
+}
+
+.cardText-first {
+    padding-top: 0.6em;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Room for tiles to grow without being clipped by their row */
+.card,
+.card:not(.show-animation) {
+    contain: layout style;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        z-index: 2;
+    }
+
+    .card:hover .cardScalable {
+        transform: scale(1.055);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 54px var(--tv-glow);
+    }
+
+    .cardOverlayContainer {
+        background: rgba(0, 0, 0, 0.35);
+    }
+}
+
+/* Remote control and keyboard focus */
+.card.show-focus:focus .cardScalable {
+    transform: scale(1.06);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 54px var(--tv-glow);
+}
+
+/* TVs always show where the remote is, with a method older TVs understand */
+.layout-tv .card:focus .cardScalable {
+    border-color: transparent !important;
+    box-shadow: 0 0 0 4px #fff, 0 20px 44px rgba(0, 0, 0, 0.65);
+}
+
+.layout-tv .detailButton.show-focus:focus {
+    transform: none;
+}
+
+.layout-tv .emby-button:focus,
+.layout-tv .paper-icon-button-light:focus {
+    box-shadow: 0 0 0 3px #000, 0 0 0 6px #fff;
+}
+
+.layout-desktop .card:focus-visible .cardScalable,
+.layout-desktop .emby-button:focus-visible,
+.layout-desktop .paper-icon-button-light:focus-visible {
+    outline: 3px solid #fff !important;
+    outline-offset: 3px;
+}
+
+/* Cast as circles */
+.personCard .cardContent,
+.personCard .cardImageContainer,
+.personCard .cardPadder,
+.personCard .cardScalable,
+.personCard .cardOverlayContainer,
+.personCard .blurhash-canvas {
+    border-radius: 50% !important;
+}
+
+.personCard .cardPadder {
+    padding-bottom: 100%;
+}
+
+.personCard .cardImageContainer {
+    background-position: center 20%;
+}
+
+.personCard .cardText {
+    text-align: center;
+}
+
+/* Progress and badges */
+.itemProgressBar {
+    height: 5px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.innerCardFooter {
+    background: none;
+}
+
+.innerCardFooter .itemProgressBar {
+    margin: 0 10px 10px;
+}
+
+.itemProgressBarForeground {
+    border-radius: 9px;
+}
+
+.cardIndicators {
+    top: 8px;
+}
+
+[dir="ltr"] .cardIndicators {
+    right: 8px;
+}
+
+.countIndicator,
+.playedIndicator,
+.mediaSourceIndicator {
+    background: rgba(30, 30, 32, 0.78);
+    color: #fff;
+    box-shadow: none;
+}
+
+.playedIndicator > svg,
+.countIndicator > svg {
+    fill: #fff !important;
+}
+
+.MuiLinearProgress-root {
+    background-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.MuiLinearProgress-bar {
+    background-color: var(--tv-lamp) !important;
+}
+
+/* Tiles without artwork */
+.defaultCardBackground1,
+.defaultCardBackground2,
+.defaultCardBackground3,
+.defaultCardBackground4,
+.defaultCardBackground5 {
+    background: linear-gradient(var(--tv-blank), var(--tv-toast));
+}
+
+/* Buttons and fields */
+.checkboxIcon-checked {
+    color: var(--tv-on-accent) !important;
+}
+
+.emby-button.raised,
+.MuiButton-contained {
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.MuiButtonGroup-root {
+    box-shadow: none;
+}
+
+.MuiButtonGroup-firstButton.MuiButton-contained {
+    border-radius: 12px 0 0 12px;
+}
+
+.MuiButtonGroup-lastButton.MuiButton-contained {
+    border-radius: 0 12px 12px 0;
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    border-radius: 10px;
+    border-width: 2px;
+}
+
+.mdl-slider-background-lower {
+    background-color: var(--tv-lamp);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: var(--tv-accent);
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: var(--tv-accent);
+}
+
+.button-accent-flat {
+    color: var(--tv-accent) !important;
+}
+
+.button-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Menus and dialogs */
+.dialog,
+.MuiMenu-paper,
+.MuiPopover-paper {
+    background: rgba(44, 28, 31, 0.95) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+
+.dialog-fullscreen,
+.actionsheet-fullscreen {
+    border-radius: 0 !important;
+}
+
+.formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear) {
+    background: none;
+}
+
+.mainDrawer,
+.MuiDrawer-paper {
+    background: var(--tv-surface) !important;
+}
+
+.navMenuOption-selected {
+    border-radius: 10px !important;
+}
+
+.listItem {
+    border-radius: 10px;
+}
+
+/* Sign-in page */
+#loginPage {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: auto;
+    min-height: calc(100vh - 80px);
+    padding: 2.8em 0 8vh !important;
+}
+
+#loginPage > div {
+    width: 100%;
+    margin: auto 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box;
+}
+
+#loginPage h1 {
+    margin: 0 0 0.8em !important;
+    font-size: 1.5em;
+    letter-spacing: -0.015em;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Betts.TV logo */
+#loginPage > div::before {
+    content: "";
+    display: block;
+    width: 33em;
+    max-width: 82vw;
+    height: 7.4em;
+    margin: 0 auto 1.1em;
+    background: url("@@logo-marquee.svg@@") center / contain no-repeat;
+}
+
+@media (max-width: 40em) {
+    #loginPage > div::before {
+        height: 4.9em;
+    }
+}
+
+/* Your logo is the star here, so the Jellyfin one steps aside on this page */
+.skinHeader.noHeaderRight .headerLeft {
+    visibility: hidden;
+}
+
+body:has(#loginPage:not(.hide)) .MuiAppBar-root .MuiToolbar-root {
+    visibility: hidden;
+}
+
+/* Profiles: a row of round pictures */
+#loginPage #divUsers .card {
+    margin: 0.3em 0.7em;
+}
+
+#loginPage #divUsers .card {
+    width: 10em;
+}
+
+#loginPage .cardBox {
+    margin: 0.4em;
+}
+
+#loginPage .cardScalable,
+#loginPage .cardPadder,
+#loginPage .cardContent,
+#loginPage .cardImageContainer {
+    border-radius: 50% !important;
+}
+
+#loginPage .cardText {
+    padding-top: 0.7em;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 40em) {
+    #loginPage #divUsers .card {
+        margin: 0.1em 0.15em;
+        width: 6.8em;
+    }
+}
+
+/* Name and password: a frosted panel */
+#loginPage .manualLoginForm {
+    max-width: 23em;
+    padding: 1.4em 1.8em 1.2em;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 28px;
+    background: rgba(var(--tv-panel), 0.55);
+    -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    backdrop-filter: blur(28px) saturate(1.5);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+#loginPage .manualLoginForm h1 {
+    margin-bottom: 0.5em !important;
+    font-size: 1.35em;
+}
+
+#loginPage .manualLoginForm .emby-input {
+    padding: 0.75em 0.9em;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+#loginPage .inputLabel {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+#loginPage .manualLoginForm .emby-button {
+    border-radius: 99px;
+}
+
+/* Other ways in: small pills under the profiles */
+#loginPage .readOnlyContent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 44em;
+    margin: 1.2em auto 0 !important;
+}
+
+#loginPage .readOnlyContent > .emby-button {
+    width: auto;
+    margin: 0.3em;
+    padding: 0.65em 1.3em;
+    border-radius: 99px;
+    background: rgba(var(--tv-panel), 0.5);
+    color: #fff;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+#loginPage .readOnlyContent > .emby-button:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+#loginPage .loginDisclaimerContainer {
+    flex-basis: 100%;
+    margin-top: 0.6em;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Jingle player, if one is in the login disclaimer */
+#loginPage .loginDisclaimer {
+    padding: 0.7em 1.1em;
+    border-radius: 24px;
+    background: rgba(var(--tv-panel), 0.62);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+#loginPage .loginDisclaimer p {
+    margin: 0.2em 0;
+}
+
+#loginPage .loginDisclaimer audio {
+    display: block;
+    width: 17em;
+    height: 40px;
+    margin: 0.5em auto 0;
+    border-radius: 99px;
+    color-scheme: dark;
+    opacity: 0.92;
+}
+
+#loginPage .loginDisclaimer:empty {
+    display: none;
+}
+
+/* If you use your own splash image, keep it visible */
+body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
+    background: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Details page */
+.detailRibbon,
+.layout-desktop .detailRibbon {
+    background: none;
+}
+
+.itemName {
+    font-weight: 700;
+}
+
+/* The poster or episode thumbnail leads the page, with the title beside it.
+   Artwork, when an item has it, sits dimmed in the background. */
+
+.layout-desktop body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), transparent 20%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.3)),
+        linear-gradient(transparent 45%, rgba(0, 0, 0, 0.85)) !important;
+}
+
+.layout-desktop #itemDetailPage .itemBackdrop {
+    height: 17vh;
+}
+
+.layout-desktop #itemDetailPage .detailPageWrapperContainer,
+.layout-tv #itemDetailPage .detailPageWrapperContainer {
+    background: linear-gradient(transparent, rgba(10, 6, 7, 0.92) 75vh, var(--tv-bg) 100vh) !important;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 2.8vw;
+    padding-left: 3.3%;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer {
+    grid-row: 1 / span 2;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailRibbon,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailRibbon,
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailPagePrimaryContent,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailPagePrimaryContent {
+    grid-column: 2;
+}
+
+/* Posters are tall and episode thumbnails are wide */
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card {
+    float: none;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--tv-poster);
+    min-width: 230px;
+    max-width: none;
+    max-height: none;
+    margin: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card.backdropCard,
+.layout-tv #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer .card.backdropCard {
+    width: var(--tv-thumbnail);
+    min-width: 320px;
+}
+
+.layout-desktop #itemDetailPage .detailImageContainer .cardScalable,
+.layout-tv #itemDetailPage .detailImageContainer .cardScalable {
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.layout-desktop #itemDetailPage .detailRibbon,
+.layout-tv #itemDetailPage .detailRibbon {
+    display: block;
+    height: auto;
+    margin-top: 0;
+    padding-left: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContent,
+.layout-tv #itemDetailPage .detailPagePrimaryContent {
+    padding-left: 0 !important;
+    padding-top: 0.5em;
+}
+
+.layout-desktop #itemDetailPage .detailPageSecondaryContainer,
+.layout-tv #itemDetailPage .detailPageSecondaryContainer {
+    margin-left: 0 !important;
+    padding-left: 3.3% !important;
+}
+
+.layout-desktop #itemDetailPage .detailPageSecondaryContainer > .detailPageContent,
+.layout-tv #itemDetailPage .detailPageSecondaryContainer > .detailPageContent {
+    padding-left: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .itemName:not(.originalTitle),
+.layout-tv #itemDetailPage .itemName:not(.originalTitle) {
+    max-width: 14em;
+    margin: 0 0 0.12em;
+    padding-bottom: 0.14em;
+    font-size: 2.8em;
+    font-size: clamp(2.1em, 3.6vw, 3.6em);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    white-space: normal;
+}
+
+.layout-desktop #itemDetailPage .itemName.subtitle,
+.layout-tv #itemDetailPage .itemName.subtitle,
+.layout-desktop #itemDetailPage .parentName ~ .itemName,
+.layout-tv #itemDetailPage .parentName ~ .itemName {
+    font-size: 1.6em;
+    letter-spacing: -0.01em;
+}
+
+.layout-desktop #itemDetailPage .itemName.subtitle,
+.layout-tv #itemDetailPage .itemName.subtitle {
+    margin-left: 0;
+    padding-left: 0;
+}
+
+/* Don't let a plain black strip show when there is no artwork */
+.layout-desktop #itemDetailPage .itemBackdrop {
+    background-image: none !important;
+}
+
+.layout-desktop .detailLogo {
+    display: none;
+}
+
+.itemOverview,
+.detailSectionContent .overview {
+    max-width: 44em;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.tagline {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.mediaInfoText,
+.mediaInfoOfficialRating {
+    border-radius: 5px;
+}
+
+.detailButton {
+    width: 3.1em;
+    height: 3.1em;
+    margin: 0 0.6em 0 0 !important;
+    padding: 0 !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.detailButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+/* The first play button is the wide one */
+.detailButton.btnPlay,
+.detailButton.btnPlay:hover {
+    width: 9em;
+    border-radius: 12px;
+    background: var(--tv-accent);
+    color: var(--tv-on-accent);
+}
+
+.layout-mobile .detailButton {
+    width: 2.75em;
+    height: 2.75em;
+    margin-right: 0.4em !important;
+}
+
+.layout-mobile .detailButton.btnPlay {
+    width: 5.5em;
+}
+
+.layout-mobile .mainDetailButtons {
+    flex-wrap: wrap;
+    row-gap: 0.5em;
+}
+
+.detailTrackSelect,
+.trackSelections .emby-select {
+    border-radius: 8px;
+}
+
+/* The home banner: a bigger picture that slowly moves in, and an admission ticket for the label */
+@media (min-width: 50.01em) and (min-height: 47.01em) {
+    .layout-desktop .betts-banner {
+        height: 74vh;
+        max-height: 900px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .layout-desktop .betts-banner .betts-banner-img {
+        transition: opacity 1s ease, transform 0s 1s;
+    }
+
+    .layout-desktop .betts-banner .betts-banner-img.is-on {
+        transform: scale(1.07);
+        transition: opacity 1s ease, transform 11s linear;
+    }
+}
+
+.betts-banner .betts-banner-tag {
+    padding: 0.42em 1.35em;
+    border-radius: 3px;
+    background: linear-gradient(#ffd98f, #e6a648);
+    color: #2a0d0c;
+    font-weight: 700;
+    -webkit-mask:
+        radial-gradient(circle at 0 50%, transparent 0.42em, #000 0.46em) left/51% 100% no-repeat,
+        radial-gradient(circle at 100% 50%, transparent 0.42em, #000 0.46em) right/51% 100% no-repeat;
+    mask:
+        radial-gradient(circle at 0 50%, transparent 0.42em, #000 0.46em) left/51% 100% no-repeat,
+        radial-gradient(circle at 100% 50%, transparent 0.42em, #000 0.46em) right/51% 100% no-repeat;
+}
+
+/* Loading: a film countdown leader */
+.docspinner {
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    background: url("@@leader.svg@@") center/contain no-repeat;
+}
+
+.docspinner > * {
+    display: none;
+}
+
+.docspinner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: url("@@leader-hand.svg@@") center/contain no-repeat;
+    animation: tv-leader 1s linear infinite;
+}
+
+@keyframes tv-leader {
+    to { transform: rotate(360deg); }
+}
+
+/* Music bar */
+.appfooter:not(:empty) {
+    background: rgba(30, 18, 20, 0.88);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+}
+
+/* Video controls */
+.videoOsdBottom {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.osdTitle {
+    font-size: 1.6em;
+}
+
+* {
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+/* ---------- 3. SIGN-IN PAGE LAYOUT AND SCENE ------------------------------ */
+
+/* Shared by every season, so seasonal looks only change the scenery */
+.layout-tv .skinHeader {
+    contain: layout style;
+}
+
+.layout-tv .itemDetailPage {
+    padding-top: 5.6em !important;
+}
+
+/* TVs use larger text, so the sign-in page is tightened to fit one screen */
+.layout-tv #loginPage {
+    min-height: 0;
+    padding: 2.2em 0 0 !important;
+}
+
+.layout-tv #loginPage > div::before {
+    height: 4.6em;
+    margin-bottom: 0.5em;
+}
+
+.layout-tv #loginPage h1 {
+    margin-bottom: 0.4em !important;
+    font-size: 1.25em;
+}
+
+.layout-tv #loginPage #divUsers .card {
+    width: 7.2em;
+}
+
+.layout-tv #loginPage .cardText {
+    padding-top: 0.4em;
+    font-size: 0.95em;
+}
+
+.layout-tv #loginPage .cardBox-bottompadded {
+    margin-bottom: 0.5em !important;
+}
+
+.layout-tv #loginPage .readOnlyContent {
+    margin-top: 0.4em !important;
+    font-size: 0.8em;
+}
+
+.layout-tv #loginPage .manualLoginForm {
+    padding: 0.8em 1.4em 0.7em;
+    font-size: 0.8em;
+}
+
+.layout-tv #loginPage .inputContainer,
+.layout-tv #loginPage .checkboxContainer {
+    margin-bottom: 0.7em;
+}
+
+/* Sign-in page under the older fixed header */
+.layout-desktop #loginPage,
+.layout-mobile #loginPage {
+    min-height: 100vh;
+    padding-top: 5em !important;
+}
+
+body:has(.MuiAppBar-root) #loginPage {
+    min-height: calc(100vh - 80px);
+    padding-top: 1.6em !important;
+}
+
+.skinHeader.noHeaderRight {
+    background: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none !important;
+}
+
+/* SIGN-IN SCENE: the picture house. The curtains open onto the screen.
+   Delete from here to END SIGN-IN SCENE to see your own splash image instead. */
+#loginPage {
+    isolation: isolate;
+}
+
+#loginPage::before,
+#loginPage::after,
+#loginPage > div::after,
+#loginPage .readOnlyContent::before,
+#loginPage .readOnlyContent::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* The screen */
+#loginPage::before {
+    z-index: -4;
+    background: radial-gradient(ellipse 62% 66% at 50% 44%, #57463e, #3a2b28 42%, #1c1113 78%, #0d0608);
+}
+
+/* The sign lights up the screen behind it */
+#loginPage > div::before {
+    filter: drop-shadow(0 0 30px rgba(255, 170, 80, 0.42));
+}
+
+.layout-tv #loginPage > div::before {
+    filter: none;
+}
+
+/* The curtains: two halves that gather towards the sides */
+#loginPage > div::after,
+#loginPage .readOnlyContent::before {
+    z-index: -3;
+    width: 51vw;
+    background: url("@@curtain.svg@@") center/100% 100% no-repeat;
+}
+
+#loginPage .readOnlyContent::before {
+    right: auto;
+    transform: scaleX(0.34);
+    transform-origin: 0 0;
+    animation: tv-curtain 3.6s cubic-bezier(0.55, 0.05, 0.2, 1) 0.5s backwards;
+}
+
+#loginPage > div::after {
+    left: auto;
+    transform: scaleX(0.34);
+    transform-origin: 100% 0;
+    animation: tv-curtain 3.6s cubic-bezier(0.55, 0.05, 0.2, 1) 0.5s backwards;
+}
+
+@keyframes tv-curtain {
+    from { transform: scaleX(1); }
+}
+
+/* Light from the projection booth */
+#loginPage .readOnlyContent::after {
+    z-index: -2;
+    top: -40px;
+    right: -40px;
+    bottom: -40px;
+    left: -40px;
+    background: url("@@projector.svg@@") center/cover no-repeat;
+    opacity: 0.8;
+    animation: tv-projector 11s ease-in-out infinite alternate;
+}
+
+@keyframes tv-projector {
+    0% { opacity: 0.6; transform: translate3d(0, 0, 0); }
+    23% { opacity: 0.86; }
+    27% { opacity: 0.7; }
+    52% { opacity: 0.95; }
+    58% { opacity: 0.78; }
+    81% { opacity: 0.9; }
+    100% { opacity: 0.7; transform: translate3d(-14px, 22px, 0); }
+}
+
+/* In front: the valance, the footlights and two rows of seats */
+#loginPage::after {
+    background:
+        url("@@seats-near.svg@@") bottom -5vh center/auto 15vh repeat-x,
+        url("@@seats-far.svg@@") bottom 4.5vh center/auto 9vh repeat-x,
+        url("@@stage.svg@@") bottom 9.5vh center/auto 8vh repeat-x,
+        url("@@valance.svg@@") top center/auto 13vh repeat-x;
+}
+
+@media (max-width: 40em) {
+    #loginPage .readOnlyContent::before {
+        transform: scaleX(0.2);
+    }
+
+    #loginPage > div::after {
+        transform: scaleX(0.2);
+    }
+
+    #loginPage::after {
+        background-size: auto 11vh, auto 6.5vh, auto 6vh, auto 9vh;
+        background-position: bottom -4vh center, bottom 3vh center, bottom 6.5vh center, top center;
+    }
+}
+/* END SIGN-IN SCENE */
+
+/* Abyss Spotlight and the Betts.TV banner sit right under the top bar */
+html.abyss-spotlight-visible .MuiAppBar-root + [aria-hidden="true"] {
+    height: 0 !important;
+    margin-bottom: 0;
+}
+
+/* No blur on TVs: solid panels instead */
+.layout-tv .skinHeader,
+.layout-tv .appfooter,
+.layout-tv #loginPage .manualLoginForm,
+.layout-tv #loginPage .loginDisclaimer,
+.layout-tv #loginPage .readOnlyContent > .emby-button {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.layout-tv #loginPage .manualLoginForm,
+.layout-tv #loginPage .loginDisclaimer,
+.layout-tv #loginPage .readOnlyContent > .emby-button {
+    background-color: rgba(var(--tv-panel), 0.9);
+}
+
+/* Devices set to reduce motion get a still scene */
+@media (prefers-reduced-motion: reduce) {
+    #loginPage > div::after,
+    #loginPage .readOnlyContent::before,
+    #loginPage .readOnlyContent::after,
+    .docspinner::after {
+        animation: none !important;
+    }
+}

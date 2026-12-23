@@ -48,6 +48,10 @@ seasons/newyear/
 
 After changing dates, update the expected dates in `tests/dates.test.mjs` and run `node tests/dates.test.mjs`.
 
+## Change the everyday theme
+
+Edit the files in `theme/src`, then run `node theme/build.mjs` to rebuild `theme/betts-tv.css`. Colors and sizes are at the top of `theme/src/betts-tv.css`. Paste the rebuilt file into Jellyfin again afterward.
+
 ## What it can and can't do
 
 - **The banner** shows newly added titles from Jellyfin's own feed for whoever is signed in, so library access and parental controls are applied by the server.
