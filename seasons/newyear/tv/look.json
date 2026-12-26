@@ -1,0 +1,23 @@
+{
+  "colors": {
+    "accent": "#ffffff",
+    "on-accent": "#000000",
+    "lamp": "#ffc46b",
+    "bg": "#06080c",
+    "bg-glow": "#182236",
+    "surface": "#161b25",
+    "blank": "#48484c"
+  },
+  "logo": "logo.webp",
+  "countdown": true,
+  "slide": { "label": "New Year's at Betts.TV", "title": "Happy New Year", "button": "See what's new" },
+  "signin": [
+    { "type": "gradient", "stops": [[0, "#05040f"], [0.38, "#120d2e"], [0.66, "#3a2149"], [0.82, "#8a4a4c"]] },
+    { "type": "fireworks", "ground": 880, "colors": ["#ffd77a", "#fff3cf", "#ff7aa8", "#8fb8ff", "#b98cff", "#7ff0d8", "#ff9d5c"], "year": true },
+    { "type": "image", "src": "city.webp" },
+    { "type": "ball", "at": [1564.8, 274], "to": 384, "size": 18, "colors": ["#ffffff", "#ff96be", "#8cb8ff", "#ffcd6e"] },
+    { "type": "image", "src": "crowd.webp" },
+    { "type": "glow", "at": [960, 540], "size": 760, "stops": [[0, "#b8080618"], [0.6, "#70080618"], [1, "#00080618"]] },
+    { "type": "countdown", "from": 10, "color": "#80ffd77a" }
+  ]
+}

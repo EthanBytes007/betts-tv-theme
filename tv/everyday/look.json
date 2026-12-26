@@ -1,0 +1,22 @@
+{
+  "colors": {
+    "accent": "#fff8ec",
+    "on-accent": "#160a0b",
+    "lamp": "#f0b95a",
+    "bg": "#0a0607",
+    "bg-glow": "#35101a",
+    "surface": "#1f1315",
+    "blank": "#4d383b"
+  },
+  "logo": "logo.webp",
+  "label": { "shape": "ticket", "colors": ["#ffd98f", "#e6a648"], "text": "#2a0d0c" },
+  "page": [
+    { "type": "image", "src": "velvet.webp", "box": [0, 0, 1920, 605] }
+  ],
+  "signin": [
+    { "type": "glow", "at": [960, 475], "size": 1190, "stops": [[0, "#57463e"], [0.42, "#3a2b28"], [0.78, "#1c1113"], [1, "#0d0608"]] },
+    { "type": "curtains", "src": "curtain.webp", "closed": 980, "open": 333, "wait": 0.5, "seconds": 3.6 },
+    { "type": "image", "src": "projector.webp", "box": [-47, -40, 2000, 1160], "opacity": [0.62, 0.94], "every": 7, "sway": 7, "fadeIn": 4 },
+    { "type": "image", "src": "seats.webp" }
+  ]
+}

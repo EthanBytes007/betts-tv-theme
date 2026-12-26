@@ -1,0 +1,51 @@
+# Betts.TV on the TV app
+
+The Betts.TV app reads this repository's `main` branch when it opens and a few times a day. A change here reaches every TV by itself, usually the next time the app is opened. No app update is needed.
+
+- [`../seasons.json`](../seasons.json): which holidays there are, their dates and greetings. Shared with the web theme.
+- `everyday/look.json`: the look for the rest of the year
+- `../seasons/<holiday>/tv/look.json`: that holiday's look, next to its pictures
+- `settings.json`: how many titles the home banner shows, and for how long
+
+If a file has a mistake in it, or GitHub can't be reached, the TVs keep the last look that worked.
+
+## Add a holiday
+
+1. Copy an existing holiday's `tv` folder to `seasons/halloween/tv`.
+2. Change its pictures and `look.json`.
+3. Add it to `seasons.json` with its dates.
+
+The star on the app's sign-in screen steps through every look, so you can check it before the day.
+
+## What goes in look.json
+
+| Part | What it does |
+|---|---|
+| `colors` | The same settings as the web theme. Everyday colors in Jellyfin's Custom CSS win over these. |
+| `logo` | The logo on the sign-in screen and home screen |
+| `label` | The small label on the banner: `pill` or `ticket`, with its colors |
+| `page` | Behind pages without artwork |
+| `top` | Along the top of every page |
+| `home` | Over the home banner |
+| `signin` | The sign-in scene, back to front |
+| `slide` | An extra first slide on the home banner |
+| `countdown` | Counts down to New Year instead of showing the greeting |
+
+## Scene pieces
+
+Scenes are 1920 by 1080. Colors are `#rrggbb`, or `#aarrggbb` for see-through ones. `opacity` can be one number, or two to fade between, taking `every` seconds.
+
+| `type` | Settings |
+|---|---|
+| `gradient` | `stops`, top to bottom |
+| `glow` | `at`, `size`, `stops`, `opacity`, `every` |
+| `image` | `src`, `box` [left, top, width, height], `opacity`, `every`, `sway`, `fadeIn` |
+| `blink` | `src` (a list that takes turns), `box`, `every` |
+| `fall` | `count`, `size`, `speed` (below zero rises), `sway`, `opacity`, `color`, or `src` for a picture such as a leaf or heart, `spin` |
+| `fly` | `src` (frames stacked top to bottom), `frames`, `every`, `flights` |
+| `curtains` | `src`, `closed`, `open`, `wait`, `seconds` |
+| `fireworks` | `ground`, `colors`, `year` |
+| `ball` | `at`, `to`, `size`, `colors` |
+| `countdown` | `from`, `color` |
+
+Pictures can be WebP, PNG or JPG, up to 3 MB each. Pieces the app doesn't know are skipped, so an older app still works with a newer look.
