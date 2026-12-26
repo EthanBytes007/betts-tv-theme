@@ -1,0 +1,17 @@
+# Changelog
+
+## Live from GitHub
+
+- The theme, scripts and seasons load from this repository, so changes reach the website and the TV app by themselves
+- Banner labels say what kind of title it is, from its library, such as "New Documentary"
+- Labels are twice as large, and the website and TV app share the same settings
+
+## v1.0.0
+
+First release.
+
+- Everyday theme: a classic movie theatre, with curtains that open on the sign-in page
+- New Year's: city skyline, live countdown, ball drop and midnight fireworks
+- Christmas: snowy cabin, Santa's sleigh, string lights and music
+- Banner of newly added titles
+- Seasons load from this repository by date

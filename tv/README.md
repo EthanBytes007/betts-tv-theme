@@ -5,7 +5,7 @@ The Betts.TV app reads this repository's `main` branch when it opens and a few t
 - [`../seasons.json`](../seasons.json): which holidays there are, their dates and greetings. Shared with the web theme.
 - `everyday/look.json`: the look for the rest of the year
 - `../seasons/<holiday>/tv/look.json`: that holiday's look, next to its pictures
-- `settings.json`: how many titles the home banner shows, and for how long
+- [`../settings.json`](../settings.json): the home banner and its labels. Shared with the web theme.
 
 If a file has a mistake in it, or GitHub can't be reached, the TVs keep the last look that worked.
 

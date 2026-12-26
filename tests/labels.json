@@ -1,0 +1,18 @@
+[
+  { "library": "Movies", "type": "Movie", "label": "New Movie" },
+  { "library": "Documentaries", "type": "Movie", "label": "New Documentary" },
+  { "library": "Kids Movies", "type": "Movie", "label": "New Kids Movie" },
+  { "library": "Stand-up Comedies", "type": "Movie", "label": "New Stand-up Comedy" },
+  { "library": "Christmas Classics", "type": "Movie", "label": "New Christmas Classic" },
+  { "library": "Anime", "type": "Movie", "label": "New Anime" },
+  { "library": "Sports", "type": "Movie", "label": "New Sports" },
+  { "library": "", "type": "Movie", "label": "New Movie" },
+  { "library": "TV Shows", "type": "Episode", "label": "New Episode" },
+  { "library": "tv shows", "type": "Episode", "label": "New Episode" },
+  { "library": "TV Shows", "type": "Series", "count": 3, "label": "3 New Episodes" },
+  { "library": "TV Shows", "type": "Series", "count": 1, "label": "New Episode" },
+  { "library": "Kids Shows", "type": "Episode", "label": "New Kids Show Episode" },
+  { "library": "Kids Shows", "type": "Series", "count": 4, "label": "4 New Kids Show Episodes" },
+  { "library": "Documentaries", "type": "Episode", "label": "New Documentary Episode" },
+  { "library": "Anime Series", "type": "Series", "count": 2, "label": "2 New Anime Series Episodes" }
+]

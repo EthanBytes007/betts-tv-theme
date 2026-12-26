@@ -1,0 +1,12 @@
+{
+  "name": "Betts.TV",
+  "banner": { "titles": 8, "seconds": 9, "refreshMinutes": 10 },
+  "label": {
+    "size": 2,
+    "movie": "New {library}",
+    "episode": "New {library} Episode",
+    "episodes": "{count} New {library} Episodes",
+    "libraries": { "TV Shows": "", "TV": "", "Shows": "", "Series": "" },
+    "words": { "movies": "Movie", "series": "Series", "news": "News", "sports": "Sports" }
+  }
+}
