@@ -975,7 +975,7 @@ body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
         radial-gradient(circle at 100% 50%, transparent 0.42em, #000 0.46em) right/51% 100% no-repeat;
 }
 
-/* Loading: a film countdown leader */
+/* Loading: the B from the logo, with a ring turning around it */
 .docspinner {
     width: 76px;
     height: 76px;

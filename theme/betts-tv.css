@@ -975,12 +975,12 @@ body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
         radial-gradient(circle at 100% 50%, transparent 0.42em, #000 0.46em) right/51% 100% no-repeat;
 }
 
-/* Loading: a film countdown leader */
+/* Loading: the B from the logo, with a ring turning around it */
 .docspinner {
     width: 76px;
     height: 76px;
     margin: -38px 0 0 -38px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='49' fill='%230a0607' fill-opacity='.72'/%3E%3Cg fill='none' stroke='%23fff6e6' stroke-opacity='.75' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='44'/%3E%3Ccircle cx='50' cy='50' r='36'/%3E%3Cpath d='M50 2V98M2 50H98' stroke-opacity='.4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b0b10' fill-opacity='.6'/%3E%3Ccircle cx='50' cy='50' r='43' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='6'/%3E%3Cpath fill='%23f4f4f8' fill-rule='evenodd' d='M34 27H54C64 27 70 32 70 39.5C70 44.5 67.5 48 63.5 49.7C69 51.5 72.5 55.5 72.5 61C72.5 68.5 66 73 55.5 73H34zM42 35V65H55C60.5 65 63.5 63 63.5 59.5C63.5 56 60.5 53.8 55 53.8V46C59.5 46 62 44 62 40.5C62 37 59.5 35 54.5 35z'/%3E%3Cpath d='M46.5 42.5L58.5 50L46.5 57.5z' fill='%23ff8a00' stroke='%23ff8a00' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
 .docspinner > * {
@@ -994,7 +994,7 @@ body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
     right: 0;
     bottom: 0;
     left: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 50V6A44 44 0 0 0 14 25z' fill='%23f0b95a' fill-opacity='.38'/%3E%3Cpath d='M50 50V6' stroke='%23f0b95a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23ff8a00' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M50 7A43 43 0 0 1 93 50'/%3E%3Cpath d='M50 7A43 43 0 0 0 12.8 28.5' stroke-opacity='.4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
     animation: tv-leader 1s linear infinite;
 }
 

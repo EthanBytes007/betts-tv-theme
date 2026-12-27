@@ -2,6 +2,7 @@
 
 ## Live from GitHub
 
+- The loading icon is the B from the logo with a ring turning around it, on the website and the TV app
 - The theme, scripts and seasons load from this repository, so changes reach the website and the TV app by themselves
 - Banner labels say what kind of title it is, from its library, such as "New Documentary"
 - Labels are twice as large, and the website and TV app share the same settings
