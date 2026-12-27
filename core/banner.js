@@ -27,6 +27,7 @@
     var loadedAt = 0;
     var request = 0;      // ignores answers that arrive after a user change
     var loading = false;
+    var watched = false;  // a video played since the last look
     var paused = false;
     var hovering = false;
     var elapsed = 0;
@@ -165,22 +166,26 @@
     function metaFor(item) {
         var parts = [];
         if (item.Type === 'Episode') {
-            parts.push('S' + item.ParentIndexNumber + ' E' + item.IndexNumber + (item.Name ? ': ' + item.Name : ''));
+            var number = [['S', item.ParentIndexNumber], ['E', item.IndexNumber]].filter(function (part) {
+                return part[1] !== undefined && part[1] !== null; // specials and home videos may have none
+            }).map(function (part) { return part.join(''); }).join(' ');
+            var name = [number, item.Name].filter(Boolean).join(': ');
+            if (name) parts.push(name);
         } else if (item.ProductionYear) {
             parts.push(String(item.ProductionYear));
         }
         if (item.OfficialRating) parts.push(item.OfficialRating);
         if (item.RunTimeTicks && item.Type !== 'Series') {
-            var minutes = Math.round(item.RunTimeTicks / 6e8);
+            var minutes = Math.floor(item.RunTimeTicks / 6e8);
             var hours = Math.floor(minutes / 60);
-            parts.push((hours ? hours + 'h ' : '') + (minutes % 60) + 'm');
+            if (minutes) parts.push((hours ? hours + 'h ' : '') + (minutes % 60) + 'm');
         }
         return parts.join('   ');
     }
 
     // ---------- Drawing ----------
 
-    function draw(client) {
+    function draw(first) {
         if (stopArt) { stopArt(); stopArt = null; }
         root.innerHTML = '';
         var art = el('div', 'betts-banner-art');
@@ -213,8 +218,7 @@
         }
         root.appendChild(nav);
         drawPause();
-        index = 0;
-        show(0, client);
+        show(first || 0);
     }
 
     function drawPause() {
@@ -354,8 +358,14 @@
     }
 
     function arrange() {
+        var showing = items[index] && items[index].Id;
         items = (special ? [special] : []).concat(titles);
-        if (root && items.length) draw();
+        var at = showing ? items.map(function (item) { return item.Id; }).indexOf(showing) : 0;
+        if (root && items.length) draw(Math.max(at, 0)); // stay on the same title
+    }
+
+    function fingerprint(item) { // changes when something on the banner would
+        return [item.Id, item.ChildCount, item.UserData && item.UserData.PlaybackPositionTicks, item.Name, item.Overview].join('|');
     }
 
     function load(client) {
@@ -366,7 +376,7 @@
             if (mine !== request) return;
             loading = false;
             loadedAt = Date.now();
-            var same = list.length === titles.length && list.every(function (item, i) { return item.Id === titles[i].Id; });
+            var same = list.length === titles.length && list.every(function (item, i) { return fingerprint(item) === fingerprint(titles[i]); });
             owner = who;
             titles = list;
             if (!same) arrange();
@@ -389,7 +399,13 @@
         var tab = homeTab();
         if (!visible(tab) || document.hidden) {
             mark(false);
+            // Something is playing, so "Play" may have to become "Resume" afterward
+            if (document.querySelector('.videoPlayerContainer')) watched = true;
             return;
+        }
+        if (watched) {
+            watched = false;
+            loadedAt = 0;
         }
         if (document.querySelector('.featurediframe')) { // Abyss Spotlight is installed; don't show two
             if (root) clear();
@@ -420,6 +436,11 @@
             var dy = e.changedTouches[0].clientY - y;
             if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(index + (dx < 0 ? 1 : -1));
         }, { passive: true });
+    }
+
+    function inUse() { // someone is on it with a keyboard or remote. A mouse click doesn't count
+        var active = document.activeElement;
+        return root.contains(active) && (active.classList.contains('betts-key') || document.documentElement.classList.contains('layout-tv'));
     }
 
     // Show the focus ring for keyboards and remotes, not for mouse clicks
@@ -464,7 +485,7 @@
             if (index !== 0) show(0);
             return;
         }
-        if (paused || still || hovering || items.length < 2 || root.contains(document.activeElement)) return;
+        if (paused || still || hovering || items.length < 2 || inUse()) return;
         elapsed += 0.5;
         if (elapsed >= SECONDS) show(index + 1);
     }, 500);

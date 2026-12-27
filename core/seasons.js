@@ -210,6 +210,7 @@
     // ---------- Running ----------
 
     function tick() {
+        if (document.hidden) return; // nobody is looking
         choose();
         setStage();
         greet();
