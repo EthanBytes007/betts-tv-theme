@@ -24,6 +24,7 @@ The star on the app's sign-in screen steps through every look, so you can check 
 | `name` | What the TV's theme picker calls it |
 | `colors` | The same settings as the web theme. Everyday colors in Jellyfin's Custom CSS win over these. |
 | `logo` | The logo on the sign-in screen and home screen |
+| `home-logo` | Optional: a different logo for the home screen |
 | `label` | The small label on the banner: `pill` or `ticket`, with its colors |
 | `page` | Behind pages without artwork |
 | `top` | Along the top of every page |

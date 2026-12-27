@@ -2,6 +2,8 @@
 
 ## Live from GitHub
 
+- The year-round logo is white with the app logo's B, in the website's top bar and on the TV's home screen
+- Changes can be tried as a beta first, on chosen TVs and browsers
 - The banner says "Resume" as soon as you come back from a video, keeps its place when it refreshes, and leaves out missing episode numbers
 - The loading icon is the B from the logo with a ring turning around it, on the website and the TV app
 - The theme, scripts and seasons load from this repository, so changes reach the website and the TV app by themselves

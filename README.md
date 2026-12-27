@@ -36,6 +36,17 @@ A change on the `main` branch reaches the website in about ten minutes and the T
 
 If GitHub Pages is down, the website looks like plain Jellyfin until it's back. The TV app keeps its last copy.
 
+## Try a change as a beta first
+
+Changes on the `beta` branch only reach TVs that have **Settings > About > Beta updates** turned on in the Betts.TV app, and browsers that asked for the beta website:
+
+- `http://your-server:8096/web/?betts=beta#/home` turns it on in that browser
+- `http://your-server:8096/web/?betts=normal#/home` turns it off
+
+Commit to `beta`, then run `./publish-beta.sh`. It sends the branch to TVs and puts a copy in the `beta` folder on `main`, where the website finds it. When it's good, merge `beta` into `main`.
+
+The beta stylesheet is added on top of the normal one, so to undo a normal rule, override it instead of removing it.
+
 ## The banner and its labels
 
 [`settings.json`](settings.json) is shared by the website and the TV app:
