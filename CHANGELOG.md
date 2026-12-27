@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta
+
+- A startup animation with sound for the TV app
+
 ## Live from GitHub
 
 - The year-round logo is white with the app logo's B, in the website's top bar and on the TV's home screen

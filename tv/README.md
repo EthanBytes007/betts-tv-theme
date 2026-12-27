@@ -53,3 +53,9 @@ Scenes are 1920 by 1080. Colors are `#rrggbb`, or `#aarrggbb` for see-through on
 | `countdown` | `from`, `color` |
 
 Pictures can be WebP, PNG or JPG, up to 3 MB each. Pieces the app doesn't know are skipped, so an older app still works with a newer look.
+
+## The startup animation
+
+`everyday/intro.json` has the shapes, colors and sounds of the animation that plays when the app opens. It is drawn from the logo, so change both together. The movements and their timing are in the app.
+
+`intro.ogg` runs along with it and `intro-end.ogg` plays as the logo moves to its place on the home screen. A holiday can have its own `intro.json`, `intro.ogg` or `intro-end.ogg` in its folder. Keep the first under five seconds.
