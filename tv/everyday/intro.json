@@ -25,7 +25,7 @@
   16
  ],
  "sounds": {
-  "start": "intro.ogg",
-  "end": "intro-end.ogg"
+  "start": "intro.wav",
+  "end": "intro-end.wav"
  }
 }
