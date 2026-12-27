@@ -31,6 +31,8 @@ The star on the app's sign-in screen steps through every look, so you can check 
 | `slide` | An extra first slide on the home banner |
 | `countdown` | Counts down to New Year instead of showing the greeting |
 
+While something loads, the app shows `leader.webp` with `leader-hand.webp` turning over it. A look without its own uses the everyday ones.
+
 ## Scene pieces
 
 Scenes are 1920 by 1080. Colors are `#rrggbb`, or `#aarrggbb` for see-through ones. `opacity` can be one number, or two to fade between, taking `every` seconds.
