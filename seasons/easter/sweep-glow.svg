@@ -1,0 +1,1 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMax slice'><defs><filter id='b' x='-20%' y='-60%' width='140%' height='220%'><feGaussianBlur stdDeviation='52'/></filter></defs><path transform='rotate(-11 960 540)' d='M-300 420C60 1090 1430 1110 2010 700C1440 1030 240 1036-300 420Z' fill='#ff9dbb' filter='url(#b)'/></svg>

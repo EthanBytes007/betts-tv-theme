@@ -1,0 +1,78 @@
+/* Easter. Made by theme/src/holidays.py: change that file, not this one. */
+:root {
+    --tv-accent: #fff;
+    --tv-on-accent: #0c1020;
+    --tv-lamp: #ffa9c4;
+    --tv-bg: #0c1020;
+    --tv-bg-glow: #2b3560;
+    --tv-surface: #1a2138;
+    --tv-house: none;
+    --tv-blank: #3e4560;
+    --tv-toast: #1a2138;
+    --tv-panel: 26, 33, 56;
+    --tv-glow: rgba(255, 169, 196, 0.24);
+}
+html:root,
+html:root[data-theme] {
+    --jf-palette-AppBar-defaultBg: rgba(12, 16, 32, 0.76);
+}
+#loginPage::before {
+    background: linear-gradient(#1c2a4a, #3d4672 45%, #8a6f93 78%, #c99a9a);
+}
+#loginPage::after {
+    background: url(scene.svg) center bottom / cover no-repeat;
+}
+@media (max-width: 40em) {
+    #loginPage::after {
+        background-position: left bottom;
+    }
+}
+#loginPage .readOnlyContent::after {
+    background-image: url(sweep-glow.svg);
+}
+#loginPage > div::after {
+    background-image: url(sweep.svg);
+}
+#loginPage .readOnlyContent::before {
+    background-image: url(sweep-top.svg);
+}
+#loginPage .loginDisclaimerContainer {
+    display: flex;
+    justify-content: center;
+}
+#loginPage .betts-greeting {
+    padding: 0.6em 1.2em;
+    border-radius: 99px;
+    background: rgba(12, 16, 32, 0.72);
+    color: #fff;
+    font-weight: 600;
+}
+.backgroundContainer::before,
+.betts-banner-art::after {
+    content: "";
+    position: absolute;
+    top: -900px;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
+    background: url(few.svg) center top;
+    animation: betts-drift 46s linear infinite;
+}
+.backgroundContainer.backgroundContainer-transparent::before {
+    display: none !important;
+}
+@keyframes betts-drift {
+    to {
+        transform: translate3d(0, 900px, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .backgroundContainer::before,
+    .betts-banner-art::after,
+    #loginPage::after {
+        animation: none !important;
+    }
+}

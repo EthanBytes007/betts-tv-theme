@@ -55,6 +55,28 @@
 
     // ---------- Choosing ----------
 
+    // Holidays that move: "around" counts days before and after one of these
+    var moving = {
+        easter: function (year) { // the calendar rule for the first Sunday after the first full moon of spring
+            var a = year % 19, b = Math.floor(year / 100), c = year % 100;
+            var d = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+            var e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - c % 4) % 7;
+            var f = d + e - 7 * Math.floor((a + 11 * d + 22 * e) / 451) + 114;
+            return new Date(year, Math.floor(f / 31) - 1, f % 31 + 1);
+        },
+        thanksgiving: function (year) { // the fourth Thursday of November
+            return new Date(year, 10, 22 + (11 - new Date(year, 10, 1).getDay()) % 7);
+        }
+    };
+
+    function shows(now, season) {
+        var around = season.around;
+        if (!around || !moving[around.day]) return within(now, season.from, season.to);
+        var day = moving[around.day](now.getFullYear());
+        var days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(day.getFullYear(), day.getMonth(), day.getDate())) / 864e5);
+        return days >= around.from && days <= around.to;
+    }
+
     function within(now, from, to) {
         var day = (now.getMonth() + 1) * 100 + now.getDate();
         var a = from[0] * 100 + from[1];
@@ -66,7 +88,7 @@
         var asked = /[?&]season=([\w-]+)/.exec(location.search);
         for (var i = 0; i < seasons.length; i++) {
             var s = seasons[i];
-            if (asked ? asked[1] === s.id : s.on && within(now, s.from, s.to)) return s;
+            if (asked ? asked[1] === s.id : s.on && shows(now, s)) return s;
         }
         return null;
     }

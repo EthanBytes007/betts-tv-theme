@@ -8,7 +8,12 @@ Tested on Jellyfin 10.11.5 and 12.4.
 |---|---|---|
 | New Year's | Dec 31 to Jan 1 | Ready |
 | Christmas | Dec 1 to Dec 30 | Ready |
-| Valentine's, Fourth of July, Halloween, Thanksgiving | | Planned |
+| Valentine's Day | Feb 7 to Feb 14 | Ready |
+| St. Patrick's Day | Mar 14 to Mar 17 | Ready |
+| Easter | The week before Easter, by itself every year | Ready |
+| Fourth of July | Jun 28 to Jul 5 | Ready |
+| Halloween | Oct 1 to Oct 31 | Ready |
+| Thanksgiving | Monday to Saturday that week, by itself every year | Ready |
 
 ## Install
 
@@ -52,6 +57,7 @@ The beta stylesheet is added on top of the normal one, so to undo a normal rule,
 [`settings.json`](settings.json) is shared by the website and the TV app:
 
 - `server`: where a new TV connects by itself, so nobody types an address. Leave it out to ask for one.
+- `ask-profile`: whether the TV app asks "Who's watching?" each time it starts. A TV that was set to one person under Settings > Authentication keeps going to that person.
 - `banner`: how many titles, how long each one shows, and how often to look for new ones
 - `label.size`: how large the label is on the website. `2` is twice the original.
 - `label.tv-size`: the same for the TV app, where everything else is larger already.
@@ -71,7 +77,9 @@ Add `?season=` before the `#` in the address. Only you will see it.
 
 ## Change a season
 
-Dates, greetings and on/off are in [`seasons.json`](seasons.json). Dates are `[month, day]` and include both ends.
+Dates, greetings and on/off are in [`seasons.json`](seasons.json). Dates are `[month, day]` and include both ends. A holiday that moves has `around`: the days before and after `easter` or `thanksgiving`. Its `from` and `to` are only for TV apps older than 1.3.0.
+
+Valentine's Day, St. Patrick's Day, Easter, Fourth of July, Halloween and Thanksgiving are drawn by `theme/src/holidays.py`. Change it, then run `python3 theme/src/holidays.py`.
 
 Each season has its own folder:
 
