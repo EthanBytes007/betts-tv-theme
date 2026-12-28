@@ -1,5 +1,6 @@
 {
   "name": "Betts.TV",
+  "server": "betts.tv",
   "banner": { "titles": 8, "seconds": 9, "refreshMinutes": 10 },
   "label": {
     "size": 2,

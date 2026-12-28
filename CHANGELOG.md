@@ -2,6 +2,7 @@
 
 ## Beta
 
+- A new TV connects to the server in `settings.json` by itself
 - A startup animation with sound for the TV app
 
 ## Live from GitHub
