@@ -2,6 +2,7 @@
 
 ## Beta
 
+- Every holiday has its own startup animation on the TV
 - The TV app has a side menu like the website, and a Favorites page
 
 ## Live from GitHub

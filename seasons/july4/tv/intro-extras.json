@@ -1,0 +1,84 @@
+{
+ "colors": {
+  "accent": "#ff4d62",
+  "glow": "#dfe8ff",
+  "spark": "#ffffff",
+  "background": "#03050d",
+  "warmth": "#1b3268"
+ },
+ "ring": [
+  "#ff3b52",
+  "#ffffff",
+  "#4d84ff"
+ ],
+ "beats": [],
+ "effects": [
+  {
+   "type": "fireworks",
+   "shots": [
+    [
+     1.8,
+     440,
+     290,
+     1.15
+    ],
+    [
+     1.92,
+     1510,
+     360,
+     0.8
+    ],
+    [
+     2.47,
+     1390,
+     240,
+     1.1
+    ],
+    [
+     2.62,
+     700,
+     200,
+     0.7
+    ],
+    [
+     2.95,
+     960,
+     190,
+     0.9
+    ],
+    [
+     3.05,
+     230,
+     420,
+     0.7
+    ]
+   ],
+   "colors": [
+    "#ff5a6e",
+    "#ffffff",
+    "#7da6ff"
+   ]
+  },
+  {
+   "type": "burst",
+   "src": [
+    "item-1.webp",
+    "item-2.webp",
+    "item-3.webp"
+   ],
+   "count": 18,
+   "size": [
+    20,
+    48
+   ],
+   "speed": [
+    420,
+    1100
+   ],
+   "spin": true,
+   "fall": 120,
+   "life": 2.8,
+   "at": 1.8
+  }
+ ]
+}

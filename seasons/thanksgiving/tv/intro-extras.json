@@ -1,0 +1,64 @@
+{
+ "colors": {
+  "accent": "#f09a35",
+  "glow": "#ffd08a",
+  "spark": "#fff1d8",
+  "background": "#090402",
+  "warmth": "#542a10"
+ },
+ "ring": [
+  "#d4502a",
+  "#f0a03a",
+  "#ffc95c"
+ ],
+ "beats": [],
+ "effects": [
+  {
+   "type": "drift",
+   "src": [
+    "item-1.webp",
+    "item-2.webp",
+    "item-3.webp",
+    "item-4.webp"
+   ],
+   "count": 20,
+   "size": [
+    30,
+    92
+   ],
+   "speed": [
+    45,
+    130
+   ],
+   "opacity": [
+    0.35,
+    0.85
+   ],
+   "spin": true,
+   "sway": 70,
+   "from": 0.2
+  },
+  {
+   "type": "burst",
+   "src": [
+    "item-1.webp",
+    "item-2.webp",
+    "item-3.webp",
+    "item-4.webp"
+   ],
+   "count": 26,
+   "size": [
+    26,
+    70
+   ],
+   "speed": [
+    400,
+    1150
+   ],
+   "spin": true,
+   "fall": 130,
+   "life": 2.8,
+   "at": 1.8
+  }
+ ]
+}

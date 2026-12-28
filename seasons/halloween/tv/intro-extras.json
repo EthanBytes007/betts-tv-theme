@@ -1,0 +1,55 @@
+{
+ "colors": {
+  "accent": "#ff8a00",
+  "glow": "#c98bff",
+  "spark": "#fff0d8",
+  "background": "#06030b",
+  "warmth": "#7434a0"
+ },
+ "ring": [
+  "#ff7a00",
+  "#ffab3d",
+  "#a35cff"
+ ],
+ "beats": [],
+ "effects": [
+  {
+   "type": "image",
+   "src": "moon.webp",
+   "box": [
+    1330,
+    20,
+    460,
+    460
+   ],
+   "from": 1.5,
+   "seconds": 1.3,
+   "rise": 220,
+   "opacity": 1
+  },
+  {
+   "type": "image",
+   "src": "scenery.webp",
+   "from": 1.72,
+   "seconds": 0.9,
+   "rise": 170,
+   "opacity": 1
+  },
+  {
+   "type": "flock",
+   "src": "bat.webp",
+   "frames": 4,
+   "at": 1.72,
+   "count": 17,
+   "size": [
+    70,
+    210
+   ],
+   "speed": [
+    330,
+    820
+   ],
+   "flaps": 9
+  }
+ ]
+}
