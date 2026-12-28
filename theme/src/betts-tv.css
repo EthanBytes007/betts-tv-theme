@@ -10,17 +10,17 @@
 /* ---------- 1. SETTINGS --------------------------------------------------- */
 :root {
     /* Look */
-    --tv-accent: #fff8ec;       /* buttons, selected items, progress */
-    --tv-on-accent: #160a0b;    /* text on top of the accent */
-    --tv-lamp: #f0b95a;       /* Betts.TV brass: progress, spinners, small touches */
-    --tv-bg: #0a0607;
-    --tv-bg-glow: #35101a;    /* soft light at the top of the page */
-    --tv-surface: #1f1315;    /* menus and dialogs */
-    --tv-house: url("@@house.svg@@"); /* velvet at the top of every page */
-    --tv-blank: #4d383b;      /* tiles without artwork */
-    --tv-toast: #2e2022;      /* small messages */
-    --tv-panel: 34, 14, 17;   /* sign-in panels, as red, green, blue */
-    --tv-glow: rgba(255, 196, 120, 0.26); /* light around the tile you point at */
+    --tv-accent: #ffffff;       /* buttons, selected items, progress */
+    --tv-on-accent: #0b0b0e;    /* text on top of the accent */
+    --tv-lamp: #ff8a00;       /* the logo's orange: progress, spinners, the selected tile */
+    --tv-bg: #0b0b0e;
+    --tv-bg-glow: #26262e;    /* soft light at the top of the page */
+    --tv-surface: #1b1b20;    /* menus and dialogs */
+    --tv-house: none;         /* a picture for the top of every page */
+    --tv-blank: #3c3c44;      /* tiles without artwork */
+    --tv-toast: #2a2a31;      /* small messages */
+    --tv-panel: 24, 24, 30;   /* sign-in panels, as red, green, blue */
+    --tv-glow: rgba(255, 138, 0, 0.24); /* light around the tile you point at */
     --tv-radius: 14px;        /* poster corners */
     --skip-hide-duration: 8s; /* kept from your earlier CSS: skip button timing */
     --tv-poster: 25vw;        /* poster size on movie and series pages */
@@ -379,7 +379,7 @@ h1, h2, h3,
 /* Remote control and keyboard focus */
 .card.show-focus:focus .cardScalable {
     transform: scale(1.06);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 54px var(--tv-glow);
+    box-shadow: 0 0 0 3px var(--tv-lamp), 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 54px var(--tv-glow);
 }
 
 /* TVs always show where the remote is, with a method older TVs understand */
@@ -773,7 +773,7 @@ body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
 
 .layout-desktop #itemDetailPage .detailPageWrapperContainer,
 .layout-tv #itemDetailPage .detailPageWrapperContainer {
-    background: linear-gradient(transparent, rgba(10, 6, 7, 0.92) 75vh, var(--tv-bg) 100vh) !important;
+    background: linear-gradient(transparent, rgba(11, 11, 14, 0.92) 75vh, var(--tv-bg) 100vh) !important;
 }
 
 .layout-desktop #itemDetailPage .detailPagePrimaryContainer,
@@ -942,7 +942,7 @@ body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
     border-radius: 8px;
 }
 
-/* The home banner: a bigger picture that slowly moves in, and an admission ticket for the label */
+/* The home banner: a bigger picture that slowly moves in */
 @media (min-width: 50.01em) and (min-height: 47.01em) {
     .layout-desktop .betts-banner {
         height: 74vh;
@@ -962,17 +962,13 @@ body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
 }
 
 .betts-banner .betts-banner-tag {
-    padding: 0.42em 1.35em;
-    border-radius: 3px;
-    background: linear-gradient(#ffd98f, #e6a648);
-    color: #2a0d0c;
-    font-weight: 700;
-    -webkit-mask:
-        radial-gradient(circle at 0 50%, transparent 0.42em, #000 0.46em) left/51% 100% no-repeat,
-        radial-gradient(circle at 100% 50%, transparent 0.42em, #000 0.46em) right/51% 100% no-repeat;
-    mask:
-        radial-gradient(circle at 0 50%, transparent 0.42em, #000 0.46em) left/51% 100% no-repeat,
-        radial-gradient(circle at 100% 50%, transparent 0.42em, #000 0.46em) right/51% 100% no-repeat;
+    padding: 0.36em 1em;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-weight: 600;
+    -webkit-mask: none;
+    mask: none;
 }
 
 /* Loading: the B from the logo, with a ring turning around it */
@@ -1004,7 +1000,7 @@ body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop {
 
 /* Music bar */
 .appfooter:not(:empty) {
-    background: rgba(30, 18, 20, 0.88);
+    background: rgba(24, 24, 29, 0.88);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);
     backdrop-filter: blur(24px) saturate(1.6);
 }
@@ -1095,7 +1091,7 @@ body:has(.MuiAppBar-root) #loginPage {
     backdrop-filter: none !important;
 }
 
-/* SIGN-IN SCENE: the picture house. The curtains open onto the screen.
+/* SIGN-IN SCENE: the ring from the logo sweeps around the page and draws itself in.
    Delete from here to END SIGN-IN SCENE to see your own splash image instead. */
 #loginPage {
     isolation: isolate;
@@ -1116,91 +1112,53 @@ body:has(.MuiAppBar-root) #loginPage {
     pointer-events: none;
 }
 
-/* The screen */
 #loginPage::before {
     z-index: -4;
-    background: radial-gradient(ellipse 62% 66% at 50% 44%, #57463e, #3a2b28 42%, #1c1113 78%, #0d0608);
+    background: radial-gradient(ellipse 70% 78% at 50% 40%, #25252d, #121216 60%, #0b0b0e);
 }
 
-/* The sign lights up the screen behind it */
+#loginPage::after {
+    background: none;
+}
+
 #loginPage > div::before {
-    filter: drop-shadow(0 0 30px rgba(255, 170, 80, 0.42));
-}
-
-.layout-tv #loginPage > div::before {
     filter: none;
 }
 
-/* The curtains: two halves that gather towards the sides */
-#loginPage > div::after,
-#loginPage .readOnlyContent::before {
-    z-index: -3;
-    width: 51vw;
-    background: url("@@curtain.svg@@") center/100% 100% no-repeat;
-}
-
-#loginPage .readOnlyContent::before {
-    right: auto;
-    transform: scaleX(0.34);
-    transform-origin: 0 0;
-    animation: tv-curtain 3.6s cubic-bezier(0.55, 0.05, 0.2, 1) 0.5s backwards;
-}
-
-#loginPage > div::after {
-    left: auto;
-    transform: scaleX(0.34);
-    transform-origin: 100% 0;
-    animation: tv-curtain 3.6s cubic-bezier(0.55, 0.05, 0.2, 1) 0.5s backwards;
-}
-
-@keyframes tv-curtain {
-    from { transform: scaleX(1); }
-}
-
-/* Light from the projection booth */
+/* Its light, which breathes slowly */
 #loginPage .readOnlyContent::after {
+    z-index: -3;
+    background: url("@@sweep-glow.svg@@") center/cover no-repeat;
+    opacity: 0.42;
+    animation: tv-sweep-light 9s ease-in-out infinite alternate;
+}
+
+/* The front of the ring */
+#loginPage > div::after {
     z-index: -2;
-    top: -40px;
-    right: -40px;
-    bottom: -40px;
-    left: -40px;
-    background: url("@@projector.svg@@") center/cover no-repeat;
-    opacity: 0.8;
-    animation: tv-projector 11s ease-in-out infinite alternate;
+    width: auto;
+    background: url("@@sweep.svg@@") center bottom/cover no-repeat;
+    transform: none;
+    animation: tv-sweep 1.7s cubic-bezier(0.3, 0, 0.15, 1) 0.2s backwards;
 }
 
-@keyframes tv-projector {
-    0% { opacity: 0.6; transform: translate3d(0, 0, 0); }
-    23% { opacity: 0.86; }
-    27% { opacity: 0.7; }
-    52% { opacity: 0.95; }
-    58% { opacity: 0.78; }
-    81% { opacity: 0.9; }
-    100% { opacity: 0.7; transform: translate3d(-14px, 22px, 0); }
+/* And the back, which follows */
+#loginPage .readOnlyContent::before {
+    z-index: -2;
+    width: auto;
+    background: url("@@sweep-top.svg@@") center top/cover no-repeat;
+    transform: none;
+    animation: tv-sweep 1.2s cubic-bezier(0.3, 0, 0.15, 1) 1.1s backwards;
 }
 
-/* In front: the valance, the footlights and two rows of seats */
-#loginPage::after {
-    background:
-        url("@@seats-near.svg@@") bottom -5vh center/auto 15vh repeat-x,
-        url("@@seats-far.svg@@") bottom 4.5vh center/auto 9vh repeat-x,
-        url("@@stage.svg@@") bottom 9.5vh center/auto 8vh repeat-x,
-        url("@@valance.svg@@") top center/auto 13vh repeat-x;
+@keyframes tv-sweep {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
 }
 
-@media (max-width: 40em) {
-    #loginPage .readOnlyContent::before {
-        transform: scaleX(0.2);
-    }
-
-    #loginPage > div::after {
-        transform: scaleX(0.2);
-    }
-
-    #loginPage::after {
-        background-size: auto 11vh, auto 6.5vh, auto 6vh, auto 9vh;
-        background-position: bottom -4vh center, bottom 3vh center, bottom 6.5vh center, top center;
-    }
+@keyframes tv-sweep-light {
+    from { opacity: 0.3; }
+    to { opacity: 0.5; }
 }
 /* END SIGN-IN SCENE */
 

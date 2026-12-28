@@ -43,7 +43,7 @@ Scenes are 1920 by 1080. Colors are `#rrggbb`, or `#aarrggbb` for see-through on
 |---|---|
 | `gradient` | `stops`, top to bottom |
 | `glow` | `at`, `size`, `stops`, `opacity`, `every` |
-| `image` | `src`, `box` [left, top, width, height], `opacity`, `every`, `sway`, `fadeIn` |
+| `image` | `src`, `box` [left, top, width, height], `opacity`, `every`, `sway`, `fadeIn`, `wipe` [wait, seconds] to draw it in from the left |
 | `blink` | `src` (a list that takes turns), `box`, `every` |
 | `fall` | `count`, `size`, `speed` (below zero rises), `sway`, `opacity`, `color`, or `src` for a picture such as a leaf or heart, `spin` |
 | `fly` | `src` (frames stacked top to bottom), `frames`, `every`, `flights` |

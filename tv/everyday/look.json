@@ -1,23 +1,20 @@
 {
-  "name": "Theatre",
+  "name": "Orbit",
   "colors": {
-    "accent": "#fff8ec",
-    "on-accent": "#160a0b",
-    "lamp": "#f0b95a",
-    "bg": "#0a0607",
-    "bg-glow": "#35101a",
-    "surface": "#1f1315",
-    "blank": "#4d383b"
+    "accent": "#ffffff",
+    "on-accent": "#0b0b0e",
+    "lamp": "#ff8a00",
+    "bg": "#0b0b0e",
+    "bg-glow": "#26262e",
+    "surface": "#1b1b20",
+    "blank": "#3c3c44"
   },
   "logo": "logo.webp",
-  "label": { "shape": "ticket", "colors": ["#ffd98f", "#e6a648"], "text": "#2a0d0c" },
-  "page": [
-    { "type": "image", "src": "velvet.webp", "box": [0, 0, 1920, 605] }
-  ],
+  "label": { "shape": "pill", "colors": ["#2effffff"], "text": "#ffffff" },
   "signin": [
-    { "type": "glow", "at": [960, 475], "size": 1190, "stops": [[0, "#57463e"], [0.42, "#3a2b28"], [0.78, "#1c1113"], [1, "#0d0608"]] },
-    { "type": "curtains", "src": "curtain.webp", "closed": 980, "open": 333, "wait": 0.5, "seconds": 3.6 },
-    { "type": "image", "src": "projector.webp", "box": [-47, -40, 2000, 1160], "opacity": [0.62, 0.94], "every": 7, "sway": 7, "fadeIn": 4 },
-    { "type": "image", "src": "seats.webp" }
+    { "type": "glow", "at": [960, 432], "size": 1250, "stops": [[0, "#25252d"], [0.6, "#121216"], [1, "#0b0b0e"]] },
+    { "type": "image", "src": "sweep-glow.webp", "opacity": [0.3, 0.5], "every": 18, "fadeIn": 2.5 },
+    { "type": "image", "src": "sweep.webp", "wipe": [0.2, 1.7], "fadeIn": 0.6 },
+    { "type": "image", "src": "sweep-top.webp", "wipe": [1.1, 1.2], "fadeIn": 0.6 }
   ]
 }

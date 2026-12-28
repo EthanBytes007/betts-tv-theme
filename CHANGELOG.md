@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta
+
+- A new year-round look, Orbit: charcoal and the logo's orange, with its ring sweeping around the sign-in page
+
 ## Live from GitHub
 
 - The startup sound is half as loud
