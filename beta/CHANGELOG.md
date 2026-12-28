@@ -2,6 +2,8 @@
 
 ## Beta
 
+- The TV app asks who's watching each time it starts
+- Six new holidays: Valentine's Day, St. Patrick's Day, Easter, Fourth of July, Halloween and Thanksgiving
 - A new year-round look, Orbit: charcoal and the logo's orange, with its ring sweeping around the sign-in page
 
 ## Live from GitHub
