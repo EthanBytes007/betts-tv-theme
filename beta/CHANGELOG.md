@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta
+
+- The startup sound is half as loud
+
 ## Live from GitHub
 
 - The banner label is smaller on TVs, in the same proportions as on the website
