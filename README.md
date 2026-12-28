@@ -81,6 +81,8 @@ Dates, greetings and on/off are in [`seasons.json`](seasons.json). Dates are `[m
 
 Valentine's Day, St. Patrick's Day, Easter, Fourth of July, Halloween and Thanksgiving are drawn by `theme/src/holidays.py`. Change it, then run `python3 theme/src/holidays.py`.
 
+Each holiday has its own startup sound on the TV, `tv/intro.wav` in its folder, made by `theme/src/sounds.py`.
+
 Each season has its own folder:
 
 ```
