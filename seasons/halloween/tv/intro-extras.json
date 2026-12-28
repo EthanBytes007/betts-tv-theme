@@ -3,8 +3,8 @@
   "accent": "#ff8a00",
   "glow": "#c98bff",
   "spark": "#fff0d8",
-  "background": "#06030b",
-  "warmth": "#7434a0"
+  "background": "#1c0a2e",
+  "warmth": "#8a3fbf"
  },
  "ring": [
   "#ff7a00",
@@ -37,13 +37,13 @@
   },
   {
    "type": "flock",
-   "src": "bat.webp",
+   "src": "bat-shadow.webp",
    "frames": 4,
    "at": 1.72,
-   "count": 17,
+   "count": 20,
    "size": [
-    70,
-    210
+    90,
+    260
    ],
    "speed": [
     330,
