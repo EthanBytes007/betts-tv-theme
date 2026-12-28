@@ -16,7 +16,7 @@
   {
    "type": "image",
    "src": "scenery.webp",
-   "from": 1.72,
+   "from": 1.15,
    "seconds": 0.9,
    "rise": 170,
    "opacity": 1
@@ -65,6 +65,20 @@
    "fall": 60,
    "life": 2.8,
    "at": 1.8
+  },
+  {
+   "type": "run",
+   "src": "bunny.webp",
+   "frames": 10,
+   "from": 1.62,
+   "hop": 0.44,
+   "seconds": 2.64,
+   "x": [
+    -150,
+    2070
+   ],
+   "y": 1002,
+   "size": 290
   }
  ]
 }

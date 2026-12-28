@@ -72,6 +72,28 @@ def flag_web(steps=12):
         out += "<g>" + f"<animateTransform attributeName='transform' type='translate' dur='2.6s' repeatCount='indefinite' values='{';'.join(f'{x:.1f} {y:.1f}' for x, y in at)}'/>" + ''.join(put(0, y, .42, 0, star('#ffffff')) for x, y in STARS if x == column) + "</g>"
     return "<style>.s{display:none}@media(prefers-reduced-motion:reduce){.a{display:none}.s{display:block}}</style>" + f"<g transform='translate(134 190) scale({400/FLAG[0]:.3f})'><g class='a'>{out}</g><g class='s'>{flag()}</g></g>"
 
+BUNNY = (300, 260)
+def bunny(p):
+    """One moment of a hop, facing right. p goes from 0 to 1: gather, leap, land."""
+    air = math.sin(math.pi * (p - .2) / .62) if .2 < p < .82 else 0
+    u = min(1, max(0, (p - .2) / .62)); squash = 0 if air else .12 * math.cos((p if p < .5 else p - 1) / .2 * math.pi / 2)
+    lean = (-20 + 38 * u) * min(1, air * 2.2); stretch = 1 + .13 * air + squash * .5; back = min(1, air * 1.8) * (1 - .55 * u); reach = min(1, air * 1.8) * (.25 + .75 * u)
+    fur, shade, pink = '#fff6ee', '#e9d8cf', '#ffb3c8'
+    ear = lambda x, turn, c, inner: f"<g transform='translate({x} -58) rotate({turn:.0f})'><path d='M-9 6C-20-26-14-66 0-76C14-66 20-26 9 6Z' fill='{c}'/>" + (f"<path d='M-4 0C-11-24-7-52 0-61C7-52 11-24 4 0Z' fill='{pink}'/>" if inner else '') + '</g>'
+    flop = -24 - 34 * air * (1 - u) + 12 * squash * 8
+    hind = lambda dx, c: f"<g transform='translate({-34+dx} 14) rotate({62*back:.0f})'><path d='M-20-6Q-26 26-4 40H34Q42 30 30 27L10 24Q16 6 8-10Z' fill='{c}'/></g>"
+    fore = lambda dx, c: f"<g transform='translate({36+dx} 12) rotate({-52*reach+34*back*(1-u):.0f})'><path d='M-10-10Q-8 20-4 40H16Q20 32 10 29Q10 8 10-10Z' fill='{c}'/></g>"
+    return (f"<g transform='translate(128 {196-74*air+8*squash*8:.1f}) rotate({lean:.1f}) scale({stretch:.3f} {1/stretch:.3f})'>" + hind(14, shade) + fore(-12, shade)
+        + f"<circle cx='-66' cy='-14' r='17' fill='#ffffff'/><ellipse cx='-6' cy='-4' rx='62' ry='36' fill='{fur}'/><ellipse cx='-32' cy='4' rx='32' ry='32' fill='{fur}'/>"
+        + "<path d='M-30-36Q4-50 40-30L38 22Q4 38-26 28Q-14-4-30-36Z' fill='#8fc7f2'/><path d='M-18-41Q-6-6-14 31M6-45Q18-6 8 33M27-38Q36-4 28 27' stroke='#ffffff' stroke-width='5' fill='none' opacity='.75'/>"
+        + hind(0, fur) + fore(0, fur)
+        + ear(50, flop - 12, shade, False) + f"<circle cx='60' cy='-40' r='29' fill='{fur}'/><ellipse cx='78' cy='-31' rx='16' ry='13' fill='{fur}'/>" + ear(60, flop + 6, fur, True)
+        + f"<circle cx='70' cy='-46' r='5.4' fill='#3a2430'/><circle cx='72' cy='-48' r='1.8' fill='#fff'/><path d='M89-40Q96-40 94-33Q90-30 86-35Z' fill='#ff8fb0'/><circle cx='64' cy='-32' r='6.5' fill='{pink}' opacity='.7'/>"
+        + "<path d='M34-24L52-14L56-30ZM58-18L52-14L70-8Z' fill='#ff8fb0'/><circle cx='54' cy='-16' r='5' fill='#ffd166'/>"
+        # A basket of eggs on its back
+        + "<g transform='translate(-22 -50) rotate(-6)'>" + put(-14, -10, .24, -14, egg('#ffd6e4', '#ff8fb1')) + put(3, -14, .26, 6, egg('#fff0c2', '#ffc14d')) + put(19, -9, .23, 16, egg('#cfe8ff', '#7fb6ec'))
+        + "<path d='M-32-6H36L28 26H-24Z' fill='#c98d4b'/><path d='M-30 4H34M-27 14H31' stroke='#8f5d2a' stroke-width='3'/><path d='M-20-4L-15 26M-6-4L-4 26M8-4V26M22-4L18 26' stroke='#a87238' stroke-width='3'/><path d='M-35-10H39V-2H-35Z' fill='#e0a765'/></g></g>")
+
 def burst(c, n=24):
     out = f"<g stroke='{c}' stroke-width='4' stroke-linecap='round' fill='{c}'>"
     for i in range(n):
@@ -112,6 +134,20 @@ def bats_web():
 def leaves_web():
     one = re.sub(r'^<svg[^>]*>|</svg>\s*$', '', tile(leaf, H['thanksgiving']['colors'], 24, 5, (.35, 1), (.2, .6), 180))
     return f"<style>.l{{animation:l 38s linear infinite}}@keyframes l{{to{{transform:translateY(900px)}}}}{STILL}</style><defs><g id='t'>{one}</g></defs><g class='l'>" + ''.join(f"<use href='#t' x='{x}' y='{y}'/>" for x in (0, 1100) for y in (-900, 0, 900)) + '</g>'
+HOP, POSES = .66, 10  # seconds for one hop, and how many pictures it has
+def bunny_web(every=45):
+    out, body = f"<style>.p{{visibility:hidden;animation:p {HOP}s linear infinite}}@keyframes p{{0%,{100/POSES-.01:.2f}%{{visibility:visible}}{100/POSES}%,100%{{visibility:hidden}}}}", ''
+    poses = ''.join(f"<g class='p' style='animation-delay:{i*HOP/POSES-HOP:.3f}s'>{bunny(i/POSES)}</g>" for i in range(POSES))
+    for n, f in enumerate(HOPS['flights']):
+        hops = round(f['seconds'] / HOP); (x0, x1), (a, b, c), k = f['x'], f['y'], f['scale']; steps = []
+        for i in range(hops + 1):
+            q = i / hops; x = (x0 + (x1 - x0) * q) * 19.2; y = ((1-q)**2*a + 2*q*(1-q)*(2*b-(a+c)/2) + q*q*c) * 10.8 + BUNNY[1] / 2 * (1 - k); start = f['at'] + i * HOP
+            if i < hops: steps += [(start + .2 * HOP, x, y)]
+            if i: steps += [(start - .18 * HOP, x, y)]
+        first, last = steps[0], sorted(steps)[-1]; at = lambda t, x, y: f"{100*t/every:.2f}%{{transform:translate({x:.0f}px,{y:.0f}px) scale({k if x1 > x0 else -k},{k})}}"
+        out += f".r{n}{{animation:r{n} {every}s linear infinite}}@keyframes r{n}{{" + at(0, *first[1:]) + ''.join(at(*v) for v in sorted(steps)) + at(every, *last[1:]) + '}'
+        body += f"<g class='r{n}'><g transform='translate(-150 0)'>{poses}</g></g>"
+    return out + "@media(prefers-reduced-motion:reduce){.r0,.r1{display:none}}</style>" + body
 def bursts_web():
     spots = [(290, 260, 1, '#ff5a6e', 0), (1640, 330, 1.12, '#ffffff', .9), (1410, 140, .62, '#7da6ff', 1.7), (540, 120, .56, '#ffffff', 2.5), (150, 560, .62, '#7da6ff', 3.2), (1790, 640, .55, '#ff5a6e', 3.9)]
     return "<style>.b{transform:scale(.05);opacity:0;animation:b 4.6s cubic-bezier(.1,.7,.3,1) infinite}@keyframes b{0%{transform:scale(.05);opacity:0}3%{opacity:1}26%{transform:scale(1);opacity:.95}58%{transform:scale(1.08);opacity:0}100%{transform:scale(1.08);opacity:0}}@media(prefers-reduced-motion:reduce){.b{animation:none!important;transform:none;opacity:.8}}</style>" \
@@ -126,6 +162,9 @@ FLIGHTS = {"type": "fly", "src": "bat.webp", "frames": 4, "every": 60, "flights"
     {"at": 2, "seconds": 13, "x": [-8, 108], "y": [28, 14, 22], "scale": 1, "tilt": [-6, 4]}, {"at": 19, "seconds": 16, "x": [108, -8], "y": [38, 22, 10], "scale": 0.6, "tilt": [4, -3]},
     {"at": 38, "seconds": 18, "x": [-8, 108], "y": [12, 8, 30], "scale": 0.75, "tilt": [-2, 6]}]}
 
+HOPS = {"type": "fly", "src": "bunny.webp", "frames": POSES, "hop": HOP, "every": 45, "flights": [
+    {"at": 2.5, "seconds": 9.24, "x": [-9, 109], "y": [73.3, 72, 69.8], "scale": .8, "tilt": [0, 0]}, {"at": 24, "seconds": 11.88, "x": [109, -9], "y": [71.3, 71.3, 71], "scale": .5, "tilt": [0, 0]}]}
+
 RADIAL = 'radial-gradient(ellipse 70% 78% at 50% 40%, {}, {} 60%, {})'
 H = {
  'valentines': dict(name="Valentine's Day", lamp='#ff5c86', bg='#0e060a', glow='#3a1424', surface='#24111a', blank='#4a323c', ring=(('#ff4f7b', '#ff6f94', '#ffb3c6'), '#ff4f7b'), web=RADIAL.format('#3a1424', '#1c0a13', '#0e060a'), tv=glow('#3a1424', '#1c0a13', '#0e060a'),
@@ -133,7 +172,7 @@ H = {
  'stpatricks': dict(name="St. Patrick's Day", lamp='#35c46f', bg='#050d08', glow='#12351f', surface='#10241a', blank='#30443a', ring=(('#23a455', '#2fb863', '#8fe0a5'), '#ffc14d'), web=RADIAL.format('#12351f', '#0a1c12', '#050d08'), tv=glow('#12351f', '#0a1c12', '#050d08'),
     draw=clover, colors=['#2fbf66', '#1f8a48', '#58d487'], items=3, up=False, turn=60),
  'easter': dict(name='Easter', lamp='#ffa9c4', bg='#0c1020', glow='#2b3560', surface='#1a2138', blank='#3e4560', ring=(('#ff9dbb', '#ffb9a6', '#ffd98a'), '#ffd98a'), web='linear-gradient(#1c2a4a, #3d4672 45%, #8a6f93 78%, #c99a9a)', tv=sky((0, '#1c2a4a'), (.45, '#3d4672'), (.78, '#8a6f93'), (1, '#c99a9a')),
-    draw=petal, colors=['#ffc4d8', '#fff0f5', '#ffd98a'], items=3, up=False, turn=180, scenery=EASTER),
+    draw=petal, colors=['#ffc4d8', '#fff0f5', '#ffd98a'], items=3, up=False, turn=180, scenery=EASTER, front=bunny_web),
  'july4': dict(name='Fourth of July', lamp='#ff4d62', bg='#070b18', glow='#1c2f5c', surface='#121b34', blank='#39435c', ring=(('#e8384f', '#ffffff', '#5b8cff'), '#5b8cff'), web='radial-gradient(ellipse 80% 90% at 50% 95%, #28406f, #101b38 55%, #070b18)', tv=[{"type": "glow", "at": [960, 1020], "size": 1400, "stops": [[0, '#28406f'], [.55, '#101b38'], [1, '#070b18']]}, {"type": "fireworks", "ground": 1000, "colors": ["#ff5a6e", "#ffffff", "#7da6ff"]}],
     draw=star, colors=['#ff5a6e', '#ffffff', '#7da6ff'], items=3, up=False, turn=36, scenery=FIELD, front=lambda: bursts_web() + flag_web()),
  'halloween': dict(name='Halloween', lamp='#ff8a00', bg='#0a0610', glow='#2e1446', surface='#1c1129', blank='#41344f', ring=(('#ff8a00', '#e8743f', '#b06cff'), '#b06cff'), web='linear-gradient(#0d0717, #25103a 45%, #5a2350 78%, #a4481f)', tv=sky((0, '#0d0717'), (.45, '#25103a'), (.78, '#5a2350'), (1, '#a4481f')) + [{"type": "image", "src": "moon.webp", "box": [1300, 20, 560, 560]}],
@@ -233,6 +272,11 @@ with sync_playwright() as p:
             if k != 'july4': scene += falls
         if 'scenery' in h:
             picture(svg(h['scenery']), f'{tv}/scenery.webp'); scene.append({"type": "image", "src": "scenery.webp"})
+        if k == 'easter':
+            sheet = Image.new('RGBA', (BUNNY[0], POSES * BUNNY[1]))
+            for i in range(POSES):
+                picture(svg(bunny(i / POSES), None, f'0 0 {BUNNY[0]} {BUNNY[1]}'), '/tmp/bunny.webp', shot=BUNNY); sheet.paste(Image.open('/tmp/bunny.webp').convert('RGBA'), (0, i * BUNNY[1]))
+            sheet.save(f'{tv}/bunny.webp', quality=90, method=6); scene.append(HOPS)
         if k == 'july4':
             picture(svg(flag(), None, f'0 0 {FLAG[0]} {FLAG[1]}'), f'{tv}/flag.webp', shot=FLAG); scene.append({"type": "image", "src": "flag.webp", "box": [134, 190, 400, 210.5], "wave": 16})
         if k == 'halloween':

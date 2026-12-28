@@ -109,6 +109,31 @@
     {
       "type": "image",
       "src": "scenery.webp"
+    },
+    {
+      "type": "fly",
+      "src": "bunny.webp",
+      "frames": 10,
+      "hop": 0.66,
+      "every": 45,
+      "flights": [
+        {
+          "at": 2.5,
+          "seconds": 9.24,
+          "x": [-9, 109],
+          "y": [73.3, 72, 69.8],
+          "scale": 0.8,
+          "tilt": [0, 0]
+        },
+        {
+          "at": 24,
+          "seconds": 11.88,
+          "x": [109, -9],
+          "y": [71.3, 71.3, 71],
+          "scale": 0.5,
+          "tilt": [0, 0]
+        }
+      ]
     }
   ]
 }
