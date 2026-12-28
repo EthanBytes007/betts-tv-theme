@@ -2,6 +2,7 @@
 
 ## Beta
 
+- A waving flag for the Fourth of July, a scarecrow for Halloween and a turkey for Thanksgiving, on the website and the TV
 - Every holiday has its own startup animation on the TV
 - The TV app has a side menu like the website, and a Favorites page
 

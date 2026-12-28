@@ -61,7 +61,7 @@ function item(n,x,y,size,turn,alpha){if(alpha<=.004)return;fx.globalAlpha=cl(alp
  if(n[0]=='#'){fx.fillStyle=n;fx.beginPath();fx.arc(x,y,size/2,0,7);fx.fill();return}
  const im=IM[n],k=size/Math.max(im.width,im.height);fx.save();fx.translate(x,y);fx.rotate(turn);fx.scale(k,k);fx.drawImage(im,-im.width/2,-im.height/2);fx.restore()}
 const T={
- image(e,t){const u=out(seg(t,e.from,e.from+e.seconds)),b=e.box||[0,0,1920,1080];if(!u)return;fx.globalAlpha=u*e.opacity;fx.drawImage(IM[e.src],b[0],b[1]+(1-u)*e.rise,b[2],b[3])},
+ image(e,t){const u=out(seg(t,e.from,e.from+e.seconds)),b=e.box||[0,0,1920,1080];if(!u)return;const im0=IM[e.src];fx.globalAlpha=u*e.opacity;if(e.wave){const th=t*6.2832/2.6,n=Math.ceil(b[2]/2);for(let i=0;i<n;i++){const k=i/n,y=e.wave*(Math.pow(k,.8)*Math.sin(k*7-th)+.4*k*k),x=b[0]+k*b[2]-e.wave*.2*k*Math.sin(k*6-th),yy=b[1]+(1-u)*e.rise+y;fx.drawImage(im0,k*im0.width,0,im0.width/n,im0.height,x,yy,b[2]/n+1.2,b[3]);fx.save();fx.globalAlpha*=.24*Math.sqrt(k)*(.5+.5*Math.cos(k*7-th));fx.fillStyle='#000';fx.fillRect(x,yy,b[2]/n+.2,b[3]);fx.restore()}return}fx.drawImage(IM[e.src],b[0],b[1]+(1-u)*e.rise,b[2],b[3])},
  drift(e,t,d){for(let i=0;i<e.count;i++){const size=d(e.size[0],e.size[1]),near=(size-e.size[0])/(e.size[1]-e.size[0]),sp=mix(e.speed[0],e.speed[1],near),x0=d(0,1920),y0=d(0,1),w=d(1.6,3.2),ph=d(0,6.28),turn=d(-3,3),sp2=d(-1,1);
   const H=1080+2*size;let y=(y0*H+sp*(t+e.from))%H;if(y<0)y+=H;const x=x0+e.sway*Math.sin(t*6.28/w/2+ph);
   item(e.src[i%e.src.length],x,y-size,size,e.spin?turn+sp2*t:turn*.12+.2*Math.sin(t*1.6+ph),seg(t,e.from,e.from+.9)*mix(e.opacity[0],e.opacity[1],near))}},

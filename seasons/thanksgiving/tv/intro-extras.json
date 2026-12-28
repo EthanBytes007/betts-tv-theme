@@ -14,6 +14,14 @@
  "beats": [],
  "effects": [
   {
+   "type": "image",
+   "src": "scenery.webp",
+   "from": 1.72,
+   "seconds": 0.9,
+   "rise": 170,
+   "opacity": 1
+  },
+  {
    "type": "drift",
    "src": [
     "item-1.webp",

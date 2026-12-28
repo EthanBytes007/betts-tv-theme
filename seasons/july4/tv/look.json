@@ -81,6 +81,16 @@
       "src": "sweep-top.webp",
       "wipe": [1.1, 1.2],
       "fadeIn": 0.6
+    },
+    {
+      "type": "image",
+      "src": "scenery.webp"
+    },
+    {
+      "type": "image",
+      "src": "flag.webp",
+      "box": [134, 190, 400, 210.5],
+      "wave": 16
     }
   ]
 }

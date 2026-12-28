@@ -69,7 +69,7 @@ Pictures can be WebP, PNG or JPG, up to 3 MB each. Pieces the app doesn't know a
 
 | Type | What it needs |
 | --- | --- |
-| `image` | `src`, `from`, `seconds`, and if you like `box`, `rise`, `opacity` |
+| `image` | `src`, `from`, `seconds`, and if you like `box`, `rise`, `opacity`, `wave` |
 | `drift` | `src` (pictures or colors), `count`, `size`, `speed`, `opacity`, and if you like `sway`, `spin`, `from` |
 | `burst` | `src`, `count`, `size`, `speed`, `at`, `life`, and if you like `spin`, `fall` |
 | `flock` | `src`, `frames`, `count`, `size`, `speed`, `at`, `flaps` |

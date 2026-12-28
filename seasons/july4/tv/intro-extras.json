@@ -18,8 +18,8 @@
    "shots": [
     [
      1.8,
-     440,
-     290,
+     690,
+     190,
      1.15
     ],
     [
@@ -36,8 +36,8 @@
     ],
     [
      2.62,
-     700,
-     200,
+     820,
+     260,
      0.7
     ],
     [
@@ -58,6 +58,29 @@
     "#ffffff",
     "#7da6ff"
    ]
+  },
+  {
+   "type": "image",
+   "src": "scenery.webp",
+   "from": 1.72,
+   "seconds": 0.9,
+   "rise": 170,
+   "opacity": 1
+  },
+  {
+   "type": "image",
+   "src": "flag.webp",
+   "from": 1.72,
+   "seconds": 0.9,
+   "rise": 170,
+   "opacity": 1,
+   "box": [
+    134,
+    190,
+    400,
+    210.5
+   ],
+   "wave": 16
   },
   {
    "type": "burst",

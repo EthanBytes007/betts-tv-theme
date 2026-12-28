@@ -31,7 +31,47 @@ def tulip(c): return f"<path d='M0 0V-90' stroke='#7fbf6f' stroke-width='7'/><pa
 def bat(flap, c='#4a2d66'):
     w = "M8 4C10-12 24-24 40-28C54-31 66-29 80-22C64-16 60-4 57 10C46 1 36 3 28 14C20 6 12 8 8 12Z"
     return f"<g fill='{c}'><path transform='scale(1 {flap})' d='{w}'/><path transform='scale(-1 {flap})' d='{w}'/><path d='M0 22C-10 12-10-4-6-10L-6-21L-1-13H1L6-21L6-10C10-4 10 12 0 22Z'/></g>"
-def pumpkin(): return "<path d='M-8-62Q-4-96 20-100L26-88Q8-82 10-60Z' fill='#4d6b2f'/><ellipse cx='-52' rx='46' ry='58' fill='#c95a00'/><ellipse cx='52' rx='46' ry='58' fill='#c95a00'/><ellipse cx='-24' rx='42' ry='63' fill='#e87200'/><ellipse cx='24' rx='42' ry='63' fill='#e87200'/><ellipse rx='32' ry='65' fill='#ff8a00'/><path d='M-46-12L-28-34L-14-10ZM46-12L28-34L14-10ZM-56 12Q0 34 56 12Q40 50 18 44L12 34L2 46Q-40 50-56 12Z' fill='#ffe08a'/>"
+def pumpkin(face=True): return "<path d='M-8-62Q-4-96 20-100L26-88Q8-82 10-60Z' fill='#4d6b2f'/><ellipse cx='-52' rx='46' ry='58' fill='#c95a00'/><ellipse cx='52' rx='46' ry='58' fill='#c95a00'/><ellipse cx='-24' rx='42' ry='63' fill='#e87200'/><ellipse cx='24' rx='42' ry='63' fill='#e87200'/><ellipse rx='32' ry='65' fill='#ff8a00'/>" + ("<path d='M-46-12L-28-34L-14-10ZM46-12L28-34L14-10ZM-56 12Q0 34 56 12Q40 50 18 44L12 34L2 46Q-40 50-56 12Z' fill='#ffe08a'/>" if face else "<path d='M-14-56Q-22 0-14 56M14-56Q22 0 14 56' stroke='#d96a00' stroke-width='3' fill='none'/>")
+def corn(): return "<path d='M-9 40Q-40 6-24-34Q-6-6-3 40ZM9 40Q40 6 24-34Q6-6 3 40Z' fill='#7f8f3f'/><path d='M0-58C19-58 21 20 0 36C-21 20-19-58 0-58Z' fill='#ffc94d'/><path d='M-7-50Q-12-10-6 26M0-56V34M7-50Q12-10 6 26M-14-30H14M-16-12H16M-15 6H15' stroke='#d99a2a' stroke-width='2.4' fill='none'/>"
+def crow(): return "<path d='M-34 6Q-20-14 2-12Q6-28 20-26Q30-24 31-16L42-12L30-9Q28 10 8 14Q-14 18-34 6Z' fill='#17101f'/><path d='M-34 6L-58 14L-30 13Z' fill='#17101f'/><circle cx='22' cy='-18' r='2.6' fill='#ffc94d'/><path d='M2 13V24M9 13V24' stroke='#17101f' stroke-width='3'/>"
+def scarecrow():
+    straw = lambda x, y, turn, n=9, long=44: f"<g transform='translate({x} {y}) rotate({turn})' stroke-width='5' stroke-linecap='round'>" + ''.join(f"<path d='M0 0L{(i-(n-1)/2)*7:.0f} {long-abs(i-(n-1)/2)*3:.0f}' stroke='{('#f2c14e', '#d99a2a', '#ffd97a')[i%3]}'/>" for i in range(n)) + '</g>'
+    return ("<path d='M-7-60H7V215H-7Z' fill='#5b3a22'/><path d='M-168-14L168-26V-14L-168-2Z' fill='#6d472b'/>" + straw(-160, -6, 78) + straw(160, -18, -78) + straw(-30, 112, 8, 8, 40) + straw(30, 112, -8, 8, 40)
+        + "<path d='M-52-46Q0-62 52-46L150-44Q160-22 152 0L62 10L58 120H-58L-62 10L-152 12Q-160-10-150-32Z' fill='#b5382e'/>"
+        + "<g stroke='#7c1f1c' stroke-width='7' opacity='.62'><path d='M-30-52V118M0-56V118M30-52V118M-60 34H60M-60 72H60M-60 104H60M-92-40V8M-122-37V9M92-46V5M122-45V3'/></g><g stroke='#ffb25e' stroke-width='2.4' opacity='.55'><path d='M-15-54V118M15-54V118M-60 53H60M-60 88H60M-107-38V9M107-45V4'/></g>"
+        + "<path d='M14 54L46 50L49 82L17 86Z' fill='#e0a13a'/><path d='M14 54L46 50L49 82L17 86Z' fill='none' stroke='#5b3a22' stroke-width='2.6' stroke-dasharray='6 5'/><path d='M-60 98H60V112H-60Z' fill='#8a5a30'/>"
+        + straw(0, -58, 0, 11, 26)
+        + "<path d='M-42-128Q-46-66-14-56H14Q46-66 42-128Q0-146-42-128Z' fill='#d9b27a'/><path d='M-26-104L-10-94M-26-94L-10-104M10-104L26-94M10-94L26-104' stroke='#3a2416' stroke-width='5' stroke-linecap='round'/><path d='M0-92L-6-81H6Z' fill='#e8741f'/><path d='M-24-76Q0-60 24-76M-14-76V-66M-4-72V-63M6-72V-63M15-76V-66' stroke='#3a2416' stroke-width='3.4' fill='none' stroke-linecap='round'/>"
+        + "<path d='M-84-122Q-40-140 0-138T84-122Q40-108 0-110T-84-122Z' fill='#a9793c'/><path d='M-44-130Q-34-182-6-206Q16-196 34-172Q42-150 44-130Q0-146-44-130Z' fill='#c48f49'/><path d='M-44-132Q0-148 44-132L42-146Q0-162-41-146Z' fill='#6b2b7d'/>" + put(118, -56, 1, 0, crow()))
+def turkey():
+    feather = lambda turn, long, c, tip: f"<g transform='rotate({turn}) scale({long})'><path d='M0 0C-34-60-32-150 0-168C32-150 34-60 0 0Z' fill='{c}'/><path d='M-22-128Q0-178 22-128Q0-110-22-128Z' fill='{tip}'/><path d='M0-14V-150' stroke='#3a1c0e' stroke-width='3' opacity='.4'/></g>"
+    back = ''.join(feather(a, 1.08, c, '#fff0cf') for a, c in zip(range(-84, 85, 21), ['#8c2f1e', '#c8452a', '#e07a1f', '#f0b040', '#c8452a', '#f0b040', '#e07a1f', '#c8452a', '#8c2f1e']))
+    near = ''.join(feather(a, .8, c, '#ffd98a') for a, c in zip(range(-72, 73, 24), ['#a5562a', '#7a3a1d', '#a5562a', '#7a3a1d', '#a5562a', '#7a3a1d', '#a5562a']))
+    return ("<path d='M-24 84V112M-24 112L-42 120M-24 112L-24 122M-24 112L-8 120M24 84V112M24 112L42 120M24 112V122M24 112L8 120' stroke='#f0a03a' stroke-width='7' stroke-linecap='round' fill='none'/>" + f"<g transform='translate(0 30)'>{back}{near}</g>"
+        + "<ellipse cy='38' rx='72' ry='60' fill='#6b3218'/><ellipse cy='50' rx='46' ry='42' fill='#8d4a26'/><path d='M-70 20Q-104 44-70 82Q-46 70-52 30ZM70 20Q104 44 70 82Q46 70 52 30Z' fill='#532511'/><path d='M-24 40Q-12 50 0 40T24 40M-18 58Q-6 68 6 58T24 58M-20 74Q-8 84 4 74' stroke='#b9743c' stroke-width='4' fill='none' stroke-linecap='round'/>"
+        + "<path d='M-22 14Q-26-30-30-52Q-28-86 0-86Q28-86 30-52Q26-30 22 14Z' fill='#7d3d1f'/><circle cx='-12' cy='-54' r='9.5' fill='#fff'/><circle cx='12' cy='-54' r='9.5' fill='#fff'/><circle cx='-10' cy='-53' r='5' fill='#1b0d06'/><circle cx='10' cy='-53' r='5' fill='#1b0d06'/><path d='M4-36Q18-30 13-8Q6-2 3-14Z' fill='#d8322a'/><path d='M-12-42H12L0-24Z' fill='#ffb52e'/>"
+        + "<path d='M-46-80H46V-70H-46Z' fill='#2a1a14'/><path d='M-27-122H27L31-78H-31Z' fill='#2a1a14'/><path d='M-30-92H30L31-80H-31Z' fill='#e0a13a'/><path d='M-9-95H9V-78H-9Z' fill='none' stroke='#fff0cf' stroke-width='4'/>")
+
+FLAG = (760, 400)
+def flag_shape(x, y, t):
+    """Where a point of the flag is at a moment of its wave. Held at the left, so it moves more to the right."""
+    u = x / FLAG[0]; return x - 10 * u * math.sin(u * 6 - t) * .6, y + 30 * u ** .8 * math.sin(u * 7 - t) + 12 * u * u
+STARS = [((r + 1) * 0 + (c + 1) * FLAG[0] * .4 / 12, (r + 1) * FLAG[1] * 7 / 13 / 10) for r in range(9) for c in range(11) if (r + c) % 2 == 0]
+def flag(): # flat: the app and the page make it wave
+    h = FLAG[1] / 13
+    return ''.join(f"<path d='M0 {i*h:.2f}H{FLAG[0]}V{(i+1)*h:.2f}H0Z' fill='{'#c8283c' if i % 2 == 0 else '#ffffff'}'/>" for i in range(13)) + f"<path d='M0 0H{FLAG[0]*.4}V{7*h:.2f}H0Z' fill='#23366f'/>" + ''.join(put(x, y, .42, 0, star('#ffffff')) for x, y in STARS)
+def flag_web(steps=12):
+    moments = [i / steps * math.tau for i in range(steps + 1)]; h = FLAG[1] / 13
+    def band(y0, y1, x1, t):
+        xs = [x1 * i / 14 for i in range(15)]; line = [flag_shape(x, y0, t) for x in xs] + [flag_shape(x, y1, t) for x in reversed(xs)]
+        return 'M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in line) + 'Z'
+    move = lambda y0, y1, x1, c: f"<path fill='{c}' d='{band(y0, y1, x1, 0)}'><animate attributeName='d' dur='2.6s' repeatCount='indefinite' values='{';'.join(band(y0, y1, x1, t) for t in moments)}'/></path>"
+    out = move(0, FLAG[1], FLAG[0], '#ffffff') + ''.join(move(i * h, (i + 1) * h, FLAG[0], '#c8283c') for i in range(0, 13, 2)) + move(0, 7 * h, FLAG[0] * .4, '#23366f')
+    for column in sorted({x for x, _ in STARS}):
+        at = [flag_shape(column, 0, t) for t in moments]
+        out += "<g>" + f"<animateTransform attributeName='transform' type='translate' dur='2.6s' repeatCount='indefinite' values='{';'.join(f'{x:.1f} {y:.1f}' for x, y in at)}'/>" + ''.join(put(0, y, .42, 0, star('#ffffff')) for x, y in STARS if x == column) + "</g>"
+    return "<style>.s{display:none}@media(prefers-reduced-motion:reduce){.a{display:none}.s{display:block}}</style>" + f"<g transform='translate(134 190) scale({400/FLAG[0]:.3f})'><g class='a'>{out}</g><g class='s'>{flag()}</g></g>"
+
 def burst(c, n=24):
     out = f"<g stroke='{c}' stroke-width='4' stroke-linecap='round' fill='{c}'>"
     for i in range(n):
@@ -52,7 +92,11 @@ def tile(draw, colors, n, seed, size, fade, turn):
 HILL = "<path d='M0 940Q480 840 960 915T1920 885V1080H0Z' fill='#4f8a55'/><path d='M0 1000Q520 925 1040 990T1920 955V1080H0Z' fill='#3c7145'/>"
 EASTER = HILL + ''.join(put(x, y, s, 0, tulip(c)) for x, y, s, c in [(80, 1036, .85, '#c9a2ff'), (155, 1016, 1.05, '#ff8fb1'), (238, 1030, .9, '#ffd166'), (1688, 1000, .95, '#ffd166'), (1770, 1018, 1.08, '#ff8fb1'), (1852, 1004, .85, '#ffffff')]) \
     + ''.join(put(x, y, s, r, egg(*c)) for x, y, s, r, c in [(400, 1010, .8, -10, ('#ffd6e4', '#ff8fb1')), (500, 1024, .68, 12, ('#cfe8ff', '#7fb6ec')), (1450, 1006, .8, 8, ('#fff0c2', '#ffc14d')), (1548, 1024, .66, -14, ('#e3d3ff', '#a883e6'))])
-GRAVE = "<path d='M0 985Q500 915 960 975T1920 950V1080H0Z' fill='#0a0610'/>" + put(210, 975, 1, 0, pumpkin()) + put(365, 1006, .62, 0, pumpkin()) + put(1705, 965, .9, 0, pumpkin())
+GRAVE = "<path d='M0 985Q500 915 960 975T1920 950V1080H0Z' fill='#0a0610'/>" + put(210, 975, 1, 0, pumpkin()) + put(365, 1006, .62, 0, pumpkin()) + put(1470, 848, .86, 3, scarecrow()) + put(1705, 965, .9, 0, pumpkin())
+HARVEST = "<path d='M0 960Q480 890 960 950T1920 925V1080H0Z' fill='#3b1f10'/><path d='M0 1020Q520 960 1040 1012T1920 985V1080H0Z' fill='#2a150a'/>" \
+    + put(1660, 896, 1.02, 0, turkey()) + put(1460, 1000, .56, 0, pumpkin(False)) + put(1838, 1000, .66, 0, pumpkin(False)) \
+    + put(212, 962, .92, 0, pumpkin(False)) + put(345, 1004, .6, 0, pumpkin(False)) + put(92, 990, .95, -22, corn()) + put(430, 1012, .8, 62, corn())
+FIELD = "<path d='M0 1010Q480 950 960 1000T1920 985V1080H0Z' fill='#050915'/><path d='M124 176H136V1010H124Z' fill='#c9d2e6'/><path d='M124 176H128V1010H124Z' fill='#8f9bb8'/><circle cx='130' cy='168' r='13' fill='#ffd15c'/>"
 MOON = "<defs><radialGradient id='m'><stop offset='.42' stop-color='#ffd9a0' stop-opacity='.3'/><stop offset='1' stop-color='#ffd9a0' stop-opacity='0'/></radialGradient></defs><circle cx='1580' cy='300' r='270' fill='url(#m)'/><circle cx='1580' cy='300' r='116' fill='#ffe9c4'/><circle cx='1545' cy='272' r='18' fill='#eccf9f'/><circle cx='1614' cy='336' r='26' fill='#eccf9f'/><circle cx='1622' cy='252' r='11' fill='#eccf9f'/>"
 
 # Website only: the same movement as on TVs, inside the picture itself
@@ -65,6 +109,9 @@ def bats_web():
         out += f"@keyframes b{i}{{from{{transform:translate({a}px,{y0}px)}}50%{{transform:translate(960px,{y1}px)}}to{{transform:translate({b}px,{y2}px)}}}}"
         body += f"<g style='animation:b{i} {sec}s linear {wait}s infinite'><g transform='scale({s})'><g class='w'>{bat(1)}</g></g></g>"
     return out + '</style>' + body
+def leaves_web():
+    one = re.sub(r'^<svg[^>]*>|</svg>\s*$', '', tile(leaf, H['thanksgiving']['colors'], 24, 5, (.35, 1), (.2, .6), 180))
+    return f"<style>.l{{animation:l 38s linear infinite}}@keyframes l{{to{{transform:translateY(900px)}}}}{STILL}</style><defs><g id='t'>{one}</g></defs><g class='l'>" + ''.join(f"<use href='#t' x='{x}' y='{y}'/>" for x in (0, 1100) for y in (-900, 0, 900)) + '</g>'
 def bursts_web():
     spots = [(290, 260, 1, '#ff5a6e', 0), (1640, 330, 1.12, '#ffffff', .9), (1410, 140, .62, '#7da6ff', 1.7), (540, 120, .56, '#ffffff', 2.5), (150, 560, .62, '#7da6ff', 3.2), (1790, 640, .55, '#ff5a6e', 3.9)]
     return "<style>.b{transform:scale(.05);opacity:0;animation:b 4.6s cubic-bezier(.1,.7,.3,1) infinite}@keyframes b{0%{transform:scale(.05);opacity:0}3%{opacity:1}26%{transform:scale(1);opacity:.95}58%{transform:scale(1.08);opacity:0}100%{transform:scale(1.08);opacity:0}}@media(prefers-reduced-motion:reduce){.b{animation:none!important;transform:none;opacity:.8}}</style>" \
@@ -88,11 +135,11 @@ H = {
  'easter': dict(name='Easter', lamp='#ffa9c4', bg='#0c1020', glow='#2b3560', surface='#1a2138', blank='#3e4560', ring=(('#ff9dbb', '#ffb9a6', '#ffd98a'), '#ffd98a'), web='linear-gradient(#1c2a4a, #3d4672 45%, #8a6f93 78%, #c99a9a)', tv=sky((0, '#1c2a4a'), (.45, '#3d4672'), (.78, '#8a6f93'), (1, '#c99a9a')),
     draw=petal, colors=['#ffc4d8', '#fff0f5', '#ffd98a'], items=3, up=False, turn=180, scenery=EASTER),
  'july4': dict(name='Fourth of July', lamp='#ff4d62', bg='#070b18', glow='#1c2f5c', surface='#121b34', blank='#39435c', ring=(('#e8384f', '#ffffff', '#5b8cff'), '#5b8cff'), web='radial-gradient(ellipse 80% 90% at 50% 95%, #28406f, #101b38 55%, #070b18)', tv=[{"type": "glow", "at": [960, 1020], "size": 1400, "stops": [[0, '#28406f'], [.55, '#101b38'], [1, '#070b18']]}, {"type": "fireworks", "ground": 1000, "colors": ["#ff5a6e", "#ffffff", "#7da6ff"]}],
-    draw=star, colors=['#ff5a6e', '#ffffff', '#7da6ff'], items=3, up=False, turn=36, front=bursts_web),
+    draw=star, colors=['#ff5a6e', '#ffffff', '#7da6ff'], items=3, up=False, turn=36, scenery=FIELD, front=lambda: bursts_web() + flag_web()),
  'halloween': dict(name='Halloween', lamp='#ff8a00', bg='#0a0610', glow='#2e1446', surface='#1c1129', blank='#41344f', ring=(('#ff8a00', '#e8743f', '#b06cff'), '#b06cff'), web='linear-gradient(#0d0717, #25103a 45%, #5a2350 78%, #a4481f)', tv=sky((0, '#0d0717'), (.45, '#25103a'), (.78, '#5a2350'), (1, '#a4481f')) + [{"type": "image", "src": "moon.webp", "box": [1300, 20, 560, 560]}],
     scenery=GRAVE, front=bats_web),
  'thanksgiving': dict(name='Thanksgiving', lamp='#f09a35', bg='#120a06', glow='#4a2a17', surface='#26170f', blank='#4d3c31', ring=(('#e07a1f', '#ea9438', '#ffcf7a'), '#d94f2b'), web='radial-gradient(ellipse 80% 90% at 50% 30%, #4a2a17, #28160d 60%, #130a06)', tv=glow('#4a2a17', '#28160d', '#130a06', (960, 330), 1350),
-    draw=leaf, colors=['#e07a1f', '#c8452a', '#f0b040', '#a5562a'], items=4, up=False, turn=180),
+    draw=leaf, colors=['#e07a1f', '#c8452a', '#f0b040', '#a5562a'], items=4, up=False, turn=180, scenery=HARVEST, front=leaves_web),
 }
 
 def rgb(h, k=1): return ', '.join(str(round(int(h[i:i+2], 16) * k)) for i in (1, 3, 5))
@@ -186,6 +233,8 @@ with sync_playwright() as p:
             if k != 'july4': scene += falls
         if 'scenery' in h:
             picture(svg(h['scenery']), f'{tv}/scenery.webp'); scene.append({"type": "image", "src": "scenery.webp"})
+        if k == 'july4':
+            picture(svg(flag(), None, f'0 0 {FLAG[0]} {FLAG[1]}'), f'{tv}/flag.webp', shot=FLAG); scene.append({"type": "image", "src": "flag.webp", "box": [134, 190, 400, 210.5], "wave": 16})
         if k == 'halloween':
             picture(svg(MOON), f'{tv}/moon.webp', (560, 560), (1300, 20, 1860, 580)); write(f'{web}/moon.svg', svg(MOON, 'Min'))
             sheet = Image.new('RGBA', (176, 4 * 96)); 
