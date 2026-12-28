@@ -599,7 +599,7 @@ h1, h2, h3,
     max-width: 82vw;
     height: 7.4em;
     margin: 0 auto 1.1em;
-    background: url("@@logo-marquee.svg@@") center / contain no-repeat;
+    background: url("@@logo.svg@@") center / contain no-repeat;
 }
 
 @media (max-width: 40em) {

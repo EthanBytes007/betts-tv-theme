@@ -109,7 +109,6 @@ html:root[data-theme] {
 html #loginPage > div::before {
     height: 5.6em;
     margin-bottom: 1.5em;
-    background-image: url(logo.svg);
     filter: drop-shadow(0 0 26px rgba(255, 200, 100, 0.35));
 }
 .layout-tv #loginPage > div::before {
@@ -196,10 +195,6 @@ html #loginPage > div::before {
 }
 body:has(#loginPage:not(.hide)) .MuiAppBar-root::after {
     display: none;
-}
-.pageTitleWithDefaultLogo,
-.layout-tv .pageTitleWithDefaultLogo {
-    background-image: url(logo.svg);
 }
 .betts-chip {
     display: inline-flex;

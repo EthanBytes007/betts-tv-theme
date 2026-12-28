@@ -10,7 +10,6 @@
     "blank": "#4d383b"
   },
   "logo": "logo.webp",
-  "home-logo": "logo-home.webp",
   "label": { "shape": "ticket", "colors": ["#ffd98f", "#e6a648"], "text": "#2a0d0c" },
   "page": [
     { "type": "image", "src": "velvet.webp", "box": [0, 0, 1920, 605] }
