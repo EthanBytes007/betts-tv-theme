@@ -51,8 +51,10 @@ The beta stylesheet is added on top of the normal one, so to undo a normal rule,
 
 [`settings.json`](settings.json) is shared by the website and the TV app:
 
+- `server`: where a new TV connects by itself, so nobody types an address. Leave it out to ask for one.
 - `banner`: how many titles, how long each one shows, and how often to look for new ones
-- `label.size`: how large the label is. `2` is twice the original.
+- `label.size`: how large the label is on the website. `2` is twice the original.
+- `label.tv-size`: the same for the TV app, where everything else is larger already.
 - `label.movie`, `label.episode`, `label.episodes`: the wording. `{library}` is the library's name for one thing, so a movie in "Documentaries" is a "New Documentary".
 - `label.libraries`: what to say for a whole library name. An empty one is left out, so "TV Shows" gives "New Episode".
 - `label.words`: last words that don't follow the usual rules

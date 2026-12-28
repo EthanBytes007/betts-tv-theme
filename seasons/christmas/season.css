@@ -125,7 +125,6 @@ body:has(.MuiAppBar-root) #loginPage {
 html #loginPage > div::before {
     height: 5.6em;
     margin-bottom: 1.5em;
-    background-image: url(logo.svg);
     filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.45));
 }
 .layout-tv #loginPage > div::before {

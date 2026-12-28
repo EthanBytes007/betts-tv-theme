@@ -1,8 +1,10 @@
 {
   "name": "Betts.TV",
+  "server": "betts.tv",
   "banner": { "titles": 8, "seconds": 9, "refreshMinutes": 10 },
   "label": {
     "size": 2,
+    "tv-size": 1.3,
     "movie": "New {library}",
     "episode": "New {library} Episode",
     "episodes": "{count} New {library} Episodes",
