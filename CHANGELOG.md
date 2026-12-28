@@ -2,6 +2,10 @@
 
 ## Live from GitHub
 
+- Every holiday has its own startup sound on the TV
+- The TV app asks who's watching each time it starts
+- Six new holidays: Valentine's Day, St. Patrick's Day, Easter, Fourth of July, Halloween and Thanksgiving
+- A new year-round look, Orbit: charcoal and the logo's orange, with its ring sweeping around the sign-in page
 - The startup sound is half as loud
 - The banner label is smaller on TVs, in the same proportions as on the website
 - Every theme has the same logo, white with the app logo's B, also on the sign-in page

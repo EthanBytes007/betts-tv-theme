@@ -1,0 +1,156 @@
+{
+  "name": "Halloween",
+  "colors": {
+    "accent": "#ffffff",
+    "on-accent": "#0a0610",
+    "lamp": "#ff8a00",
+    "bg": "#0a0610",
+    "bg-glow": "#2e1446",
+    "surface": "#1c1129",
+    "blank": "#41344f"
+  },
+  "logo": "logo.webp",
+  "label": {
+    "shape": "pill",
+    "colors": ["#2effffff"],
+    "text": "#ffffff"
+  },
+  "home": [
+    {
+      "type": "fly",
+      "src": "bat.webp",
+      "frames": 4,
+      "every": 90,
+      "flights": [
+        {
+          "at": 2,
+          "seconds": 13,
+          "x": [-8, 108],
+          "y": [28, 14, 22],
+          "scale": 1,
+          "tilt": [-6, 4]
+        },
+        {
+          "at": 19,
+          "seconds": 16,
+          "x": [108, -8],
+          "y": [38, 22, 10],
+          "scale": 0.6,
+          "tilt": [4, -3]
+        },
+        {
+          "at": 38,
+          "seconds": 18,
+          "x": [-8, 108],
+          "y": [12, 8, 30],
+          "scale": 0.75,
+          "tilt": [-2, 6]
+        }
+      ]
+    }
+  ],
+  "signin": [
+    {
+      "type": "gradient",
+      "stops": [
+        [0, "#0d0717"],
+        [0.45, "#25103a"],
+        [0.78, "#5a2350"],
+        [1, "#a4481f"]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "moon.webp",
+      "box": [1300, 20, 560, 560]
+    },
+    {
+      "type": "image",
+      "src": "sweep-glow.webp",
+      "opacity": [0.3, 0.5],
+      "every": 18,
+      "fadeIn": 2.5
+    },
+    {
+      "type": "image",
+      "src": "sweep.webp",
+      "wipe": [0.2, 1.7],
+      "fadeIn": 0.6
+    },
+    {
+      "type": "image",
+      "src": "sweep-top.webp",
+      "wipe": [1.1, 1.2],
+      "fadeIn": 0.6
+    },
+    {
+      "type": "image",
+      "src": "scenery.webp"
+    },
+    {
+      "type": "fly",
+      "src": "bat.webp",
+      "frames": 4,
+      "every": 60,
+      "flights": [
+        {
+          "at": 2,
+          "seconds": 13,
+          "x": [-8, 108],
+          "y": [28, 14, 22],
+          "scale": 1,
+          "tilt": [-6, 4]
+        },
+        {
+          "at": 19,
+          "seconds": 16,
+          "x": [108, -8],
+          "y": [38, 22, 10],
+          "scale": 0.6,
+          "tilt": [4, -3]
+        },
+        {
+          "at": 38,
+          "seconds": 18,
+          "x": [-8, 108],
+          "y": [12, 8, 30],
+          "scale": 0.75,
+          "tilt": [-2, 6]
+        }
+      ]
+    },
+    {
+      "type": "glow",
+      "at": [210, 985],
+      "size": 170,
+      "stops": [
+        [0, "#66ffb84d"],
+        [1, "#00ffb84d"]
+      ],
+      "opacity": [0.5, 1],
+      "every": 3.1
+    },
+    {
+      "type": "glow",
+      "at": [365, 1010],
+      "size": 105,
+      "stops": [
+        [0, "#66ffb84d"],
+        [1, "#00ffb84d"]
+      ],
+      "opacity": [0.5, 1],
+      "every": 2.3
+    },
+    {
+      "type": "glow",
+      "at": [1705, 972],
+      "size": 150,
+      "stops": [
+        [0, "#66ffb84d"],
+        [1, "#00ffb84d"]
+      ],
+      "opacity": [0.5, 1],
+      "every": 2.7
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+/* Halloween. Made by theme/src/holidays.py: change that file, not this one. */
+:root {
+    --tv-accent: #fff;
+    --tv-on-accent: #0a0610;
+    --tv-lamp: #ff8a00;
+    --tv-bg: #0a0610;
+    --tv-bg-glow: #2e1446;
+    --tv-surface: #1c1129;
+    --tv-house: none;
+    --tv-blank: #41344f;
+    --tv-toast: #1c1129;
+    --tv-panel: 28, 17, 41;
+    --tv-glow: rgba(255, 138, 0, 0.24);
+}
+html:root,
+html:root[data-theme] {
+    --jf-palette-AppBar-defaultBg: rgba(10, 6, 16, 0.76);
+}
+#loginPage::before {
+    background: url(moon.svg) right top / cover no-repeat, linear-gradient(#0d0717, #25103a 45%, #5a2350 78%, #a4481f);
+}
+#loginPage::after {
+    background: url(scene.svg) center bottom / cover no-repeat;
+}
+@media (max-width: 40em) {
+    #loginPage::after {
+        background-position: left bottom;
+    }
+    #loginPage::before {
+        background-size: auto 55vh, auto;
+    }
+}
+#loginPage .readOnlyContent::after {
+    background-image: url(sweep-glow.svg);
+}
+#loginPage > div::after {
+    background-image: url(sweep.svg);
+}
+#loginPage .readOnlyContent::before {
+    background-image: url(sweep-top.svg);
+}
+#loginPage .loginDisclaimerContainer {
+    display: flex;
+    justify-content: center;
+}
+#loginPage .betts-greeting {
+    padding: 0.6em 1.2em;
+    border-radius: 99px;
+    background: rgba(10, 6, 16, 0.72);
+    color: #fff;
+    font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+    .backgroundContainer::before,
+    .betts-banner-art::after,
+    #loginPage::after {
+        animation: none !important;
+    }
+}

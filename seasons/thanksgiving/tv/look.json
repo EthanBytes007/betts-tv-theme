@@ -1,0 +1,131 @@
+{
+  "name": "Thanksgiving",
+  "colors": {
+    "accent": "#ffffff",
+    "on-accent": "#120a06",
+    "lamp": "#f09a35",
+    "bg": "#120a06",
+    "bg-glow": "#4a2a17",
+    "surface": "#26170f",
+    "blank": "#4d3c31"
+  },
+  "logo": "logo.webp",
+  "label": {
+    "shape": "pill",
+    "colors": ["#2effffff"],
+    "text": "#ffffff"
+  },
+  "home": [
+    {
+      "type": "fall",
+      "src": "item-1.webp",
+      "count": 3,
+      "size": [18, 40],
+      "speed": [18, 44],
+      "sway": 26,
+      "opacity": [0.25, 0.5],
+      "spin": true
+    },
+    {
+      "type": "fall",
+      "src": "item-2.webp",
+      "count": 3,
+      "size": [18, 40],
+      "speed": [14, 35],
+      "sway": 26,
+      "opacity": [0.25, 0.5],
+      "spin": true
+    },
+    {
+      "type": "fall",
+      "src": "item-3.webp",
+      "count": 3,
+      "size": [18, 40],
+      "speed": [22, 55],
+      "sway": 26,
+      "opacity": [0.25, 0.5],
+      "spin": true
+    },
+    {
+      "type": "fall",
+      "src": "item-4.webp",
+      "count": 3,
+      "size": [18, 40],
+      "speed": [12, 29],
+      "sway": 26,
+      "opacity": [0.25, 0.5],
+      "spin": true
+    }
+  ],
+  "signin": [
+    {
+      "type": "glow",
+      "at": [960, 330],
+      "size": 1350,
+      "stops": [
+        [0, "#4a2a17"],
+        [0.6, "#28160d"],
+        [1, "#130a06"]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "sweep-glow.webp",
+      "opacity": [0.3, 0.5],
+      "every": 18,
+      "fadeIn": 2.5
+    },
+    {
+      "type": "image",
+      "src": "sweep.webp",
+      "wipe": [0.2, 1.7],
+      "fadeIn": 0.6
+    },
+    {
+      "type": "image",
+      "src": "sweep-top.webp",
+      "wipe": [1.1, 1.2],
+      "fadeIn": 0.6
+    },
+    {
+      "type": "fall",
+      "src": "item-1.webp",
+      "count": 7,
+      "size": [22, 78],
+      "speed": [22, 62],
+      "sway": 26,
+      "opacity": [0.25, 0.7],
+      "spin": true
+    },
+    {
+      "type": "fall",
+      "src": "item-2.webp",
+      "count": 7,
+      "size": [22, 78],
+      "speed": [18, 50],
+      "sway": 26,
+      "opacity": [0.25, 0.7],
+      "spin": true
+    },
+    {
+      "type": "fall",
+      "src": "item-3.webp",
+      "count": 7,
+      "size": [22, 78],
+      "speed": [28, 78],
+      "sway": 26,
+      "opacity": [0.25, 0.7],
+      "spin": true
+    },
+    {
+      "type": "fall",
+      "src": "item-4.webp",
+      "count": 7,
+      "size": [22, 78],
+      "speed": [14, 40],
+      "sway": 26,
+      "opacity": [0.25, 0.7],
+      "spin": true
+    }
+  ]
+}

@@ -9,6 +9,50 @@
       "script": true
     },
     {
+      "id": "valentines",
+      "on": true,
+      "from": [2, 7],
+      "to": [2, 14],
+      "greeting": "Happy Valentine's Day from Betts.TV"
+    },
+    {
+      "id": "stpatricks",
+      "on": true,
+      "from": [3, 14],
+      "to": [3, 17],
+      "greeting": "Happy St. Patrick's Day from Betts.TV"
+    },
+    {
+      "id": "easter",
+      "on": true,
+      "from": [3, 21],
+      "to": [3, 28],
+      "around": { "day": "easter", "from": -7, "to": 0 },
+      "greeting": "Happy Easter from Betts.TV"
+    },
+    {
+      "id": "july4",
+      "on": true,
+      "from": [6, 28],
+      "to": [7, 5],
+      "greeting": "Happy Fourth of July from Betts.TV"
+    },
+    {
+      "id": "halloween",
+      "on": true,
+      "from": [10, 1],
+      "to": [10, 31],
+      "greeting": "Happy Halloween from Betts.TV"
+    },
+    {
+      "id": "thanksgiving",
+      "on": true,
+      "from": [11, 22],
+      "to": [11, 27],
+      "around": { "day": "thanksgiving", "from": -3, "to": 2 },
+      "greeting": "Happy Thanksgiving from Betts.TV"
+    },
+    {
       "id": "christmas",
       "on": true,
       "from": [12, 1],

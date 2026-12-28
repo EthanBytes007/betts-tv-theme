@@ -1,0 +1,81 @@
+/* Valentine's Day. Made by theme/src/holidays.py: change that file, not this one. */
+:root {
+    --tv-accent: #fff;
+    --tv-on-accent: #0e060a;
+    --tv-lamp: #ff5c86;
+    --tv-bg: #0e060a;
+    --tv-bg-glow: #3a1424;
+    --tv-surface: #24111a;
+    --tv-house: none;
+    --tv-blank: #4a323c;
+    --tv-toast: #24111a;
+    --tv-panel: 36, 17, 26;
+    --tv-glow: rgba(255, 92, 134, 0.24);
+}
+html:root,
+html:root[data-theme] {
+    --jf-palette-AppBar-defaultBg: rgba(14, 6, 10, 0.76);
+}
+#loginPage::before {
+    background: radial-gradient(ellipse 70% 78% at 50% 40%, #3a1424, #1c0a13 60%, #0e060a);
+}
+#loginPage::after {
+    top: 0;
+    bottom: -900px;
+    right: 0;
+    left: 0;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
+    background: url(many.svg) center top;
+    animation: betts-drift 38s linear infinite;
+}
+#loginPage .readOnlyContent::after {
+    background-image: url(sweep-glow.svg);
+}
+#loginPage > div::after {
+    background-image: url(sweep.svg);
+}
+#loginPage .readOnlyContent::before {
+    background-image: url(sweep-top.svg);
+}
+#loginPage .loginDisclaimerContainer {
+    display: flex;
+    justify-content: center;
+}
+#loginPage .betts-greeting {
+    padding: 0.6em 1.2em;
+    border-radius: 99px;
+    background: rgba(14, 6, 10, 0.72);
+    color: #fff;
+    font-weight: 600;
+}
+.backgroundContainer::before,
+.betts-banner-art::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: -900px;
+    right: 0;
+    left: 0;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
+    background: url(few.svg) center top;
+    animation: betts-drift 46s linear infinite;
+}
+.backgroundContainer.backgroundContainer-transparent::before {
+    display: none !important;
+}
+@keyframes betts-drift {
+    to {
+        transform: translate3d(0, -900px, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .backgroundContainer::before,
+    .betts-banner-art::after,
+    #loginPage::after {
+        animation: none !important;
+    }
+}

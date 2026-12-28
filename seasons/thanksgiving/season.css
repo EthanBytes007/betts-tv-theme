@@ -1,0 +1,81 @@
+/* Thanksgiving. Made by theme/src/holidays.py: change that file, not this one. */
+:root {
+    --tv-accent: #fff;
+    --tv-on-accent: #120a06;
+    --tv-lamp: #f09a35;
+    --tv-bg: #120a06;
+    --tv-bg-glow: #4a2a17;
+    --tv-surface: #26170f;
+    --tv-house: none;
+    --tv-blank: #4d3c31;
+    --tv-toast: #26170f;
+    --tv-panel: 38, 23, 15;
+    --tv-glow: rgba(240, 154, 53, 0.24);
+}
+html:root,
+html:root[data-theme] {
+    --jf-palette-AppBar-defaultBg: rgba(18, 10, 6, 0.76);
+}
+#loginPage::before {
+    background: radial-gradient(ellipse 80% 90% at 50% 30%, #4a2a17, #28160d 60%, #130a06);
+}
+#loginPage::after {
+    top: -900px;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
+    background: url(many.svg) center top;
+    animation: betts-drift 38s linear infinite;
+}
+#loginPage .readOnlyContent::after {
+    background-image: url(sweep-glow.svg);
+}
+#loginPage > div::after {
+    background-image: url(sweep.svg);
+}
+#loginPage .readOnlyContent::before {
+    background-image: url(sweep-top.svg);
+}
+#loginPage .loginDisclaimerContainer {
+    display: flex;
+    justify-content: center;
+}
+#loginPage .betts-greeting {
+    padding: 0.6em 1.2em;
+    border-radius: 99px;
+    background: rgba(18, 10, 6, 0.72);
+    color: #fff;
+    font-weight: 600;
+}
+.backgroundContainer::before,
+.betts-banner-art::after {
+    content: "";
+    position: absolute;
+    top: -900px;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
+    background: url(few.svg) center top;
+    animation: betts-drift 46s linear infinite;
+}
+.backgroundContainer.backgroundContainer-transparent::before {
+    display: none !important;
+}
+@keyframes betts-drift {
+    to {
+        transform: translate3d(0, 900px, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .backgroundContainer::before,
+    .betts-banner-art::after,
+    #loginPage::after {
+        animation: none !important;
+    }
+}
