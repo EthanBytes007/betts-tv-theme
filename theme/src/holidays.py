@@ -114,7 +114,7 @@ def tile(draw, colors, n, seed, size, fade, turn):
 HILL = "<path d='M0 940Q480 840 960 915T1920 885V1080H0Z' fill='#4f8a55'/><path d='M0 1000Q520 925 1040 990T1920 955V1080H0Z' fill='#3c7145'/>"
 EASTER = HILL + ''.join(put(x, y, s, 0, tulip(c)) for x, y, s, c in [(80, 1036, .85, '#c9a2ff'), (155, 1016, 1.05, '#ff8fb1'), (238, 1030, .9, '#ffd166'), (1688, 1000, .95, '#ffd166'), (1770, 1018, 1.08, '#ff8fb1'), (1852, 1004, .85, '#ffffff')]) \
     + ''.join(put(x, y, s, r, egg(*c)) for x, y, s, r, c in [(400, 1010, .8, -10, ('#ffd6e4', '#ff8fb1')), (500, 1024, .68, 12, ('#cfe8ff', '#7fb6ec')), (1450, 1006, .8, 8, ('#fff0c2', '#ffc14d')), (1548, 1024, .66, -14, ('#e3d3ff', '#a883e6'))])
-GRAVE = "<path d='M0 985Q500 915 960 975T1920 950V1080H0Z' fill='#0a0610'/>" + put(210, 975, 1, 0, pumpkin()) + put(365, 1006, .62, 0, pumpkin()) + put(1470, 848, .86, 3, scarecrow()) + put(1705, 965, .9, 0, pumpkin())
+GRAVE = "<path d='M0 985Q500 915 960 975T1920 950V1080H0Z' fill='#0a0610'/>" + put(210, 975, 1, 0, pumpkin()) + put(365, 1006, .62, 0, pumpkin()) + put(1540, 846, .86, 3, scarecrow()) + put(1705, 965, .9, 0, pumpkin())
 HARVEST = "<path d='M0 960Q480 890 960 950T1920 925V1080H0Z' fill='#3b1f10'/><path d='M0 1020Q520 960 1040 1012T1920 985V1080H0Z' fill='#2a150a'/>" \
     + put(1660, 896, 1.02, 0, turkey()) + put(1460, 1000, .56, 0, pumpkin(False)) + put(1838, 1000, .66, 0, pumpkin(False)) \
     + put(212, 962, .92, 0, pumpkin(False)) + put(345, 1004, .6, 0, pumpkin(False)) + put(92, 990, .95, -22, corn()) + put(430, 1012, .8, 62, corn())
