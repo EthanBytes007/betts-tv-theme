@@ -2,6 +2,7 @@
 
 ## Beta
 
+- The banner label is smaller on TVs, in the same proportions as on the website
 - Every theme has the same logo, white with the app logo's B, also on the sign-in page
 - A new TV connects to the server in `settings.json` by itself
 - A startup animation with sound for the TV app
