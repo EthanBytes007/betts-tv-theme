@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta
+
+- The TV app has a side menu like the website, and a Favorites page
+
 ## Live from GitHub
 
 - Every holiday has its own startup sound on the TV
