@@ -6,8 +6,8 @@ Tested on Jellyfin 10.11.5 and 12.4.
 
 | Season | Dates | Status |
 |---|---|---|
-| New Year's | Dec 31 to Jan 1 | Ready |
-| Christmas | Dec 1 to Dec 30 | Ready |
+| New Year's | Dec 30 to Jan 1 | Ready |
+| Christmas | Dec 1 to Dec 29 | Ready |
 | Valentine's Day | Feb 7 to Feb 14 | Ready |
 | St. Patrick's Day | Mar 14 to Mar 17 | Ready |
 | Easter | The week before Easter, by itself every year | Ready |

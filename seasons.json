@@ -3,7 +3,7 @@
     {
       "id": "newyear",
       "on": true,
-      "from": [12, 31],
+      "from": [12, 30],
       "to": [1, 1],
       "greeting": "Happy New Year from Betts.TV",
       "script": true
@@ -56,7 +56,7 @@
       "id": "christmas",
       "on": true,
       "from": [12, 1],
-      "to": [12, 30],
+      "to": [12, 29],
       "greeting": "Happy holidays from Betts.TV",
       "music": "jingle.mp3"
     }

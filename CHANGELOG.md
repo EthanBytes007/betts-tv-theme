@@ -2,7 +2,8 @@
 
 ## Live from GitHub
 
-- A waving flag for the Fourth of July, a scarecrow for Halloween a turkey for Thanksgiving and the Easter Bunny, on the website and the TV
+- New Year's and its countdown start on December 30
+- A waving flag for the Fourth of July, a scarecrow for Halloween, a turkey for Thanksgiving and the Easter Bunny, on the website and the TV
 - Every holiday has its own startup animation on the TV
 - The TV app has a side menu like the website, and a Favorites page
 - Every holiday has its own startup sound on the TV
