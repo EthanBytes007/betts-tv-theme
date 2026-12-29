@@ -28,13 +28,13 @@ window.BettsTV.season('newyear', function (app) {
 
     function secondsLeft() {
         var now = new Date(Date.now() + shift);
-        if (now.getMonth() === 0 && now.getDate() === 1) return -(now - new Date(now.getFullYear(), 0, 1)) / 1000 - 0.001;
+        if (now.getMonth() === 0) return -(now - new Date(now.getFullYear(), 0, 1)) / 1000 - 0.001;
         return (new Date(now.getFullYear() + 1, 0, 1) - now) / 1000;
     }
 
     function newestYear() {
         var now = new Date(Date.now() + shift);
-        return now.getMonth() === 0 && now.getDate() === 1 ? now.getFullYear() : now.getFullYear() + 1;
+        return now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
     }
 
     function two(n) { return (n < 10 ? '0' : '') + n; }

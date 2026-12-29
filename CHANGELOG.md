@@ -2,6 +2,7 @@
 
 ## Beta
 
+- New Year's stays until January 4, and says "Welcome to" the new year instead of counting down to the next
 - The website has the startup animation too, for every day and every holiday, and Orbit's specks on the sign-in page
 - Glowing orange specks float around the logo in Orbit's startup animation, and on the TV's sign-in screen
 - The showcase no longer stays on one title when the mouse rests on it or a button stays selected, keeps its place when you come back to the home screen, and drops watched titles sooner

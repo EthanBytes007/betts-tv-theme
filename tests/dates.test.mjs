@@ -16,7 +16,7 @@ const thanksgiving = { 2027: 25, 2028: 23, 2030: 28, 2035: 22, 2038: 25 };
 const daysTo = (year, m, d, [month, day]) => (Date.UTC(year, m - 1, d) - Date.UTC(year, month - 1, day)) / 864e5;
 
 const expected = (year, m, d) => {
-    if ((m === 12 && d >= 30) || (m === 1 && d === 1)) return 'newyear';
+    if ((m === 12 && d >= 30) || (m === 1 && d <= 4)) return 'newyear';
     if (m === 12) return 'christmas';
     if (m === 2 && d >= 7 && d <= 14) return 'valentines';
     if (m === 3 && d >= 14 && d <= 17) return 'stpatricks';
