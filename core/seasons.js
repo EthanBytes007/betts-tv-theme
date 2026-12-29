@@ -15,7 +15,7 @@
     var current = null;     // the season on show, or null for the everyday theme
     var parts = {};         // what each season.js provided, by id
     var sheet = null;       // the season's styles, once they have arrived
-    var stage = null;       // { page, host, stop } while a sign-in scene is running
+    var stage = null;       // { page, season, host, stop } while a sign-in scene is running
     var tune = null;
     var muted = false;
     try { muted = localStorage.getItem('betts-sound') === 'off'; } catch (e) { /* storage can be blocked */ }
@@ -146,16 +146,17 @@
     function setStage() {
         var page = loginPage();
         var part = current && parts[current.id];
-        var wanted = sheet && page && part && part.scene; // scenes measure the page, so styles come first
-        if (stage && (!wanted || stage.page !== page)) endStage();
+        var scene = current ? sheet && part && part.scene : !reduced() && app.everydayScene; // scenes measure the page, so styles come first
+        var wanted = page && scene;
+        if (stage && (!wanted || stage.page !== page || stage.season !== current)) endStage();
         if (!wanted || stage) return;
         var host = document.createElement('section');
         host.className = 'betts-scene';
         host.setAttribute('aria-hidden', 'true');
         page.insertBefore(host, page.firstChild);
-        stage = { page: page, host: host, stop: function () {} };
+        stage = { page: page, season: current, host: host, stop: function () {} };
         try {
-            stage.stop = part.scene(host);
+            stage.stop = scene(host);
         } catch (e) {
             console.warn('[Betts.TV] the scene could not start', e); // the plain background still shows
         }
@@ -169,7 +170,7 @@
     }
 
     function play() {
-        if (!tune || muted || !tune.paused) return;
+        if (!tune || muted || !tune.paused || app.introPlaying) return; // the startup animation has its own sound
         var started = tune.play();
         if (started && started.catch) started.catch(function () { /* waits for the first click */ });
     }
@@ -227,6 +228,10 @@
             if (event.target && event.target.closest && event.target.closest('.betts-sound')) return;
             if (loginPage()) play();
         }, true);
+    });
+
+    document.addEventListener('betts-intro-end', function () {
+        if (loginPage()) play();
     });
 
     // ---------- Running ----------

@@ -30,7 +30,7 @@
     }
     window.BettsTV = { base: base };
 
-    ['core/labels.js', 'core/seasons.js', 'core/banner.js'].forEach(function (path) {
+    ['core/labels.js', 'core/seasons.js', 'core/intro.js', 'core/banner.js'].forEach(function (path) {
         var script = document.createElement('script');
         script.src = base + path + fresh;
         script.async = false;

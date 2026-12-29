@@ -2,6 +2,7 @@
   "name": "Betts.TV",
   "server": "betts.tv",
   "ask-profile": true,
+  "intro": { "website": true },
   "banner": { "titles": 8, "seconds": 9, "refreshMinutes": 10 },
   "label": {
     "size": 2,
