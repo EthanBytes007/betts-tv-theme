@@ -2,7 +2,7 @@
 
 ## Beta
 
-- Hearts, shamrocks, petals, stars, leaves and bats float across the website's showcase during their holiday
+- Hearts, shamrocks, petals, stars, leaves, bats and New Year's confetti float across the website's showcase during their holiday
 - New Year's stays until January 4, and says "Welcome to" the new year instead of counting down to the next
 - The website has the startup animation too, for every day and every holiday, and Orbit's specks on the sign-in page
 - Glowing orange specks float around the logo in Orbit's startup animation, and on the TV's sign-in screen
