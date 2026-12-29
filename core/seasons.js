@@ -71,7 +71,7 @@
 
     function shows(now, season) {
         var around = season.around;
-        if (!around || !moving[around.day]) return within(now, season.from, season.to);
+        if (!around || !moving[around.day]) return within(now, season.from, season['website-to'] || season.to);
         var day = moving[around.day](now.getFullYear());
         var days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(day.getFullYear(), day.getMonth(), day.getDate())) / 864e5);
         return days >= around.from && days <= around.to;

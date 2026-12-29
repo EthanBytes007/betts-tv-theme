@@ -90,6 +90,8 @@ Add `?season=` before the `#` in the address. Only you will see it.
 
 ## Change a season
 
+`website-to` is an end date for the website alone, while TVs still need an update first. TVs use `to`.
+
 Dates, greetings and on/off are in [`seasons.json`](seasons.json). Dates are `[month, day]` and include both ends. A holiday that moves has `around`: the days before and after `easter` or `thanksgiving`. Its `from` and `to` are only for TV apps older than 1.3.0.
 
 Valentine's Day, St. Patrick's Day, Easter, Fourth of July, Halloween and Thanksgiving are drawn by `theme/src/holidays.py`. Change it, then run `python3 theme/src/holidays.py`.
