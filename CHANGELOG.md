@@ -1,13 +1,10 @@
 # Changelog
 
-## Beta
+## Live from GitHub
 
 - A waving flag for the Fourth of July, a scarecrow for Halloween a turkey for Thanksgiving and the Easter Bunny, on the website and the TV
 - Every holiday has its own startup animation on the TV
 - The TV app has a side menu like the website, and a Favorites page
-
-## Live from GitHub
-
 - Every holiday has its own startup sound on the TV
 - The TV app asks who's watching each time it starts
 - Six new holidays: Valentine's Day, St. Patrick's Day, Easter, Fourth of July, Halloween and Thanksgiving
