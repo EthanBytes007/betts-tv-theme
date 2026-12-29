@@ -15,6 +15,7 @@
     { "type": "glow", "at": [960, 432], "size": 1250, "stops": [[0, "#25252d"], [0.6, "#121216"], [1, "#0b0b0e"]] },
     { "type": "image", "src": "sweep-glow.webp", "opacity": [0.3, 0.5], "every": 18, "fadeIn": 2.5 },
     { "type": "image", "src": "sweep.webp", "wipe": [0.2, 1.7], "fadeIn": 0.6 },
-    { "type": "image", "src": "sweep-top.webp", "wipe": [1.1, 1.2], "fadeIn": 0.6 }
+    { "type": "image", "src": "sweep-top.webp", "wipe": [1.1, 1.2], "fadeIn": 0.6 },
+    { "type": "orbit", "colors": ["#ff8a00", "#ffb35c", "#ff6a00", "#ff9d2e"], "count": 100, "size": [14, 90], "opacity": [0.35, 0.85], "radius": [330, 1150], "seconds": [24, 55], "at": [960, 540], "tilt": -24, "flat": 0.27, "fadeIn": 1.5 }
   ]
 }

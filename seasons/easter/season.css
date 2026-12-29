@@ -47,8 +47,7 @@ html:root[data-theme] {
     color: #fff;
     font-weight: 600;
 }
-.backgroundContainer::before,
-.betts-banner-art::after {
+.backgroundContainer::before {
     content: "";
     position: absolute;
     top: -900px;

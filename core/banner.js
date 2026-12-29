@@ -11,6 +11,7 @@
     var COUNT = 8;             // how many titles to show
     var SECONDS = 9;           // seconds per title
     var REFRESH_MINUTES = 10;  // how often to look for new titles
+    var HOLD_SECONDS = 25;     // how long a title waits for someone who is on it
     var settings = {};
     var ready = false;         // the settings have arrived, or aren't coming
 
@@ -30,6 +31,10 @@
     var watched = false;  // a video played since the last look
     var paused = false;
     var hovering = false;
+    var hoveredAt = 0;
+    var touchedAt = 0;    // last time a key was pressed
+    var away = false;     // another page was in front
+    var again = 0;        // when to look once more after a video
     var elapsed = 0;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -132,7 +137,8 @@
     }
 
     function added(item) {
-        return Date.parse(item.DateLastMediaAdded || item.DateCreated || 0) || 0;
+        var when = Date.parse(item.DateLastMediaAdded || item.DateCreated || 0) || 0;
+        return when > Date.now() + 864e5 ? 0 : when; // a file dated in the future would stay in front for good
     }
 
     function backdrop(client, item) {
@@ -192,6 +198,7 @@
         items.forEach(function () { art.appendChild(el('div', 'betts-banner-img')); });
         art.appendChild(el('div', 'betts-banner-shade'));
         root.appendChild(art);
+        if (window.BettsTV && window.BettsTV.drift) window.BettsTV.drift(art);
 
         // Jellyfin's own container type, so its built-in Play action works here
         var holder = el('div');
@@ -319,6 +326,7 @@
         items = [];
         titles = [];
         special = null;
+        index = 0;
         if (stopArt) { stopArt(); stopArt = null; }
         owner = '';
         loadedAt = 0;
@@ -326,6 +334,7 @@
         loading = false;
         if (root && root.parentNode) root.parentNode.removeChild(root);
         root = null;
+        hovering = false;
         mark(false);
     }
 
@@ -343,13 +352,21 @@
         if (!root) {
             root = el('section', 'betts-banner');
             root.setAttribute('aria-label', 'Newly added');
-            root.addEventListener('mouseenter', function () { hovering = true; });
+            // Only while the mouse is on the words or buttons, and only while it's being used
+            root.addEventListener('mousemove', function (e) {
+                hovering = !!(e.target.closest && e.target.closest('.betts-banner-body,.betts-banner-nav'));
+                hoveredAt = Date.now();
+            });
+            root.addEventListener('mousedown', function () { // from now on it's used with a mouse
+                Array.prototype.forEach.call(root.querySelectorAll('.betts-key'), function (node) { node.classList.remove('betts-key'); });
+            });
             root.addEventListener('mouseleave', function () { hovering = false; });
             swipe(root);
         }
         if (root.parentNode !== tab) {
             tab.insertBefore(root, tab.firstChild);
-            draw();
+            hovering = false;
+            draw(index); // stay on the same title
         }
         tab.classList.add('betts-banner-on');
         var page = tab.parentNode;
@@ -361,7 +378,8 @@
         var showing = items[index] && items[index].Id;
         items = (special ? [special] : []).concat(titles);
         var at = showing ? items.map(function (item) { return item.Id; }).indexOf(showing) : 0;
-        if (root && items.length) draw(Math.max(at, 0)); // stay on the same title
+        // Stay on the same title. When it's gone, the next one takes its place.
+        if (root && items.length) draw(at < 0 ? Math.min(index, items.length - 1) : at);
     }
 
     function fingerprint(item) { // changes when something on the banner would
@@ -399,6 +417,8 @@
         var tab = homeTab();
         if (!visible(tab) || document.hidden) {
             mark(false);
+            away = true;
+            hovering = false;
             // Something is playing, so "Play" may have to become "Resume" afterward
             if (document.querySelector('.videoPlayerContainer')) watched = true;
             return;
@@ -406,7 +426,14 @@
         if (watched) {
             watched = false;
             loadedAt = 0;
+            again = Date.now() + 5000; // the server may still be saving what was watched
+        } else if (away && Date.now() - loadedAt > 20000) {
+            loadedAt = 0; // something may have been watched or removed on another page
+        } else if (again && Date.now() > again && !loading) {
+            again = 0;
+            loadedAt = 0;
         }
+        away = false;
         if (document.querySelector('.featurediframe')) { // Abyss Spotlight is installed; don't show two
             if (root) clear();
             return;
@@ -440,11 +467,13 @@
 
     function inUse() { // someone is on it with a keyboard or remote. A mouse click doesn't count
         var active = document.activeElement;
+        if (Date.now() - touchedAt > HOLD_SECONDS * 1000) return false; // left alone, so carry on
         return root.contains(active) && (active.classList.contains('betts-key') || document.documentElement.classList.contains('layout-tv'));
     }
 
     // Show the focus ring for keyboards and remotes, not for mouse clicks
     document.addEventListener('keydown', function () {
+        touchedAt = Date.now();
         setTimeout(function () {
             var active = document.activeElement;
             if (root && active && root.contains(active)) active.classList.add('betts-key');
@@ -485,7 +514,7 @@
             if (index !== 0) show(0);
             return;
         }
-        if (paused || still || hovering || items.length < 2 || inUse()) return;
+        if (paused || still || (hovering && Date.now() - hoveredAt < HOLD_SECONDS * 1000) || items.length < 2 || inUse()) return;
         elapsed += 0.5;
         if (elapsed >= SECONDS) show(index + 1);
     }, 500);

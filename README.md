@@ -6,7 +6,7 @@ Tested on Jellyfin 10.11.5 and 12.4.
 
 | Season | Dates | Status |
 |---|---|---|
-| New Year's | Dec 30 to Jan 1 | Ready |
+| New Year's | Dec 30 to Jan 4 | Ready |
 | Christmas | Dec 1 to Dec 29 | Ready |
 | Valentine's Day | Feb 7 to Feb 14 | Ready |
 | St. Patrick's Day | Mar 14 to Mar 17 | Ready |
@@ -58,6 +58,7 @@ The beta stylesheet is added on top of the normal one, so to undo a normal rule,
 
 - `server`: where a new TV connects by itself, so nobody types an address. Leave it out to ask for one.
 - `ask-profile`: whether the TV app asks "Who's watching?" each time it starts. A TV that was set to one person under Settings > Authentication keeps going to that person.
+- `intro`: `website` switches the website's startup animation on or off. The TV has its own switch in its settings.
 - `banner`: how many titles, how long each one shows, and how often to look for new ones
 - `label.size`: how large the label is on the website. `2` is twice the original.
 - `label.tv-size`: the same for the TV app, where everything else is larger already.
@@ -75,7 +76,21 @@ Add `?season=` before the `#` in the address. Only you will see it.
 - `http://your-server:8096/web/?season=newyear&moment=midnight#/home` starts 20 seconds before midnight
 - `?season=none` shows the everyday theme
 
+## The startup animation
+
+[`core/intro.js`](core/intro.js) plays it on the website, from the same files as the TV: `tv/everyday/intro.json` and each season's `tv/intro-extras.json`. It shows once per visit, and any click or key skips it. It stays off for people who asked their device for less motion, and for a week on a device that was too slow for it. Browsers block its sound unless the website is often used with sound.
+
+- `?intro=again` before the `#` plays it every time, together with `?season=` for a holiday
+- `?intro=off` leaves it out
+- `theme/src/intro-preview.html?holiday=halloween` shows it without Jellyfin
+
+## What floats across the showcase
+
+[`core/drift.js`](core/drift.js) draws hearts, petals, bats and so on over the showcase on the website, from `home` in each season's `tv/look.json`. How large and how many is at the top of the file. So is `PACE`, their speed. Christmas has its snow in `season.css`, and New Year's has confetti and small fireworks in this file.
+
 ## Change a season
+
+`website-to` is an end date for the website alone, while TVs still need an update first. TVs use `to`.
 
 Dates, greetings and on/off are in [`seasons.json`](seasons.json). Dates are `[month, day]` and include both ends. A holiday that moves has `around`: the days before and after `easter` or `thanksgiving`. Its `from` and `to` are only for TV apps older than 1.3.0.
 
