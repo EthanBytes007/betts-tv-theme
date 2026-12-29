@@ -245,7 +245,8 @@
         if (sheet && part && part.tick) part.tick();
     }
 
-    app.pick = pick; // used by the tests
+    app.pick = pick; // for intro.js and the tests
+    app.seasonNow = function () { return current && current.id; };
 
     read(app.base + 'seasons.json', function (text) {
         try {
@@ -256,5 +257,14 @@
         }
         tick();
         setInterval(tick, CHECK_MS);
+    });
+
+    // The live start.js also starts the beta, and an older one doesn't know every part yet
+    ['core/intro.js', 'core/drift.js'].forEach(function (path) {
+        if (app.parts && app.parts.indexOf(path) >= 0) return;
+        var script = document.createElement('script');
+        script.src = app.base + path + '?' + Math.floor(Date.now() / 600000);
+        script.async = false;
+        document.head.appendChild(script);
     });
 })();

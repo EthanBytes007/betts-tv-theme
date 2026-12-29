@@ -191,7 +191,7 @@ def css(k, h):
     if 'front' in h or 'scenery' in h: page += "#loginPage::after {\n    background: url(scene.svg) center bottom / cover no-repeat;\n}\n@media (max-width: 40em) {\n    #loginPage::after {\n        background-position: left bottom;\n    }\n" + ("    #loginPage::before {\n        background-size: auto 55vh, auto;\n    }\n" if k == 'halloween' else '') + "}\n"
     else: page += f"#loginPage::after {{\n    {flow(38).format('many.svg')}\n}}\n"
     home = ''
-    if drawn: home = f".backgroundContainer::before,\n.betts-banner-art::after {{\n    content: \"\";\n    position: absolute;\n    {flow(46).format('few.svg')}\n}}\n.backgroundContainer.backgroundContainer-transparent::before {{\n    display: none !important;\n}}\n@keyframes betts-drift {{\n    to {{\n        transform: translate3d(0, {move}, 0);\n    }}\n}}\n"
+    if drawn: home = f".backgroundContainer::before {{\n    content: \"\";\n    position: absolute;\n    {flow(46).format('few.svg')}\n}}\n.backgroundContainer.backgroundContainer-transparent::before {{\n    display: none !important;\n}}\n@keyframes betts-drift {{\n    to {{\n        transform: translate3d(0, {move}, 0);\n    }}\n}}\n"
     return f"""/* {h['name']}. Made by theme/src/holidays.py: change that file, not this one. */
 :root {{
     --tv-accent: #fff;

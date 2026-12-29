@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const { seasons } = JSON.parse(readFileSync(new URL('seasons.json', root)));
-const window = { BettsTV: { base: 'test/' } };
+const window = { BettsTV: { base: 'test/', parts: ['core/intro.js', 'core/drift.js'] } };
 const stub = { addEventListener() {}, querySelector: () => null };
 class XMLHttpRequest { open() {} send() {} }
 new Function('window', 'document', 'location', 'localStorage', 'XMLHttpRequest', readFileSync(new URL('core/seasons.js', root), 'utf8'))(
