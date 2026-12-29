@@ -59,3 +59,21 @@ Pictures can be WebP, PNG or JPG, up to 3 MB each. Pieces the app doesn't know a
 `everyday/intro.json` has the shapes, colors and sounds of the animation that plays when the app opens. It is drawn from the logo, so change both together. The movements and their timing are in the app.
 
 `intro.wav` runs along with it and `intro-end.wav` plays as the logo moves to its place on the home screen. A holiday can have its own `intro.json`, `intro.wav` or `intro-end.wav` in its folder. Keep the first under five seconds, and use plain 16-bit WAV: a compressed file takes the TV longer to open.
+
+`intro-extras.json` in a holiday's folder puts that holiday around the logo. Without it, the everyday animation plays with the holiday's sound. It has:
+
+- `colors`: any of `accent`, `glow`, `spark`, `background` and `warmth`. The logo turns back to its own orange as it lands.
+- `ring`: two or more colors along the ring
+- `beats`: moments in seconds when the light pulses, to match the sound
+- `effects`, on a screen of 1920 by 1080:
+
+| Type | What it needs |
+| --- | --- |
+| `image` | `src`, `from`, `seconds`, and if you like `box`, `rise`, `opacity`, `wave` |
+| `run` | `src`, `frames` for one hop, `from`, `seconds`, `hop` (seconds for each), `x` from and to, `y` of the ground, `size` |
+| `drift` | `src` (pictures or colors), `count`, `size`, `speed`, `opacity`, and if you like `sway`, `spin`, `from` |
+| `burst` | `src`, `count`, `size`, `speed`, `at`, `life`, and if you like `spin`, `fall` |
+| `flock` | `src`, `frames`, `count`, `size`, `speed`, `at`, `flaps` |
+| `fireworks` | `colors`, `shots`: time, x, y and size of each |
+
+The logo lands at 1.8 seconds, and the dot at 2.47. To see changes in a browser, use `theme/src/intro-preview.html`.

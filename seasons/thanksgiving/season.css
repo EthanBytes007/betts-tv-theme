@@ -20,15 +20,12 @@ html:root[data-theme] {
     background: radial-gradient(ellipse 80% 90% at 50% 30%, #4a2a17, #28160d 60%, #130a06);
 }
 #loginPage::after {
-    top: -900px;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    height: auto;
-    pointer-events: none;
-    will-change: transform;
-    background: url(many.svg) center top;
-    animation: betts-drift 38s linear infinite;
+    background: url(scene.svg) center bottom / cover no-repeat;
+}
+@media (max-width: 40em) {
+    #loginPage::after {
+        background-position: left bottom;
+    }
 }
 #loginPage .readOnlyContent::after {
     background-image: url(sweep-glow.svg);

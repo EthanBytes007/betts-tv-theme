@@ -126,6 +126,10 @@
       "sway": 26,
       "opacity": [0.25, 0.7],
       "spin": true
+    },
+    {
+      "type": "image",
+      "src": "scenery.webp"
     }
   ]
 }
