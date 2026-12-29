@@ -1,0 +1,17 @@
+{
+ "effects": [
+  {
+   "type": "orbit",
+   "colors": ["#ff8a00", "#ffb35c", "#ff6a00", "#ff9d2e"],
+   "at": [960, 540],
+   "tilt": -24,
+   "flat": 0.27,
+   "count": 150,
+   "size": [16, 120],
+   "opacity": [0.5, 1],
+   "radius": [330, 1150],
+   "seconds": [13, 30],
+   "from": 0.25
+  }
+ ]
+}

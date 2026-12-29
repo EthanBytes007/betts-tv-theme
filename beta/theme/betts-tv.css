@@ -591,6 +591,24 @@ h1, h2, h3,
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* Orbit's glowing specks, drawn by core/intro.js */
+.betts-specks {
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.betts-specks canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 /* Betts.TV logo */
 #loginPage > div::before {
     content: "";
