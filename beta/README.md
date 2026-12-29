@@ -84,6 +84,10 @@ Add `?season=` before the `#` in the address. Only you will see it.
 - `?intro=off` leaves it out
 - `theme/src/intro-preview.html?holiday=halloween` shows it without Jellyfin
 
+## What floats across the showcase
+
+[`core/drift.js`](core/drift.js) draws hearts, petals, bats and so on over the showcase on the website, from `home` in each season's `tv/look.json`. How large and how many is at the top of the file. Christmas and New Year's have theirs in `season.css`.
+
 ## Change a season
 
 Dates, greetings and on/off are in [`seasons.json`](seasons.json). Dates are `[month, day]` and include both ends. A holiday that moves has `around`: the days before and after `easter` or `thanksgiving`. Its `from` and `to` are only for TV apps older than 1.3.0.

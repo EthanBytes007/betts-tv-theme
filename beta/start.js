@@ -28,9 +28,11 @@
         };
         if (document.body) dress(); else document.addEventListener('DOMContentLoaded', dress);
     }
-    window.BettsTV = { base: base };
+    // The beta's own list can be longer than this one, see the end of core/seasons.js
+    var parts = ['core/labels.js', 'core/seasons.js', 'core/intro.js', 'core/drift.js', 'core/banner.js'];
+    window.BettsTV = { base: base, parts: parts };
 
-    ['core/labels.js', 'core/seasons.js', 'core/intro.js', 'core/banner.js'].forEach(function (path) {
+    parts.forEach(function (path) {
         var script = document.createElement('script');
         script.src = base + path + fresh;
         script.async = false;

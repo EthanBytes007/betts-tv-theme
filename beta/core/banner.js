@@ -198,6 +198,7 @@
         items.forEach(function () { art.appendChild(el('div', 'betts-banner-img')); });
         art.appendChild(el('div', 'betts-banner-shade'));
         root.appendChild(art);
+        if (window.BettsTV && window.BettsTV.drift) window.BettsTV.drift(art);
 
         // Jellyfin's own container type, so its built-in Play action works here
         var holder = el('div');
