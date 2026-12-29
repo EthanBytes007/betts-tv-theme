@@ -1,7 +1,8 @@
 // Betts.TV: small things that float across the showcase during a holiday, such as hearts, petals and bats.
 //
 // They are the "home" part of seasons/<id>/tv/look.json, which the TV app reads too. The website
-// makes them larger and livelier. Christmas and New Year's have their own in season.css.
+// makes them larger, faster and more. Christmas has its own snow in season.css, and New Year's is at the
+// end of "What there is".
 (function () {
     'use strict';
 
@@ -11,6 +12,7 @@
     var TURN = Math.PI * 2;
     var LARGER = 1.5;      // than on the TV
     var MORE = 2;          // of them
+    var PACE = 3;          // times as fast, 1 is the TV's
     var OPACITY = 0.3;     // added to the TV's
     var WIND = 16;         // sideways, for the nearest ones
     var tv = /Web0S|Tizen|SMART-TV/i.test(navigator.userAgent);
@@ -42,6 +44,7 @@
             list.push({ x: (i * 0.618 + nth * 0.237) % 1, y: (i * 0.755 + nth * 0.41 + random() * 0.12) % 1, depth: random(), phase: random() * TURN, wind: random() < 0.5 ? -1 : 1 });
         }
         return function (g, t, width, height, share) {
+            t *= PACE;
             var most = Math.ceil(list.length * share);
             for (var i = 0; i < most; i++) {
                 var it = list[i], size = mix(piece.size[0], piece.size[1], it.depth) * LARGER, w = width + 2 * size, h = height + 2 * size;
@@ -70,7 +73,7 @@
             g.shadowColor = 'rgba(214, 170, 255, 0.75)'; // a dark bat has to show on a dark picture
             g.shadowBlur = 12;
             group.slice(0, Math.ceil(group.length * Math.max(0.55, share))).forEach(function (it, n) {
-                var f = it.f, age = (t / it.every + it.start) % 1 * it.every, p = age / f.seconds, rest = 1 - p;
+                var f = it.f, age = (t * PACE * 0.7 / it.every + it.start) % 1 * it.every, p = age / f.seconds, rest = 1 - p;
                 if (p > 1) return;
                 var control = 2 * f.y[1] - (f.y[0] + f.y[2]) / 2;
                 var x = mix(-10, 110, it.left ? 1 - p : p) / 100 * width;
@@ -88,7 +91,55 @@
         };
     }
 
+    // New Year's: confetti, and small fireworks away from the words
+    var GOLD = ['#ffd77a', '#ffffff', '#ffb52e', '#ff7aa8', '#8fb8ff', '#ffe9b8'];
+
+    function confetti() {
+        var list = [];
+        for (var i = 0; i < 54; i++) list.push({ x: i * 0.618 % 1, y: i * 0.755 % 1, depth: i * 0.43 % 1, phase: i * 2.4, color: GOLD[i % GOLD.length] });
+        return function (g, t, width, height, share) {
+            var h = height + 40;
+            for (var i = 0; i < Math.ceil(list.length * share); i++) {
+                var it = list[i], size = 13 + 13 * it.depth;
+                g.globalAlpha = 0.55 + 0.4 * it.depth;
+                g.save();
+                g.translate(it.x * width + Math.sin(t * 0.9 + it.phase) * 34, wrap(it.y * h + t * (48 + 62 * it.depth), h) - 20);
+                g.rotate(it.phase + t * (it.phase % 2 < 1 ? 1 : -1) * 0.9);
+                g.scale(1, Math.cos(t * (2 + it.depth * 2) + it.phase)); // it turns over as it falls
+                g.fillStyle = it.color;
+                g.fillRect(-size / 2, -size / 4, size, size / 2);
+                g.restore();
+            }
+        };
+    }
+
+    function sparkling() {
+        var EVERY = 1.7, LIFE = 2.1;
+        return function (g, t, width, height) {
+            if (document.querySelector('.betts-banner.is-special')) return; // that slide has its own
+            var now = Math.floor(t / EVERY);
+            for (var n = now - 1; n <= now; n++) {
+                var a = t - n * EVERY, u = a / LIFE;
+                if (u > 1) continue;
+                var far = 1 - Math.exp(-a * 2.8), before = 1 - Math.exp(-Math.max(0, a - 0.2) * 2.8), reach = 140 + n * 0.37 % 1 * 90;
+                var x = (0.46 + n * 0.618 % 1 * 0.5) * width, y = (0.16 + n * 0.755 % 1 * 0.26) * height;
+                g.strokeStyle = GOLD[n % GOLD.length];
+                g.lineWidth = 4;
+                g.lineCap = 'round';
+                g.globalAlpha = Math.min(1, 2 * (1 - u));
+                g.beginPath();
+                for (var i = 0; i < 30; i++) {
+                    var angle = i / 30 * TURN + n, r = reach * (i % 2 ? 1 : 0.62), c = Math.cos(angle) * r, s = Math.sin(angle) * r;
+                    g.moveTo(x + c * before, y + s * before + 26 * a * a);
+                    g.lineTo(x + c * far, y + s * far + 26 * a * a);
+                }
+                g.stroke();
+            }
+        };
+    }
+
     function look(id) {
+        if (id === 'newyear' && !looks[id]) looks[id] = [{ draw: confetti() }, { draw: sparkling() }];
         if (looks[id]) return looks[id];
         var folder = app.base + 'seasons/' + id + '/tv/', parts = looks[id] = [], request = new XMLHttpRequest();
         request.open('GET', folder + 'look.json');
@@ -129,7 +180,7 @@
         canvas.filled = parts.length > 0;
         var share = Math.min(1, Math.max(0.35, w * h / (1920 * 800)));
         parts.forEach(function (part) {
-            if (part.image.complete && part.image.width) part.draw(g, now / 1000, w / k, h / k, share);
+            if (!part.image || part.image.complete && part.image.width) part.draw(g, now / 1000, w / k, h / k, share);
         });
     }
 

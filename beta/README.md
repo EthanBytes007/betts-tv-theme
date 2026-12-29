@@ -86,7 +86,7 @@ Add `?season=` before the `#` in the address. Only you will see it.
 
 ## What floats across the showcase
 
-[`core/drift.js`](core/drift.js) draws hearts, petals, bats and so on over the showcase on the website, from `home` in each season's `tv/look.json`. How large and how many is at the top of the file. Christmas and New Year's have theirs in `season.css`.
+[`core/drift.js`](core/drift.js) draws hearts, petals, bats and so on over the showcase on the website, from `home` in each season's `tv/look.json`. How large and how many is at the top of the file. So is `PACE`, their speed. Christmas has its snow in `season.css`, and New Year's has confetti and small fireworks in this file.
 
 ## Change a season
 
