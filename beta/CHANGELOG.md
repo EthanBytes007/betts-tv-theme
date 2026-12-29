@@ -1,5 +1,10 @@
 # Changelog
 
+## Beta
+
+- Glowing orange specks float around the logo in Orbit's startup animation, and on the TV's sign-in screen
+- The showcase no longer stays on one title when the mouse rests on it or a button stays selected, keeps its place when you come back to the home screen, and drops watched titles sooner
+
 ## Live from GitHub
 
 - New Year's and its countdown start on December 30
