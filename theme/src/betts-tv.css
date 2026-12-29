@@ -318,11 +318,44 @@ h1, h2, h3,
     color: var(--tv-on-accent) !important;
 }
 
-/* Your logo in the top bar */
+/* Your logo in the top bar. The last two are for the Modern layout, which Jellyfin 12 uses by
+   default: a button with the server's name on a wide window, nothing at all on a phone. */
 .pageTitleWithDefaultLogo,
-.layout-tv .pageTitleWithDefaultLogo {
+.layout-tv .pageTitleWithDefaultLogo,
+.MuiAppBar-root .MuiButton-textInherit[href="#/"]:has(.MuiButton-startIcon > img),
+.MuiAppBar-root .MuiToolbar-root.padded-left:has(> .MuiIconButton-root:first-child)::before {
     width: 7.6em;
     background-image: url("@@logo.svg@@");
+}
+
+.MuiAppBar-root .MuiButton-textInherit[href="#/"]:has(.MuiButton-startIcon > img) {
+    flex: none;
+    margin-right: 10px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 84% auto;
+    color: transparent;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.MuiAppBar-root .MuiButton-textInherit[href="#/"] > .MuiButton-startIcon:has(> img) {
+    visibility: hidden;
+}
+
+.MuiAppBar-root .MuiToolbar-root.padded-left:has(> .MuiIconButton-root:first-child)::before {
+    content: "";
+    order: -1;
+    flex: none;
+    width: 6.2em;
+    height: 1.6em;
+    background-position: left center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.MuiAppBar-root .MuiToolbar-root.padded-left > .MuiIconButton-root:first-child {
+    order: -2;
 }
 
 /* Posters and tiles */
