@@ -4,7 +4,7 @@
       "id": "newyear",
       "on": true,
       "from": [12, 30],
-      "to": [1, 1],
+      "to": [1, 4],
       "greeting": "Happy New Year from Betts.TV",
       "script": true
     },
