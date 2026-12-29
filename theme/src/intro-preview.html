@@ -1,4 +1,4 @@
-<!doctype html><!-- The startup animation with a holiday around it. Run "python3 -m http.server" in the repository and open theme/src/intro-preview.html?holiday=halloween --><style>*{margin:0}body{background:#000;width:1920px;height:1080px;overflow:hidden;position:relative}svg,#home,#bg{position:absolute;inset:0;width:1920px;height:1080px}
+<!doctype html><!-- The startup animation with a holiday around it. Run "python3 -m http.server" in the repository and open theme/src/intro-preview.html?holiday=halloween, or everyday --><style>*{margin:0}body{background:#000;width:1920px;height:1080px;overflow:hidden;position:relative}svg,#home,#bg{position:absolute;inset:0;width:1920px;height:1080px}
 #bg{background:radial-gradient(ellipse 62% 70% at 50% 50%,#2a1206,#0b0506 60%,#000)}</style>
 <div id=bg></div><img id=next style="position:absolute;inset:0;width:1920px;height:1080px;opacity:0"><canvas id=fx width=1920 height=1080 style="position:absolute;inset:0"></canvas><svg viewBox="0 0 1920 1080"><defs>
 <filter id=g1 x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="26"/></filter><filter id=g2 x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -47,11 +47,12 @@ function draw(t){
 // ---- the holiday around it ----
 const fx=$('fx').getContext('2d'); let X={effects:[],beats:[]},IM={};
 const hexa=(h,a)=>h+Math.round(255*cl(a)).toString(16).padStart(2,'0');
-async function setup(x,base){X=x;IM={};const c=x.colors;
+const PLAIN={accent:'#ff8a00',glow:'#ffb35c',spark:'#fff3df',background:'#000000',warmth:'#2a1206'};
+async function setup(x,base){X=x={beats:[],...x};IM={};const c={...PLAIN,...x.colors};
  $('bg').style.background=`radial-gradient(ellipse 62% 70% at 50% 50%,${c.warmth},color-mix(in srgb,${c.warmth} 22%,${c.background}) 60%,${c.background})`;document.body.style.background=c.background;
  const st=$('lamp').children;st[0].setAttribute('stop-color',c.glow);st[1].setAttribute('stop-color',c.accent);st[2].setAttribute('stop-color',c.accent);
  for(const i of['pl','pg','h1','h2'])$(i).setAttribute('fill',c.accent);$('pl').setAttribute('stroke',c.accent);$('pg').setAttribute('stroke',c.accent);L[3].firstChild.setAttribute('fill',c.accent);
- $('ringc').innerHTML=x.ring.map((k,i)=>`<stop offset="${i/(x.ring.length-1)}" stop-color="${k}"/>`).join('');for(const i of['front','back','rg1','rg2'])$(i).setAttribute('fill','url(#ringc)');
+ $('ringc').innerHTML=(x.ring||[c.accent,c.accent]).map((k,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="${k}"/>`).join('');for(const i of['front','back','rg1','rg2'])$(i).setAttribute('fill','url(#ringc)');
  for(const s of S)s.c.setAttribute('fill',c.glow);for(const i of['h1c','h2c'])$(i).setAttribute('fill',c.spark);[...$('sheen').children].forEach(e=>e.setAttribute('stop-color',c.glow));
  const names=new Set();for(const e of x.effects)for(const n of[].concat(e.src||[]))if(n[0]!='#')names.add(n);
  for(const n of names){const im=new Image();im.src=base+n;await im.decode();IM[n]=im}}
@@ -60,12 +61,17 @@ function dice(seed){let v=seed;return(a,b)=>{v=v*16807%2147483647;return a+(b-a)
 function item(n,x,y,size,turn,alpha){if(alpha<=.004)return;fx.globalAlpha=cl(alpha);
  if(n[0]=='#'){fx.fillStyle=n;fx.beginPath();fx.arc(x,y,size/2,0,7);fx.fill();return}
  const im=IM[n],k=size/Math.max(im.width,im.height);fx.save();fx.translate(x,y);fx.rotate(turn);fx.scale(k,k);fx.drawImage(im,-im.width/2,-im.height/2);fx.restore()}
+// A speck of light, drawn once
+const SPECK={};function speck(k){if(SPECK[k])return SPECK[k];const v=document.createElement('canvas');v.width=v.height=64;const g=v.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32),w='#'+[1,3,5].map(i=>Math.floor(mix(parseInt(k.substr(i,2),16),255,.45)).toString(16).padStart(2,'0')).join('');r.addColorStop(0,w);r.addColorStop(.1,w);r.addColorStop(.22,hexa(k,.6));r.addColorStop(.5,hexa(k,.18));r.addColorStop(1,hexa(k,0));g.fillStyle=r;g.fillRect(0,0,64,64);return SPECK[k]=v}
 const T={
  image(e,t){const u=out(seg(t,e.from,e.from+e.seconds)),b=e.box||[0,0,1920,1080];if(!u)return;const im0=IM[e.src];fx.globalAlpha=u*e.opacity;if(e.wave){const th=t*6.2832/2.6,n=Math.ceil(b[2]/2);for(let i=0;i<n;i++){const k=i/n,y=e.wave*(Math.pow(k,.8)*Math.sin(k*7-th)+.4*k*k),x=b[0]+k*b[2]-e.wave*.2*k*Math.sin(k*6-th),yy=b[1]+(1-u)*e.rise+y;fx.drawImage(im0,k*im0.width,0,im0.width/n,im0.height,x,yy,b[2]/n+1.2,b[3]);fx.save();fx.globalAlpha*=.24*Math.sqrt(k)*(.5+.5*Math.cos(k*7-th));fx.fillStyle='#000';fx.fillRect(x,yy,b[2]/n+.2,b[3]);fx.restore()}return}fx.drawImage(IM[e.src],b[0],b[1]+(1-u)*e.rise,b[2],b[3])},
  run(e,t){const a=t-e.from;if(a<0||a>e.seconds)return;const h=a/e.hop,n=Math.floor(h),p=h-n,im=IM[e.src],H=im.height/e.frames,f=Math.floor(p*e.frames)%e.frames,x=mix(e.x[0],e.x[1],(n+seg(p,.2,.82))*e.hop/e.seconds),w=e.size,hh=w*H/im.width;fx.globalAlpha=1;fx.drawImage(im,0,f*H,im.width,H,x-w/2,e.y-hh*.92,w,hh)},
  drift(e,t,d){for(let i=0;i<e.count;i++){const size=d(e.size[0],e.size[1]),near=(size-e.size[0])/(e.size[1]-e.size[0]),sp=mix(e.speed[0],e.speed[1],near),x0=d(0,1920),y0=d(0,1),w=d(1.6,3.2),ph=d(0,6.28),turn=d(-3,3),sp2=d(-1,1);
   const H=1080+2*size;let y=(y0*H+sp*(t+e.from))%H;if(y<0)y+=H;const x=x0+e.sway*Math.sin(t*6.28/w/2+ph);
   item(e.src[i%e.src.length],x,y-size,size,e.spin?turn+sp2*t:turn*.12+.2*Math.sin(t*1.6+ph),seg(t,e.from,e.from+.9)*mix(e.opacity[0],e.opacity[1],near))}},
+ orbit(e,t,d){const S=[];for(let i=0;i<e.count;i++)S.push([d(0,1),d(0,6.2832),d(-1,1),d(0,1),d(1.4,3.6),d(0,6.2832)]);const q=e.tilt*rad,c=Math.cos(q),s=Math.sin(q),sh=seg(t,e.from||0,(e.from||0)+1.2),sp=(p,u)=>mix(p[0],p[1],u);
+  S.forEach(([far,a0,li,si,pace,ph],i)=>{const a=a0+t*6.2832/sp(e.seconds,far),near=.5+.5*Math.sin(a),R=sp(e.radius,far),lift=46*Math.sin(a*2-t*.7)+li*60+14*Math.sin(t*.9+ph),px=R*Math.cos(a),py=R*e.flat*Math.sin(a)+lift,x=e.at[0]+px*c-py*s,y=e.at[1]+px*s+py*c,h=sp(e.size,si*si*(.35+.65*near))/2,tw=.5+.5*Math.sin(t*6.2832/pace+ph);
+   fx.globalAlpha=cl(sp(e.opacity,near)*(.35+.65*tw*tw)*sh);fx.drawImage(speck(e.colors[i%e.colors.length]),x-h,y-h,2*h,2*h)})},
  burst(e,t,d){const a=t-e.at;for(let i=0;i<e.count;i++){const ang=6.2832*(i+d(0,1))/e.count,v=d(e.speed[0],e.speed[1]),size=d(e.size[0],e.size[1]),turn=d(-3,3),sp=d(-3,3);if(a<=0||a>e.life)continue;
   const far=v*(1-Math.exp(-a*2.4));item(e.src[i%e.src.length],960+Math.cos(ang)*(90+far),540+Math.sin(ang)*(50+far*.72)+e.fall*a*a,size*mix(.4,1,seg(a,0,.35)),e.spin?turn+sp*a:turn*.15,seg(a,0,.08)*(1-seg(a,e.life*.45,e.life)))}},
  flock(e,t,d){const a=t-e.at;for(let i=0;i<e.count;i++){const ang=6.2832*(i+d(.1,.9))/e.count,v=d(e.speed[0],e.speed[1]),size=d(e.size[0],e.size[1]),ph=d(0,4),wait=d(0,.3),b=a-wait;if(b<=0)continue;
@@ -90,5 +96,5 @@ function frame(t){base0(t);
 
 // Opened by itself: plays a holiday over and over
 const only=new URLSearchParams(location.search).get('holiday');
-if(only)fetch(`../../seasons/${only}/tv/intro-extras.json`).then(r=>r.json()).then(x=>setup(x,`../../seasons/${only}/tv/`)).then(()=>{const go=()=>{frame(performance.now()/1000%5);requestAnimationFrame(go)};go()});
+if(only){const at=only=='everyday'?'../../tv/everyday/':`../../seasons/${only}/tv/`;fetch(at+'intro-extras.json').then(r=>r.json()).then(x=>setup(x,at)).then(()=>{const go=()=>{frame(performance.now()/1000%5);requestAnimationFrame(go)};go()})}
 </script>
