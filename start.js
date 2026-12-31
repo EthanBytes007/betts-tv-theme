@@ -29,7 +29,7 @@
         if (document.body) dress(); else document.addEventListener('DOMContentLoaded', dress);
     }
     // The beta's own list can be longer than this one, see the end of core/seasons.js
-    var parts = ['core/labels.js', 'core/seasons.js', 'core/intro.js', 'core/drift.js', 'core/banner.js'];
+    var parts = ['core/icon.js', 'core/labels.js', 'core/seasons.js', 'core/intro.js', 'core/drift.js', 'core/banner.js'];
     window.BettsTV = { base: base, parts: parts };
 
     parts.forEach(function (path) {
