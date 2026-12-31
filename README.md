@@ -68,6 +68,19 @@ The beta stylesheet is added on top of the normal one, so to undo a normal rule,
 
 The examples in [`tests/labels.json`](tests/labels.json) are checked against both: run `node tests/labels.test.mjs` here, and the app's own tests cover the TV.
 
+## The logo in emails
+
+PNGs in [`email`](email), twice as large as they should show so they stay sharp. Emails that were already sent keep loading them from here, so don't rename or delete these files.
+
+| File | For | Width to show it at |
+|---|---|---|
+| `logo-on-dark.png` | Any background, it brings its own | 361 |
+| `logo-for-light.png` | White or light backgrounds | 300 |
+| `logo-for-dark.png` | Dark backgrounds | 300 |
+| `icon.png` | The B alone, for small places | 48 to 128 |
+
+They are at `https://ethanbytes007.github.io/betts-tv-theme/email/` followed by the name.
+
 ## Preview a season
 
 Add `?season=` before the `#` in the address. Only you will see it.
